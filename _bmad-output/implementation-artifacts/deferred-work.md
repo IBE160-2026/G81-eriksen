@@ -110,3 +110,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-8-readme-rotmappe-og-kutt.md`
   summary: Legg til test i tests/test_kildetre.py som sjekker at lokale lenker i README finnes og at mappeoversikten stemmer med git ls-files.
   evidence: Review (verification-gap) 2026-11-28: ingen test leser README-lenker eller P2-status, så brutte lenker kan nå sensor.
+
+- source_spec: none
+  summary: Story 6.6 del 2: ekte mobil (skjermbilder, 360 px, trykkflater, kart med én finger, Historikktabell), skjermleser på PC (NVDA) og mobil (VoiceOver/TalkBack), og README-søket på mobil, dokumentert i docs/ med enhet, OS og nettleserversjon.
+  evidence: Splittet fra 6.6 2026-11-28; krever Hannahs fysiske utstyr og kan ikke gjøres i Chrome-automatisering.
