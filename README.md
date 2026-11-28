@@ -30,7 +30,7 @@ Teknologi: Python og Django, SQLite lokalt og Postgres hos Neon på den publiser
 | Epics og stories | Ferdig: 6 epics og 41 stories | [epics.md](_bmad-output/planning-artifacts/epics.md) |
 | Implementering og testing | Pågår: epic 1, 2 og 3 er ferdige, epic 4 er ferdig til og med story 4.5 (KI skriver begrunnelsen), og story 6.5 og 6.7 er ferdige. Ikke laget: 4.6 og 4.7, epic 5, 6.1–6.4 og 6.6 del 2 (UU og mobil på ekte utstyr; del 1 i Chrome er gjort). Story 6.8 (repo og README for sensor) er delvis gjort. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 
-**Dokumentasjon av testing og kvalitet:** [kartfarger](docs/kartfarger.md) (story 6.5: kartfargene målt mot kartfliser, med [skjermbilder](docs/skjermbilder/)), [brukertest: testplan](docs/brukertest-testplan.md), [invitasjon](docs/brukertest-invitasjon.md) og [resultat](docs/brukertest-resultat.md) (story 6.7), [UU og mobil, del 1: testplan](docs/uu-og-mobil-testplan.md) og [resultat](docs/uu-og-mobil-resultat.md) (story 6.6, del 2 med ekte utstyr gjenstår), [testplan for KI-kvalitet](docs/ki-testplan.md) og [kontroll av turdatabasen](docs/kontroll-turdatabasen.md).
+**Dokumentasjon av testing og kvalitet:** [kartfarger](docs/kartfarger.md) (story 6.5: kartfargene målt mot kartfliser, med [skjermbilder](docs/skjermbilder/)), [brukertest: testplan](docs/brukertest-testplan.md), [invitasjon](docs/brukertest-invitasjon.md) og [resultat](docs/brukertest-resultat.md) (story 6.7), [UU og mobil, del 1: testplan](docs/uu-og-mobil-testplan.md) og [resultat](docs/uu-og-mobil-resultat.md) (story 6.6, del 2 med ekte utstyr gjenstår), [README i rent miljø](docs/rent-miljo-test.md) (story 6.8 del 2), [testplan for KI-kvalitet](docs/ki-testplan.md) og [kontroll av turdatabasen](docs/kontroll-turdatabasen.md).
 
 ### P2: levert og planlagt
 
@@ -74,7 +74,7 @@ python manage.py runserver
 
 Stopper PowerShell `activate` fordi skript er blokkert, kjør først `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
-**macOS og Linux:**
+**macOS og Linux:** (på Debian og Ubuntu må du først ha `python3-venv`, for eksempel `sudo apt install python3-venv`)
 
 ```text
 python3 -m venv venv

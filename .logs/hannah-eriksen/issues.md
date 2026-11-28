@@ -148,4 +148,4 @@
 - [ ] 2026-11-28 [story-6-8-del-1](950-2026-11-28-11-21-51-story-6-8-del-1.md) — 6.8 del 2–4 (rent miljø, historikk-/hemmelighetssjekk og commit-ID-kontroll, nettlesertest) gjenstår; deferred-work.md
 - [x] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — sjekk rettingene (h1-fokus, Konto 44 px, kartknapper) på publisert side (løst 2026-11-28: h1-fokus og CSS bekreftet live; Konto og kartknapper bare som CSS-regler i publisert fil)
 
-- [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — gjenstår: Lighthouse, topptur-erstattet, punkt 7 og 10; del 2 (ekte mobil, NVDA, VoiceOver/TalkBack, README-søk på mobil)
+- [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — gjenstår: Lighthouse, topptur-erstattet, punkt 7 og 10; del 2 (ekte mobil, NVDA, VoiceOver/TalkBack, README-søk på mobil)- [ ] 2026-11-28 [story-6-8-del-2](948-2026-11-28-17-10-00-story-6-8-del-2.md) — kjør README på macOS/Linux (2. OS) i rent miljø; 6.8 del 3 og 4 gjenstår
