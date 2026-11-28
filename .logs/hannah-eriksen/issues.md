@@ -146,4 +146,4 @@
 - [ ] 2026-11-28 [ki-prompt-justering](952-2026-11-28-ki-prompt-justering.md) — kjør testplanen på nytt etter merge, fyll ut tabellene i docs/ki-testplan.md
 - [ ] 2026-11-28 [story-6-7-testplan](951-2026-11-28-story-6-7-testplan.md) — finn 3–5 testere og kjør testen; skriv docs/brukertest-resultat.md og lenke fra README
 - [ ] 2026-11-28 [story-6-8-del-1](950-2026-11-28-11-21-51-story-6-8-del-1.md) — 6.8 del 2–4 (rent miljø, historikk-/hemmelighetssjekk og commit-ID-kontroll, nettlesertest) gjenstår; deferred-work.md
-- [ ] 2026-11-28 [story-6-6](docs/uu-og-mobil-resultat.md) — kjør Lighthouse og topptur-erstattet (nivåtak og tom historikk er kjørt, F3 rettet); sjekk rettingene (h1-fokus, Konto 44 px, kartknapper) på publisert side etter merge
+- [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — kjør Lighthouse og topptur-erstattet, fullfør punkt 7 og 10 (nivåtak og tom historikk er kjørt, F3 rettet); sjekk rettingene (h1-fokus, Konto 44 px, kartknapper) på publisert side etter merge
