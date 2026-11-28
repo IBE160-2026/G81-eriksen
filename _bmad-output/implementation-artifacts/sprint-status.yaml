@@ -89,7 +89,7 @@ development_status:
   6-3-p2-siden-følger-mørk-modus-på-enheten: backlog
   6-4-p2-historikken-viser-fremgangen-mot-neste-nivå: backlog
   6-5-kartfargene-er-målt-mot-ekte-kartfliser: done
-  6-6-uu-og-mobil-er-testet-og-dokumentert: in-progress
+  6-6-uu-og-mobil-er-testet-og-dokumentert: in-progress # del 1 (Chrome) done, publisert side sjekket 2026-11-28; del 2 (ekte mobil, skjermleser) gjenstår
   6-7-nybegynnere-har-testet-kjerneflyten: done
   6-8-repoet-og-readme-er-klare-for-sensor: in-progress
   epic-6-retrospective: optional

@@ -2,7 +2,7 @@
 title: '6.6 del 1: testplan, automatisk UU-kjøring og manuell sjekkliste i Chrome'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '9723fd3f604380b1b214c94bd281e2bc87a9490d'
 route: 'dispatch'
 review_loop_iteration: 0
