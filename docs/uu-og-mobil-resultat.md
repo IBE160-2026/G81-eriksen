@@ -1,0 +1,59 @@
+# Resultat: universell utforming og mobil, del 1 (story 6.6)
+
+Testplan: [uu-og-mobil-testplan.md](uu-og-mobil-testplan.md). Testet 28.11.2026 mot `https://your-next-adventure.vercel.app/` (lys modus). Verktøy: axe-core 4.10.x (tagger wcag2a, wcag2aa, wcag21a, wcag21aa) kjørt med Puppeteer i Chrome 154 på Windows 11. Testverktøyet slo av appens CSP (`setBypassCSP`) bare for å kunne injisere axe; appen er ikke endret for det, og verktøyet ligger utenfor repoet. Lighthouse er ikke kjørt (utsatt, se under). Ekte mobil, NVDA, VoiceOver og TalkBack er **ikke** testet (del 2).
+
+## 1. axe-core per skjerm og tilstand
+
+| Skjerm | Tilstand | Brudd |
+|---|---|---|
+| Søk | første visning | 0 |
+| Søk | med feil (ingen varighet) | 0 |
+| Turforslag | vanlig (Vettakollen–Fuglemyrhytta) | 0 (fargekontrast «incomplete», se 4) |
+| Turforslag | innlogget testbruker, 4 t fra Østmarksetra | 0 (fargekontrast «incomplete») |
+| Turforslag | fra historikken (`/historikk/118/`) | 0 (fargekontrast «incomplete») |
+| Tilstandspanel | ingen treff (topptur 2 t) | 0 |
+| Tilstandspanel | alle vist (3 t fra Sognsvann) | 0 |
+| Tilstandspanel | nivåtak (utsikt, Grorud stasjon, 10 t, uinnlogget) | 0 |
+| Logg inn | vanlig, med feil, krav om konto | 0 |
+| Lag konto | vanlig, med feil | 0 |
+| Registrer | vanlig, med feil (ugyldig tid; dato frem i tid) | 0 |
+| Historikk | med rader (testbruker) | 0 |
+| Historikk | tom (egenlaget konto, slettet etterpå) | 0 |
+| Konto | vanlig | 0 |
+| Bekreft sletting | vanlig (ikke bekreftet) | 0 |
+| 404 | vanlig | 0 |
+
+**Ikke kjørt:** Turforslag `TOPPTUR_ERSTATTET` (en søkning over alle turtyper, startpunkt og varigheter på de publiserte dataene ga ingen treff; komponentene, melding og turmerke, er dekket av de andre turforslagene). Lighthouse på Søk er ikke kjørt (verktøyet er ikke godkjent installert; axe-core er samme motor for tilgjengelighetsregler). Utsatt til en senere runde.
+
+## 2. Sjekklisten
+
+| # | Punkt | Resultat | Merknad |
+|---|---|---|---|
+| 1 | WCAG 2.1 AA automatisk | Bestått (0 brudd, se 1) | Lighthouse utsatt |
+| 2 | Reflow 320 px | Bestått | Ingen sidelengs rulling på Søk, Logg inn, Lag konto, Turforslag. Skjermbilder: `skjermbilder/uu-320-*.png` |
+| 3 | 200 % tekst og tekstavstand | Bestått med merknad | Ingenting klippes, ingen sidelengs rulling. Funn F3 (kartknappene over «Kartet i tekst»-lenka) er rettet. Skjermbilder: `skjermbilder/uu-320-200-*.png` |
+| 4 | Tastatur, fokusring | Bestått | Gjentatt 28.11 med Tab gjennom Søk og Turforslag: alle kontroller nås, 3 px fokusring på alle, tab-rekkefølgen går rundt uten å sette seg fast i kartet. Kontrollene i kartet: kartet har Vis hele ruten, + og −, Kartbeskrivelse finnes (`Kartet i tekst`). Tabrekkefølgen er logisk |
+| 5 | Berøringsmål 44 px | Rettet | F1 og F2 under. Leaflet-kreditering (16 og 34 px høy) er tredjeparts og ikke rettet |
+| 6 | Feil koblet til felt | Bestått med merknad | `aria-describedby` peker på eksisterende feilelement i Søk og Registrer (også ved dato frem i tid), og første felt med feil får fokus. Logg inn med feil gir én `role=alert`-melding («Feil e-post eller passord») uten kobling til feltet; det er bevisst, for å ikke avsløre hvilket felt som er feil (F5). Opplesing krever skjermleser (del 2) |
+| 7 | Aldri bare farge | Ikke testet i del 1 utover axe | Vurderes i del 2 sammen med visuell gjennomgang |
+| 8 | Skjema: etiketter, `autocomplete` | Bestått | Alle felt har etikett; `email`, `current-password`, `new-password` satt |
+| 9 | Sidetitler og fokus | Rettet | `document.title` følger siden. «Nytt forslag» flytter fokus til ny h1, setter tittelen og har ingen `aria-busy` igjen etterpå. F4: h1 fikk ikke fokus ved full innlasting, rettet lokalt, men ikke publisert ennå (publisert side har fortsatt fokus på body) |
+| 10 | Melding etter navigering får fokus | Delvis | Feltet med feil får fokus (autofocus). «Kontoen din er slettet.» får fokus (egenlaget konto). Meldinger etter registrering og utlogging ikke gjentatt |
+| 11 | `prefers-reduced-motion` | Bestått | Ingen overganger eller animasjoner i CSS ved reduce, og `kart.js` slår av kartanimasjon |
+| 12 | Landemerker og overskrifter | Bestått | Én `header`, `nav`, `main`; kart og seksjoner som `region`; ett h1 per side |
+
+## 3. Funn
+
+| # | Skjerm | Kriterium | Alvorlighet | Hva skjedde | Status |
+|---|---|---|---|---|---|
+| F1 | Alle (innlogget) | NFR-3 | Lav | Menypunktet «Konto» var 41 × 44 px | Rettet: `min-width` 44 px i `side.css` |
+| F2 | Lag konto | NFR-3 | Lav | Avkrysningsboksen «Vis passord» er 24 × 24 px | Ikke rettet: hele etiketten er trykkbar og minst 44 px høy; boksen er bare ikonet |
+| F3 | Turforslag 320 px med 200 % tekst | WCAG 1.4.10/1.4.12 | Lav | Kartknappene dekket delvis lenka «Kartet i tekst» i kartet | Rettet: ved bredde under 40 em står knappene under lenka (`side.css`, test i `test_grunnoppsett.py`). Gjentatt lokalt ved 320 px og 200 % tekst: ingen overlapp, ingen sidelengs rulling (`skjermbilder/uu-320-200-forslag-kart.png`) |
+| F4 | Alle sider | UX-DR25 | Lav | h1 fikk ikke fokus ved full sideinnlasting | Rettet i `forbedring.js` (ikke når feltet har autofocus eller adressen har anker) |
+| F5 | Logg inn med feil | WCAG 3.3.1 | Lav | Feilmeldingen er ikke koblet til et felt | Ikke rettet: felles melding for e-post og passord er med vilje |
+
+## 4. Merknader
+
+- Fargekontrast er «incomplete» i axe på sider med kartet (axe kan ikke måle tekst over kartfliser). Kartfargene er målt i [kartfarger.md](kartfarger.md).
+- Fargekontrast «incomplete» på Turforslag hadde ingen noder ved gjentatt kjøring (flisene lastet), så det er ikke et brudd.
+- Rettingene ble sjekket lokalt (h1-fokus på Søk, Logg inn og Lag konto; autofocus beholdt ved feil; «Konto» 60 × 44 px). De må sjekkes igjen på den publiserte siden etter merge.

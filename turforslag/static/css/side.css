@@ -157,6 +157,8 @@ h2,
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  justify-content: center;
   color: var(--text);
   font-family: var(--button-font-family);
   font-size: var(--button-font-size);
@@ -868,6 +870,14 @@ main:has(> .forslag) {
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-2);
+}
+
+/* Smal skjerm: knappene står under «Kartet i tekst» i stedet for ved siden av, så de ikke
+   dekker lenka ved 320 px og 200 % tekst (WCAG 1.4.10, 1.4.12). DOM-rekkefølgen er uendret. */
+@media (max-width: 40em) {
+  .kart-knapper {
+    top: calc(var(--spacing-3) + var(--map-control-size) + var(--spacing-2));
+  }
 }
 
 .kart-knapp {

@@ -394,6 +394,11 @@ class StilarkTest(SimpleTestCase):
                 self.assertEqual(regel["min-width"], "var(--touch-target-min)")
                 self.assertEqual(regel["border-radius"], "var(--rounded-md)")
 
+    def test_kartknappene_flyttes_under_lenka_pa_smal_skjerm(self):  # WCAG 1.4.10, 6.6 F3
+        media = "@media (max-width: 40em)"
+        regel = deklarasjoner_for(self.css, ".kart-knapper", media)
+        self.assertIn("var(--map-control-size)", regel["top"])
+
     def test_trykkflatene_pa_sok_og_turforslag_er_minst_44_px(self):  # NFR-3 (story 1.9)
         for selektor in (
             ".skjemafelt select",
