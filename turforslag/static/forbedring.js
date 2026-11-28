@@ -125,12 +125,24 @@
     }
   }
 
-  // Melding etter navigering (tabindex="-1" og data-fokus) får fokus ved innlasting.
+  // Melding etter navigering (tabindex="-1" og data-fokus) får fokus ved innlasting;
+  // ellers får h1 fokus.
   function giFokus() {
     try {
       var element = document.querySelector("[data-fokus]");
       if (element) {
         element.focus();
+        return;
+      }
+      // Full sideinnlasting (UX-DR25): fokus til h1 når ingenting annet har fokus
+      // (feltet med feil, autofokus) og adressen ikke peker på et anker.
+      var aktiv = document.activeElement;
+      // Nettleseren gir autofocus fokus etter at skriptet har kjørt, så den sjekkes i DOM.
+      if (!location.hash && !document.querySelector("[autofocus]") && (!aktiv || aktiv === document.body)) {
+        var overskrift = document.querySelector('main h1[tabindex="-1"]');
+        if (overskrift) {
+          overskrift.focus({ preventScroll: true });
+        }
       }
     } catch (feil) {
       // Feiler stille.

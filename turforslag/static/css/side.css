@@ -157,6 +157,8 @@ h2,
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  justify-content: center;
   color: var(--text);
   font-family: var(--button-font-family);
   font-size: var(--button-font-size);
