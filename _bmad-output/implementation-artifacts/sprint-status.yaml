@@ -78,7 +78,7 @@ development_status:
   epic-4-retrospective: optional
 
   epic-5: in-progress
-  5-1-p2-bekledningstipsene-lages-etter-faste-regler: review
+  5-1-p2-bekledningstipsene-lages-etter-faste-regler: done
   5-2-p2-værvarselet-hentes-fra-met-via-en-buffer: backlog
   5-3-p2-ola-ser-bekledningstips-på-turforslaget: backlog
   epic-5-retrospective: optional

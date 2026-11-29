@@ -2,7 +2,7 @@
 title: 'Story 5.1 (P2): Bekledningstipsene lages etter faste regler'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 baseline_commit: '07df97da11a245589b4ea6fc910699b9323bbe61'
 route: 'dispatch'
 review_loop_iteration: 0
