@@ -149,3 +149,5 @@
 - [x] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — sjekk rettingene (h1-fokus, Konto 44 px, kartknapper) på publisert side (løst 2026-11-28: h1-fokus og CSS bekreftet live; Konto og kartknapper bare som CSS-regler i publisert fil)
 
 - [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — gjenstår: Lighthouse, topptur-erstattet, punkt 7 og 10; del 2 (ekte mobil, NVDA, VoiceOver/TalkBack, README-søk på mobil)- [ ] 2026-11-28 [story-6-8-del-2](948-2026-11-28-17-10-00-story-6-8-del-2.md) — kjør README på macOS/Linux (2. OS) i rent miljø; 6.8 del 3 og 4 gjenstår
+
+- [ ] 2026-11-29 [story-6-8-del-3](947-2026-11-29-story-6-8-del-3.md) — 6.8 del 4 (nettlesermatrise) og 2. OS for README gjenstår; NFR-6 bare indirekte oppfylt (se docs/historikk-og-sporbarhet.md)
