@@ -151,3 +151,5 @@
 - [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — gjenstår: Lighthouse, topptur-erstattet, punkt 7 og 10; del 2 (ekte mobil, NVDA, VoiceOver/TalkBack, README-søk på mobil)- [ ] 2026-11-28 [story-6-8-del-2](948-2026-11-28-17-10-00-story-6-8-del-2.md) — kjør README på macOS/Linux (2. OS) i rent miljø; 6.8 del 3 og 4 gjenstår
 
 - [ ] 2026-11-29 [story-6-8-del-3](947-2026-11-29-story-6-8-del-3.md) — 6.8 del 4 (nettlesermatrise) og 2. OS for README gjenstår; NFR-6 bare indirekte oppfylt (se docs/historikk-og-sporbarhet.md)
+
+- [ ] 2026-11-29 [story-6-8-del-4](946-2026-11-29-story-6-8-del-4.md) — Firefox, Safari og mobil (docs/nettlesermatrise.md), favicon 404 (F1), siste test-/axe-runde; sjekk at testbrukerens heving er tilbake etter publisering
