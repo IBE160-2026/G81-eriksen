@@ -111,3 +111,7 @@
 - source_spec: none
   summary: Story 6.6 del 2: ekte mobil (skjermbilder, 360 px, trykkflater, kart med én finger, Historikktabell), skjermleser på PC (NVDA) og mobil (VoiceOver/TalkBack), og README-søket på mobil, dokumentert i docs/ med enhet, OS og nettleserversjon.
   evidence: Splittet fra 6.6 2026-11-28; krever Hannahs fysiske utstyr og kan ikke gjøres i Chrome-automatisering.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-1-bekledningstipsene-lages-etter-faste-regler.md`
+  summary: `lag_bekledningstips` forutsetter hele timer (nedbørsperioder som starter kl. 10.00–15.00). Hvis MET i 5.2 leverer 6-timersperioder for dager lenger frem, må nedbørsregelen vurderes på nytt.
+  evidence: Review 2026-11-29: en verdi kl. 15.30 telles ikke med i nedbørssummen. Gjelder bare hvis 5.2 slipper gjennom ikke-hele timer.

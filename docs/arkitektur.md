@@ -33,7 +33,7 @@ Koden er delt i fire lag, og hvert lag er én mappe (AD-2). Mappestrukturen er a
 
 | Mappe | Hva den gjør | Eksempel |
 | --- | --- | --- |
-| `domene/` | Alle reglene, skrevet i vanlig Python uten Django | Gradering (FR-2), estimert tid (FR-3), utvalg og rangering (FR-5), nivåregler (FR-19), sjekk av KI-svar (FR-13) |
+| `domene/` | Alle reglene, skrevet i vanlig Python uten Django | Gradering (FR-2), estimert tid (FR-3), utvalg og rangering (FR-5), nivåregler (FR-19), sjekk av KI-svar (FR-13), bekledningstips og varselplan (FR-9, FR-10) |
 | `turforslag/` | Nettsiden: sider, skjemaer, databasemodeller, maler, CSS og JavaScript | Søkeskjemaet, turforslaget, historikken, konto |
 | `tjenester/` | Kontakten med tjenester utenfor appen | Værvarsel fra MET, KI fra Anthropic |
 | `skript/` | Byggeskriptet som lager turdatabasen | Henter rutelinjer og høyder fra Kartverket |
