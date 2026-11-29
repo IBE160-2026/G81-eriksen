@@ -40,12 +40,28 @@ class KildetreTest(unittest.TestCase):
 
     def test_pakkene_er_last(self):  # AR-1
         krav = (ROT / "requirements.txt").read_text(encoding="utf-8").split()
-        for linje in ["Django==6.1.3", "anthropic==2.6.0", "python-dotenv==1.2.4"]:
+        for linje in [
+            "Django==6.1.3",
+            "anthropic==2.6.0",
+            "httpx2==2.16.2",
+            "python-dotenv==1.2.4",
+        ]:
             self.assertIn(linje, krav)
         dev = (ROT / "requirements-dev.txt").read_text(encoding="utf-8").split()
         self.assertIn("-r", dev)
         self.assertIn("requirements.txt", dev)
         self.assertIn("ruff==0.17.4", dev)
+
+    def test_pyproject_og_requirements_har_samme_pakker(self):  # AR-1, AD-15
+        import tomllib
+
+        prosjekt = tomllib.loads((ROT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+        krav = {
+            linje.strip()
+            for linje in (ROT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+            if linje.strip() and not linje.startswith("#")
+        }
+        self.assertEqual(set(prosjekt["dependencies"]), krav)
 
     def test_alle_pakker_har_last_versjon(self):  # AR-1
         for fil in ["requirements.txt", "requirements-dev.txt"]:

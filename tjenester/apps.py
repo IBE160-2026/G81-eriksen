@@ -2,6 +2,6 @@ from django.apps import AppConfig
 
 
 class TjenesterConfig(AppConfig):
-    """Eksterne tjenester (MET og KI) kommer i senere stories (AR-1)."""
+    """Eksterne tjenester: KI (`tjenester/ki/`) og værvarsel fra MET (`tjenester/met.py`), AR-1."""
 
     name = "tjenester"

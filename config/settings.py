@@ -146,3 +146,6 @@ INNLOGGING_SPERRETID_MIN = 15
 # Grenser for KI-kall (FR-13, NFR-8, AD-10 punkt 9)
 KI_MAKS_PER_NETTLESER_TIME = 20
 KI_MAKS_PER_DOGN = 200
+
+# Etter en feil mot MET kalles ikke samme koordinat på nytt før ventetiden er over (NFR-2).
+MET_VENTETID_ETTER_FEIL_S = 60
