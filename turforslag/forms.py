@@ -9,10 +9,12 @@ import re
 from datetime import date
 
 from django import forms
+from django.conf import settings
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 
+from domene import onske as onske_regler
 from domene import tekst
 from domene.okt import Soketilstand
 from domene.sok import Sok
@@ -24,7 +26,10 @@ FEIL_DATO = "Velg en dato fra i dag til {dato}"  # godkjent 2026-11-28, Mikrotek
 FEIL_TURTYPE = "Velg en turtype fra listen"  # godkjent 2026-11-28, Mikrotekst
 FEIL_STARTPUNKT = "Velg et startpunkt fra listen"  # godkjent 2026-11-28, Mikrotekst
 
-FELTREKKEFOLGE = ("varighet", "dato", "turtype", "startpunkt")
+# Godkjent 2026-11-29, Mikrotekst (EXPERIENCE.md): feilen for for langt fritekstønske.
+FEIL_ONSKE = "Ønsket kan ha høyst {maks} tegn. Nå har det {n}."
+
+FELTREKKEFOLGE = ("varighet", "dato", "turtype", "startpunkt", "onske")
 
 # Felt som kan få fokus via `?fokus=` (FR-8: «Velg startpunkt»). Andre verdier ignoreres.
 FOKUSFELT = ("startpunkt",)
@@ -37,6 +42,8 @@ class SokForm(forms.Form):  # FR-4
     dato = forms.ChoiceField()
     turtype = forms.ChoiceField(required=False)
     startpunkt = forms.ChoiceField(required=False)
+    # `onske` (fritekst, FR-4) legges til i `__init__` bare når `FRITEKST_AKTIV` er på. Uten
+    # feltet ignorerer Django et `onske` i POST, så en manipulert POST gir ingen feil.
 
     def __init__(
         self,
@@ -48,6 +55,8 @@ class SokForm(forms.Form):  # FR-4
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
+        if settings.FRITEKST_AKTIV:
+            self.fields["onske"] = forms.CharField(required=False, strip=False)
         self.i_dag = i_dag
         self.fokus = fokus if fokus in FOKUSFELT else None
         datoer = tekst.datovalg(i_dag)
@@ -81,6 +90,18 @@ class SokForm(forms.Form):  # FR-4
             self.initial["turtype"] = sok.turtype or ""
             if sok.startpunkt_id in startpunkt_ider:
                 self.initial["startpunkt"] = sok.startpunkt_id
+
+    @property
+    def har_onske(self) -> bool:  # FR-4: fritekstfeltet finnes bare med `FRITEKST_AKTIV`
+        return "onske" in self.fields
+
+    def clean_onske(self) -> str:  # FR-4, NFR-8
+        """Rensket ønske. Over 200 tegn gir feil. Ønsket brukes ikke videre i 4.6."""
+        onske = onske_regler.rens_onske(self.cleaned_data.get("onske") or "")
+        antall = onske_regler.lengde_onske(onske)
+        if antall > onske_regler.MAKS_ONSKE:
+            raise ValidationError(FEIL_ONSKE.format(maks=onske_regler.MAKS_ONSKE, n=antall))
+        return onske
 
     def _valg(self, navn: str) -> list[tuple[str, str, bool]]:  # FR-4
         """(verdi, tekst, valgt) for feltet. Er ingen verdi valgt, er det første valget valgt."""

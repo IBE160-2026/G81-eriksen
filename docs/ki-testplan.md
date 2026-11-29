@@ -87,7 +87,7 @@ Vurdering: Hvor mange av begrunnelsene nevnte varigheten og turtypen når den va
 
 ## Fritekstønsket (fylles ut i story 4.7)
 
-Fritekstfeltet er ikke på plass før story 4.6 og 4.7. Raden under fylles ut da.
+Fritekstfeltet er bygget i story 4.6 (skrudd av via `FRITEKST_AKTIV`) og aktiveres i 4.7. Raden under fylles ut da.
 
 | # | Søk og fritekst | Tolkingen traff turene du ventet? | Nevnte begrunnelsen ønsket? | Merke | Merknad |
 |---|-----------------|-----------------------------------|-----------------------------|-------|---------|

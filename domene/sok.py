@@ -1,7 +1,8 @@
 """Søket som utvalget får inn: varighet, dato, turtype og startpunkt (FR-5).
 
 Søket er frosset, så `dataclasses.replace` kan lage endrede søk (1.12). Ugyldige verdier
-stoppes i `__post_init__` med `ValueError` på norsk. Fritekst kommer i Epic 4.
+stoppes i `__post_init__` med `ValueError` på norsk.
+Fritekstønsket (FR-4) valideres i `domene/onske.py` og er ikke en del av `Sok`.
 """
 
 from dataclasses import dataclass

@@ -426,6 +426,7 @@ h2,
 }
 
 .skjemafelt select,
+.skjemafelt textarea,
 .skjemafelt input:not([type="checkbox"]) {
   display: block;
   width: 100%;
@@ -441,8 +442,20 @@ h2,
 }
 
 .skjemafelt-feil select,
+.skjemafelt-feil textarea,
 .skjemafelt-feil input:not([type="checkbox"]) {
   border-color: var(--error);
+}
+
+/* Fritekstønske (FR-4): minst tre linjer, kan bare strekkes loddrett. */
+.skjemafelt textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.skjemafelt textarea {
+  min-height: calc(3 * var(--body-lg-line-height) + 2 * var(--spacing-2));
+  resize: vertical;
 }
 
 .hjelpetekst {

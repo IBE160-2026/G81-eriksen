@@ -170,8 +170,73 @@
     }
   }
 
+  // Teller for fritekstønsket (FR-4, UX-DR9, AR-18): «{n} / 200 tegn» og én opplesning i en
+  // aria-live-region når grensen passeres. Tegnene telles som på serveren (domene/onske.py):
+  // \r\n blir \n, mellomrom først og sist fjernes, og et emoji er ett tegn. Uten JS vises ingen
+  // teller, og grensen sjekkes ved innsending.
+  function antallTegn(tekst) {
+    // Mellomrom først og sist som i Python str.strip() (ikke JS-regex \s, som avviker for noen tegn).
+    var rom = "[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]";
+    var renset = tekst
+      .replace(/\r\n/g, "\n")
+      .replace(/\r/g, "\n")
+      .replace(new RegExp("^" + rom + "+|" + rom + "+$", "g"), "");
+    if (Array.from) {
+      return Array.from(renset).length;
+    }
+    return renset.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "_").length;
+  }
+
+  function onskeTeller() {
+    try {
+      var felt = document.querySelector("textarea[data-onske]");
+      if (!felt) {
+        return;
+      }
+      var maks = 200;
+      var teller = document.createElement("p");
+      teller.className = "hjelpetekst caption";
+      teller.id = felt.id + "-teller";
+      var region = document.createElement("p");
+      region.className = "skjult-tekst";
+      region.setAttribute("aria-live", "polite");
+      var hint = document.getElementById(felt.id + "-hint");
+      var rad = hint || felt;
+      rad.parentNode.insertBefore(teller, rad.nextSibling);
+      teller.parentNode.insertBefore(region, teller.nextSibling);
+      felt.setAttribute("aria-describedby", (felt.getAttribute("aria-describedby") || "") + " " + teller.id);
+      var varslet = false;
+      // stille: bare tellerteksten oppdateres (første kjøring og gjenopprettet tekst), så en
+      // skjermleser ikke får opplesning av en region som nettopp er satt inn.
+      var oppdater = function (stille) {
+        var n = antallTegn(felt.value);
+        teller.textContent = n + " / " + maks + " tegn";
+        if (n > maks && !varslet) {
+          varslet = true;
+          if (stille !== true) {
+            region.textContent = "Ønsket kan ha høyst " + maks + " tegn.";
+          }
+        } else if (n <= maks && varslet) {
+          varslet = false;
+          region.textContent = "";
+        }
+      };
+      felt.addEventListener("input", function () {
+        oppdater(false);
+      });
+      // Nettleseren kan gjenopprette teksten etter at skriptet har kjørt (tilbake-knappen).
+      window.addEventListener("pageshow", function () {
+        oppdater(true);
+      });
+      oppdater(true);
+    } catch (feil) {
+      // Feiler stille.
+    }
+  }
+
   document.addEventListener("submit", vedInnsending);
   window.addEventListener("pageshow", vedVisning);
   giFokus();
   visPassord();
+  onskeTeller();
 })();
