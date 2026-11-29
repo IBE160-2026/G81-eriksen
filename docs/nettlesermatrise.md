@@ -1,6 +1,6 @@
 # Nettlesermatrise for kjerneflyten (story 6.8 del 4, AR-16)
 
-Kravet: kjerneflyten virker i de to nyeste versjonene av Chrome, Edge, Firefox og Safari, også på mobil, uten polyfills. Side som testes: `https://your-next-adventure.vercel.app/` (bygd fra `main`, commit fb903f6 og eldre; sjekk ikke gjentatt etter siste merge).
+Kravet: kjerneflyten virker i de to nyeste versjonene av Chrome, Edge, Firefox og Safari, også på mobil, uten polyfills. Side som testes: `https://your-next-adventure.vercel.app/` (Chrome og Edge ble kjørt mot bygg fra `main` rundt fb903f6, Firefox mot bygget etter PR #88. Produksjonen er nå bygd fra `00b44cf`, der bare dokumentasjon er endret siden; testen er ikke gjentatt på det bygget).
 
 ## Kjerneflyten som testes (9 steg)
 
