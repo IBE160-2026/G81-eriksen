@@ -2,7 +2,7 @@
 title: 'Story 4.6 (P2): Ola kan skrive et fritekstønske'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'dcaa14f'
 route: 'dispatch'
 review_loop_iteration: 1
