@@ -77,10 +77,10 @@ development_status:
   4-7-p2-ki-tolker-fritekstønsket: backlog
   epic-4-retrospective: optional
 
-  epic-5: in-progress
+  epic-5: done
   5-1-p2-bekledningstipsene-lages-etter-faste-regler: done
   5-2-p2-værvarselet-hentes-fra-met-via-en-buffer: done
-  5-3-p2-ola-ser-bekledningstips-på-turforslaget: review
+  5-3-p2-ola-ser-bekledningstips-på-turforslaget: done
   epic-5-retrospective: optional
 
   epic-6: in-progress

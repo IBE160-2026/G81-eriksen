@@ -2,7 +2,7 @@
 title: 'Story 5.3 (P2): Ola ser bekledningstips på turforslaget'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'f23aee3'
 route: 'dispatch'
 review_loop_iteration: 1
