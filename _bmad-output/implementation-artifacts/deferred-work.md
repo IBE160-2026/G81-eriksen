@@ -101,9 +101,6 @@
   summary: Story 6.8 del 2: test av README i rent miljø (under 20 min, to OS) og dokumentasjon i docs/ med avvik rettet i README.
   evidence: Splittet fra 6.8 2026-11-28; krever manuell kjøring av Hannah på en maskin uten utviklingsmiljø.
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-8-readme-rotmappe-og-kutt.md`
-  summary: Story 6.8 del 3: historikksjekk (git log --all på filnavn, søk etter sk-ant- m.m.) og kontroll av commit-/PR-meldinger mot FR/NFR-ID, dokumentert i docs/.
-  evidence: Splittet fra 6.8 2026-11-28; egen leveranse uavhengig av README.
-- source_spec: `_bmad-output/implementation-artifacts/spec-6-8-readme-rotmappe-og-kutt.md`
   summary: Story 6.8 del 4: kjerneflyt-test i to nyeste Chrome, Edge, Firefox og Safari (også mobil) og siste UU-/testrunde før innlevering, dokumentert i docs/.
   evidence: Splittet fra 6.8 2026-11-28; overlapper 6.6 og krever manuell testing.
 
