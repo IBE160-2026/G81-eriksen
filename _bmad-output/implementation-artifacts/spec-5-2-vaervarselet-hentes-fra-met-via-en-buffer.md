@@ -2,7 +2,7 @@
 title: 'Story 5.2 (P2): Værvarselet hentes fra MET via en buffer'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 baseline_commit: '29c5d98'
 route: 'dispatch'
 review_loop_iteration: 1
