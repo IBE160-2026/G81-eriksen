@@ -68,6 +68,10 @@ med hele sidetittelen, så forbedring.js kan sette document.title etter byttet.
           </details>
         </section>
 
+        {# Bekledningstips (FR-9, FR-10, UX-DR12 punkt 8): etter Forklaringspanel, før knappene. #}
+        {# Hele seksjonen finnes bare når viewet har en `bekledning`, så det blir ikke tomrom. #}
+        {% if bekledning %}{% include "turforslag/_bekledningstips.html" %}{% endif %}
+
         {# FR-7 (1.11): «Nytt forslag» er POST med CSRF og PRG. `tur` er turen som vises, så #}
         {# serveren bare går ett steg videre (dobbeltklikk). forbedring.js henter fragmentet. #}
         {# FR-16: «Registrer gjennomført tur» er sekundærknapp (lenke) for innlogget. Gjesteflyten er story 2.5. #}

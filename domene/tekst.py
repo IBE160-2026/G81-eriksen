@@ -20,6 +20,7 @@ from domene.sok import (
     VARIGHET_STEG_MIN,
     Sok,
 )
+from domene.tips import Grunn
 from domene.tur import TURTYPER, Form, Tur, Turniva, total_hoydemeter_m, total_lengde_m
 from domene.utvalg import Endringsforslag, Status
 
@@ -230,6 +231,65 @@ def formater_dato(dato: date) -> str:  # FR-4
 def formater_dato_valg(dato: date) -> str:  # FR-4. Formatet er godkjent i Mikrotekst.
     """«Lørdag 7. november»: teksten i datovalget."""
     return f"{_UKEDAGER[dato.weekday()].capitalize()} {formater_dato(dato)}"
+
+
+def formater_ukedag(dato: date) -> str:  # FR-9
+    """«lørdag»: ukedagen med små bokstaver."""
+    return _UKEDAGER[dato.weekday()]
+
+
+def formater_dato_med_ukedag(dato: date) -> str:  # FR-10
+    """«lørdag 28. november»: datoen i meldingen om manglende værvarsel."""
+    return f"{formater_ukedag(dato)} {formater_dato(dato)}"
+
+
+# Mikrotekst › Bekledningstips (EXPERIENCE.md l.143–147, UX-DR31).
+BEKLEDNING_OVERSKRIFT = "Bekledningstips for {dag}"
+BEKLEDNING_GRUNNLAG = "Etter værvarselet for startpunktet kl. 10–16."  # Godkjent (mock)
+BEKLEDNING_KREDITERING = "Data fra MET Norge"  # NFR-7
+BEKLEDNING_KREDITERING_URL = "https://www.met.no/"
+# Godkjent 2026-11-29, Mikrotekst («Uten værvarsel, for langt frem»).
+BEKLEDNING_FOR_LANGT_FREM = (
+    "Jeg har ikke værvarsel for {dato} ennå, så jeg kan ikke gi bekledningstips. "
+    "Varselet kommer omtrent 9–10 dager før."
+)
+# Godkjent 2026-11-29, Mikrotekst («Uten værvarsel, MET svarer ikke»).
+BEKLEDNING_UTILGJENGELIG = (
+    "Jeg får ikke hentet værvarselet akkurat nå, så jeg kan ikke gi bekledningstips."
+)
+
+
+@dataclass(frozen=True)
+class BekledningsVisning:  # FR-9, FR-10
+    """Bekledningstips på Turforslag, ferdig formatert. Enten tips eller en melding."""
+
+    overskrift: str
+    tips: tuple[str, ...] = ()
+    grunnlag: str = ""
+    kreditering: str = ""
+    kreditering_url: str = ""
+    melding: str = ""
+
+
+def bekledningsvisning(  # FR-9, FR-10, NFR-7
+    dato: date, tips: Iterable[str] = (), grunn: Grunn | None = None
+) -> BekledningsVisning:
+    """Seksjonen for datoen: tips fra værvarselet, eller meldingen som forklarer hvorfor ikke."""
+    overskrift = BEKLEDNING_OVERSKRIFT.format(dag=formater_ukedag(dato))
+    tips = tuple(tips)
+    if tips:
+        return BekledningsVisning(
+            overskrift,
+            tips=tips,
+            grunnlag=BEKLEDNING_GRUNNLAG,
+            kreditering=BEKLEDNING_KREDITERING,
+            kreditering_url=BEKLEDNING_KREDITERING_URL,
+        )
+    if grunn == Grunn.FOR_LANGT_FREM:
+        melding = BEKLEDNING_FOR_LANGT_FREM.format(dato=formater_dato_med_ukedag(dato))
+    else:
+        melding = BEKLEDNING_UTILGJENGELIG
+    return BekledningsVisning(overskrift, melding=melding)
 
 
 def formater_dato_kort(dato: date) -> str:  # FR-6

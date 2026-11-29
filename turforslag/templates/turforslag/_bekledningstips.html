@@ -1,0 +1,17 @@
+{% comment %}
+Bekledningstips (FR-9, FR-10, FR-17, NFR-7, UX-DR20/21). Viewet gir `bekledning`
+(tekst.BekledningsVisning) og tar med partialen bare når seksjonen skal vises.
+Med tips: grunnlagslinje, «Data fra MET Norge» som lenke rett etter, og tipsene som liste med
+prikker fra side.css. Uten tips: Melding (info), uten fokus, så fokus blir på h1.
+{% endcomment %}
+<section class="bekledningstips" aria-labelledby="bekledningstips-tittel">
+  <h2 class="eyebrow" id="bekledningstips-tittel">{{ bekledning.overskrift }}</h2>
+  {% if bekledning.tips %}
+    <p class="caption">{{ bekledning.grunnlag }} <a href="{{ bekledning.kreditering_url }}" rel="noopener">{{ bekledning.kreditering }}</a></p>
+    <ul class="bekledningsliste body-md">
+      {% for tips in bekledning.tips %}<li>{{ tips }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    {% include "turforslag/_melding.html" with type="info" tittel=bekledning.melding %}
+  {% endif %}
+</section>

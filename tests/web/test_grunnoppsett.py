@@ -407,11 +407,18 @@ class StilarkTest(SimpleTestCase):
             ".ut-no",
             ".handlingslenke",
             ".forklaringspanel summary",
+            ".bekledningstips .caption a",
         ):
             with self.subTest(selektor=selektor):
                 regel = deklarasjoner_for(self.css, selektor)
                 self.assertEqual(regel["min-height"], "var(--touch-target-min)")
-        for selektor in (".turtypekort", ".sokeoppsummering a", ".ut-no", ".handlingslenke"):
+        for selektor in (
+            ".turtypekort",
+            ".sokeoppsummering a",
+            ".ut-no",
+            ".handlingslenke",
+            ".bekledningstips .caption a",
+        ):
             with self.subTest(selektor=selektor):
                 self.assertEqual(
                     deklarasjoner_for(self.css, selektor)["min-width"], "var(--touch-target-min)"
