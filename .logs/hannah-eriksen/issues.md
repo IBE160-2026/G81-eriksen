@@ -160,4 +160,4 @@
 
 - [x] 2026-11-29 [story-5-2](943-2026-11-29-story-5-2.md) — merge status/story-5-1-done og PR for 5.2; sjekk preview-bygget (migrate på Postgres); ekte MET-kall ikke prøvd; sett 5.2 done; deretter 5.3 (løst 2026-11-29: migrasjon 0002 kjørt i produksjon, README-søket gir Nøklevann rundt først, 5.2 done; ekte MET-kall gjenstår i deferred-work.md; neste er 5.3)
 
-- [ ] 2026-11-29 [story-5-3](942-2026-11-29-story-5-3.md) — merge PR for 5.3; sjekk produksjon (ekte MET fra Vercel, tips eller melding); sett 5.3 done og epic-5 done; deretter 4.6/4.7
+- [x] 2026-11-29 [story-5-3](942-2026-11-29-story-5-3.md) — merge PR for 5.3; sjekk produksjon (ekte MET fra Vercel, tips eller melding); sett 5.3 done og epic-5 done; deretter 4.6/4.7 (løst 2026-11-29: produksjon viser tips fra ekte MET på 360 og 1280 px; 5.3 og epic 5 done)
