@@ -42,7 +42,7 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 | 2 | NFR-9 Mørk modus | 6.3 | Planlagt |
 | 3 | Turillustrasjon (FR-6) | 6.1 | Planlagt |
 | 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Planlagt |
-| 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Planlagt |
+| 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | 5.1 levert (reglene i `domene/tips.py`), 5.2 og 5.3 planlagt |
 | 6 | FR-20 Turtypepreferanse | 3.5 | Levert |
 | – | Tur 16–30 (FR-1) | 6.2 | Planlagt |
 
@@ -176,7 +176,7 @@ G81-eriksen/
 
 ```text
   config/                Django-oppsett (settings, miljø, urls)
-  domene/                rene Python-regler uten Django: søk, utvalg, nivå, tid, tekst, økt
+  domene/                rene Python-regler uten Django: søk, utvalg, nivå, tid, tekst, økt, tips
   turforslag/            Django-appen: skjemaer, visninger, maler, statiske filer, turmodeller
   tjenester/             tjenester mot eksterne systemer: KI (`ki/`: grensesnitt, ekte og falsk tjeneste, reservemal, sjekk, grense og logg). Har også `models.py`, `apps.py` og `migrations/` for tilstand som deles av KI-grensene. Værtjenesten (epic 5) er ikke laget
   data/                  turdatabasen (`turer.geojson`) og kurateringsliste
