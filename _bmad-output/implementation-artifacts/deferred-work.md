@@ -117,5 +117,5 @@
   evidence: Review 2026-11-29: en verdi kl. 15.30 telles ikke med i nedbørssummen. Gjelder bare hvis 5.2 slipper gjennom ikke-hele timer.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-vaervarselet-hentes-fra-met-via-en-buffer.md`
-  summary: Kjør 5.2 mot ekte MET og Neon: kontroller at migrasjon 0002 virker på Postgres (preview-bygget på Vercel kjører `migrate`), at et ekte Locationforecast-svar tolkes riktig, og at `Expires`/`Last-Modified` fra MET stemmer med antagelsene i testene.
+  summary: Kjør 5.2 mot ekte MET: kontroller at et ekte Locationforecast-svar tolkes riktig (migrasjon 0002 er kjørt på Neon i produksjonsbygget 2026-11-29), og at `Expires`/`Last-Modified` fra MET stemmer med antagelsene i testene.
   evidence: Review 2026-11-29: alle tester bruker lagrede svar og SQLite; ingen ekte MET-kall er gjort. Race mellom SELECT og INSERT i `update_or_create` (IntegrityError) er ikke testet (Django 6 håndterer den). 304-stien bruker `rad.save` på en rad lest før kallet; slettes raden i mellomtiden, gir det `UTILGJENGELIG` uten ventetid. Svært sjeldent.

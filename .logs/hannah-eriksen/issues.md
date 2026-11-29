@@ -158,4 +158,4 @@
 
 - [ ] 2026-11-29 [story-5-1](944-2026-11-29-story-5-1.md) — merge PR for 5.1; sett 5.1 done; 5.2 må avklare hele timer fra MET (deferred-work.md); deretter 5.2
 
-- [ ] 2026-11-29 [story-5-2](943-2026-11-29-story-5-2.md) — merge status/story-5-1-done og PR for 5.2; sjekk preview-bygget (migrate på Postgres); ekte MET-kall ikke prøvd; sett 5.2 done; deretter 5.3
+- [x] 2026-11-29 [story-5-2](943-2026-11-29-story-5-2.md) — merge status/story-5-1-done og PR for 5.2; sjekk preview-bygget (migrate på Postgres); ekte MET-kall ikke prøvd; sett 5.2 done; deretter 5.3 (løst 2026-11-29: migrasjon 0002 kjørt i produksjon, README-søket gir Nøklevann rundt først, 5.2 done; ekte MET-kall gjenstår i deferred-work.md; neste er 5.3)
