@@ -143,8 +143,8 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Bekledningstips | De seks tipsene i FR-9, ordrett, for eksempel «Gode sko og litt mat og drikke» | PRD |
 | Grunnlag for tips | «Etter værvarselet for startpunktet kl. 10–16.» | Godkjent (mock) |
 | Kreditering for værdata | «Data fra MET Norge» (lenke til MET Norge), rett etter grunnlagslinjen | PRD (NFR-7). MET-formen: Godkjent (memlog) |
-| Uten værvarsel, for langt frem | «Jeg har ikke værvarsel for lørdag 28. november ennå, så jeg kan ikke gi bekledningstips. Varselet kommer omtrent 9–10 dager før.» | [ASSUMPTION] |
-| Uten værvarsel, MET svarer ikke | «Jeg får ikke hentet værvarselet akkurat nå, så jeg kan ikke gi bekledningstips.» | [ASSUMPTION] |
+| Uten værvarsel, for langt frem | «Jeg har ikke værvarsel for lørdag 28. november ennå, så jeg kan ikke gi bekledningstips. Varselet kommer omtrent 9–10 dager før.» | Godkjent 2026-11-29 |
+| Uten værvarsel, MET svarer ikke | «Jeg får ikke hentet værvarselet akkurat nå, så jeg kan ikke gi bekledningstips.» | Godkjent 2026-11-29 |
 | Kartfliser feiler | «Kartet kunne ikke lastes. Ruten er beskrevet i "Kartet i tekst".» og «Prøv igjen» | [ASSUMPTION] |
 | Kart på berøringsskjerm | «Bruk to fingre for å flytte kartet» | [ASSUMPTION] |
 | Kartknapper og lenke på kartet | «Zoom inn», «Zoom ut» (synlig som + og −), «Vis hele ruten», lenken «Kartet i tekst» | Godkjent (mock) |
