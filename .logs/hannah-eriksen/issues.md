@@ -155,3 +155,5 @@
 - [ ] 2026-11-29 [story-6-8-del-4](946-2026-11-29-story-6-8-del-4.md) — Firefox, Safari og mobil (docs/nettlesermatrise.md), favicon 404 (F1), siste test-/axe-runde; sjekk at testbrukerens heving er tilbake etter publisering
 
 - [ ] 2026-11-29 [story-6-8-del-4-firefox](945-2026-11-29-story-6-8-del-4-firefox.md) — Safari (Mac, iOS) og Chrome Android, forrige nettleserversjoner, siste test-/axe-runde (docs/nettlesermatrise.md)
+
+- [ ] 2026-11-29 [story-5-1](944-2026-11-29-story-5-1.md) — merge PR for 5.1; sett 5.1 done; 5.2 må avklare hele timer fra MET (deferred-work.md); deretter 5.2
