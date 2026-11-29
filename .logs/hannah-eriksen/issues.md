@@ -153,3 +153,5 @@
 - [ ] 2026-11-29 [story-6-8-del-3](947-2026-11-29-story-6-8-del-3.md) — 6.8 del 4 (nettlesermatrise) og 2. OS for README gjenstår; NFR-6 bare indirekte oppfylt (se docs/historikk-og-sporbarhet.md)
 
 - [ ] 2026-11-29 [story-6-8-del-4](946-2026-11-29-story-6-8-del-4.md) — Firefox, Safari og mobil (docs/nettlesermatrise.md), favicon 404 (F1), siste test-/axe-runde; sjekk at testbrukerens heving er tilbake etter publisering
+
+- [ ] 2026-11-29 [story-6-8-del-4-firefox](945-2026-11-29-story-6-8-del-4-firefox.md) — Safari (Mac, iOS) og Chrome Android, forrige nettleserversjoner, siste test-/axe-runde (docs/nettlesermatrise.md)

@@ -20,9 +20,9 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 
 | Nettleser | Versjon | OS / enhet | Dato | Steg 1–9 | Konsollfeil | Polyfills |
 |---|---|---|---|---|---|---|
-| Chrome | 154.0.8037.98 | Windows 11, PC | 29.11.2026 | 9 av 9 OK | bare `favicon.ico` 404 (F1) | ingen |
-| Edge | 155.0.4283.45 | Windows 11, PC | 29.11.2026 | 9 av 9 OK | bare `favicon.ico` 404 (F1) | ingen |
-| Firefox | | | | **ikke testet** | | |
+| Chrome | 154.0.8037.98 | Windows 11, PC | 29.11.2026 | 9 av 9 OK | bare `favicon.ico` 404 (F1, senere rettet) | ingen |
+| Edge | 155.0.4283.45 | Windows 11, PC | 29.11.2026 | 9 av 9 OK | bare `favicon.ico` 404 (F1, senere rettet) | ingen |
+| Firefox | 161.0 | Windows 11, PC | 29.11.2026 | 9 av 9 OK (nivåheving «Nøklevann rundt» vist i steg 7) | ingen | ingen |
 | Safari (Mac) | | | | **ikke testet** | | |
 | Chrome Android | | | | **ikke testet** | | |
 | Safari iOS | | | | **ikke testet** | | |
@@ -31,9 +31,9 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 
 ### Hva som ikke er gjort (gjenstår i 6.8 del 4)
 
-- **Firefox, Safari (macOS og iOS) og Chrome på Android** er ikke testet. Ingen av dem er installert på maskinen, og Safari og mobil krever ekte utstyr. Må gjøres av Hannah eller en annen, med de samme 9 stegene. Gjør steg 7 før andre innloggede søk (se «Bivirkning» under).
+- **Safari (macOS og iOS) og Chrome på Android** er ikke testet. Safari og mobil krever ekte utstyr. Må gjøres av Hannah eller en annen, med de samme 9 stegene. Gjør steg 7 før andre innloggede søk (se «Bivirkning» under).
 - **«De to nyeste versjonene»:** bare den nyeste versjonen av Chrome og Edge er testet. Forrige versjon er ikke testet.
-- **Fremgangsmåte:** Chrome og Edge ble kjørt automatisk (headless, `puppeteer-core` mot de installerte nettleserne, skript utenfor repoet), ikke for hånd. Det viser at flyten og kartet virker, men ikke utseende. Skjermbilder er ikke tatt.
+- **Fremgangsmåte:** Chrome, Edge og Firefox ble kjørt automatisk (headless, `puppeteer-core` mot Chrome og Edge, og mot en Firefox 161 hentet med `@puppeteer/browsers` til en mappe utenfor repoet; skript utenfor repoet), ikke for hånd. Det viser at flyten og kartet virker, men ikke utseende. Skjermbilder er ikke tatt.
 - **Siste runde før innlevering** (alle tester og axe på Søk, Turforslag og Historikk etter siste endring på `main`) er ikke gjort. Den gjøres når alt annet er merget.
 
 ## Funn
