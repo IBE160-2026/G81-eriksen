@@ -40,7 +40,7 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 
 | Nr | Funn | Alvorlighet | Status |
 |---|---|---|---|
-| F1 | `/favicon.ico` gir 404 på alle sider, og Chrome og Edge logger det som en konsollfeil. Appen har ikke favorittikon. | Lav (ingen funksjon rammes) | Ikke rettet. Legg til ikon eller `<link rel="icon" href="data:,">` hvis den skal bort. |
+| F1 | `/favicon.ico` gir 404 på alle sider, og Chrome og Edge logget det som en konsollfeil. Appen hadde ikke favorittikon. | Lav (ingen funksjon rammes) | **Rettet** (PR #87): `favicon.svg` lenket i `base.html`. Kontrollert på publisert side 29.11.2026: `/static/favicon.svg` gir 200 `image/svg+xml`, og forsiden gir ingen konsollfeil i Chrome 154 og Edge 155. Safari og Firefox er ikke sjekket (Safari kan fortsatt be om `/favicon.ico`). |
 
 ## Bivirkning på produksjon
 
