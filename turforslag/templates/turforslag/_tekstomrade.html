@@ -1,0 +1,14 @@
+{% comment %}
+Fritekstønske (FR-4, UX-DR9, UX-DR10): <textarea> uten maxlength, så inntastingen ikke stopper ved
+200 tegn. Grensen sjekkes på serveren (domene/onske.py). forbedring.js legger til telleren
+«{n} / 200 tegn» og en aria-live-region ([data-onske]), så uten JavaScript vises ingen teller.
+Bruk: {% include "turforslag/_tekstomrade.html" with felt=skjema.onske %}
+Ved feil: feilen står rett under feltet og over hjelpeteksten, aria-invalid og aria-describedby (feil først).
+{# Godkjent 2026-11-29, Mikrotekst: feilmeldingen (se forms.py) og opplesningen (forbedring.js). #}
+{% endcomment %}
+<div class="skjemafelt{% if felt.errors %} skjemafelt-feil{% endif %}">
+  <label class="label" for="{{ felt.name }}">Fritekstønske <span class="valgfritt">(valgfritt)</span></label>
+  <textarea id="{{ felt.name }}" name="{{ felt.name }}" rows="3" data-onske placeholder="For eksempel &quot;rundt 5 km&quot; eller &quot;forbi et vann&quot;"{% if felt.errors %} aria-invalid="true" aria-describedby="{{ felt.name }}-feil {{ felt.name }}-hint"{% else %} aria-describedby="{{ felt.name }}-hint"{% endif %}{% if felt.form.forste_feil == felt.name %} autofocus{% endif %}>{{ felt.value|default_if_none:""|slice:":1000" }}</textarea>
+  {% if felt.errors %}{% include "turforslag/_feltfeil.html" with feil_id=felt.name|add:"-feil" feil=felt.errors.0 %}{% endif %}
+  <p class="hjelpetekst caption" id="{{ felt.name }}-hint">Jeg prøver å ta hensyn til ønsket ditt.</p>
+</div>

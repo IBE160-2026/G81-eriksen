@@ -8,7 +8,7 @@
 
 {% block innhold %}
   {# FR-4, UX-DR6/7/10/11: Søk (Turkort). Rekkefølgen følger DESIGN.md › Layout & Spacing › Søk. #}
-  {# Tekstene er ordrett fra EXPERIENCE.md › Mikrotekst. Ingen fritekst i Epic 1. #}
+  {# Tekstene er ordrett fra EXPERIENCE.md › Mikrotekst. Fritekstønsket (4.6) vises bare med FRITEKST_AKTIV. #}
   <div class="sok">
     <h1 class="display" tabindex="-1">Hvor lang tid har du?</h1>
     {% if utilgjengelig %}
@@ -43,6 +43,9 @@
       {% include "turforslag/_turtypekort.html" with felt=skjema.turtype valg=skjema.turtypevalg %}
 
       {% include "turforslag/_velgfelt.html" with felt=skjema.startpunkt valg=skjema.startpunktvalg etikett="Startpunkt" valgfritt=True hint="Jeg har foreløpig bare turer i Oslo-området." %}
+
+      {# Fritekstønske (FR-4, UX-DR9): etter Startpunkt, bare når FRITEKST_AKTIV er på. #}
+      {% if skjema.har_onske %}{% include "turforslag/_tekstomrade.html" with felt=skjema.onske %}{% endif %}
 
       <button class="knapp-primaer" type="submit">Finn en tur</button>
     </form>

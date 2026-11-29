@@ -123,7 +123,7 @@ class SokTest(TestCase):
         self.assertEqual(plasser, sorted(plasser))
         self.assertLess(innhold.index("<legend"), innhold.index('name="turtype"'))
 
-    def test_ingen_fritekst_og_ingen_style(self, _):  # FR-4 (Epic 1), AR-17
+    def test_ingen_fritekst_uten_bryter_og_ingen_style(self, _):  # FR-4, AR-17
         svar = self.client.get("/")
         self.assertNotContains(svar, "<textarea")
         self.assertNotContains(svar, "Fritekst")

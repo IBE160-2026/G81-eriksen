@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 En bruker med konto kan registrere og vurdere turene sine. Tjenesten bruker vurderingene til å foreslå riktig nivå og variasjon neste gang. Tilpasningen følger enkle, faste regler som alltid kan forklares. KI tolker bare ønsker og formulerer begrunnelser, og velger aldri en tur utenfor den kuraterte turdatabasen.
 
-**Hva appen kan nå:** Brukeren velger tid, dato, startpunkt og turtype og får ett turforslag fra en kontrollert database med 15 turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå og estimert tid. Hen kan be om nytt forslag, og får forslag til hva som kan endres når ingen tur passer. Hen kan lage konto, registrere og vurdere turer og se historikken. Nivåtaket og turtypene hen har vært fornøyd med styrer forslagene, og begrunnelsen skrives av KI med en fast mal som reserve. Hen ser bekledningstips for startpunktet ut fra værvarselet fra MET, eller en melding når varselet mangler. Fritekstønske (story 4.6 og 4.7) er ikke laget ennå.
+**Hva appen kan nå:** Brukeren velger tid, dato, startpunkt og turtype og får ett turforslag fra en kontrollert database med 15 turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå og estimert tid. Hen kan be om nytt forslag, og får forslag til hva som kan endres når ingen tur passer. Hen kan lage konto, registrere og vurdere turer og se historikken. Nivåtaket og turtypene hen har vært fornøyd med styrer forslagene, og begrunnelsen skrives av KI med en fast mal som reserve. Hen ser bekledningstips for startpunktet ut fra værvarselet fra MET, eller en melding når varselet mangler. Fritekstønske (story 4.6 og 4.7): feltet og valideringen er bygget (4.6) men skrudd av (`FRITEKST_AKTIV`) til KI tolker ønsket (4.7).
 
 **Prøv dette (testbrukeren, FR-21):** logg inn med `testbruker@example.com` og `Testbruker2026` (se avsnittet «Testbrukeren» under [Installasjon og kjøring](#installasjon-og-kjøring)), velg startpunkt Østmarksetra og varighet 4 timer, og søk. Den blå turen «Nøklevann rundt» kommer først, med begrunnelsen «Du får en blå tur fordi de tre siste grønne turene var lette for deg.» Det viser personaliseringen uten at du må gå turer selv. Flere søk å prøve står under Installasjon og kjøring.
 
@@ -28,7 +28,7 @@ Teknologi: Python og Django, SQLite lokalt og Postgres hos Neon på den publiser
 | UX | Ferdig | [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-G81-eriksen-2026-11-06/EXPERIENCE.md) og [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G81-eriksen-2026-11-06/DESIGN.md) |
 | Arkitektur | Ferdig | [Arkitektur](docs/arkitektur.md) |
 | Epics og stories | Ferdig: 6 epics og 41 stories | [epics.md](_bmad-output/planning-artifacts/epics.md) |
-| Implementering og testing | Pågår: epic 1, 2 og 3 er ferdige, epic 4 er ferdig til og med story 4.5 (KI skriver begrunnelsen), epic 5 (bekledningstips) er levert, og story 6.5 og 6.7 er ferdige. Ikke laget: 4.6 og 4.7, 6.1–6.4 og 6.6 del 2 (UU og mobil på ekte utstyr; del 1 i Chrome er gjort). Story 6.8 (repo og README for sensor) er delvis gjort. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| Implementering og testing | Pågår: epic 1, 2 og 3 er ferdige, epic 4 er ferdig til og med story 4.5 (KI skriver begrunnelsen), epic 5 (bekledningstips) er levert, og story 6.5 og 6.7 er ferdige. Ikke laget: 4.7 (4.6 er levert, men feltet er av), 6.1–6.4 og 6.6 del 2 (UU og mobil på ekte utstyr; del 1 i Chrome er gjort). Story 6.8 (repo og README for sensor) er delvis gjort. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 
 **Dokumentasjon av testing og kvalitet:** [kartfarger](docs/kartfarger.md) (story 6.5: kartfargene målt mot kartfliser, med [skjermbilder](docs/skjermbilder/)), [brukertest: testplan](docs/brukertest-testplan.md), [invitasjon](docs/brukertest-invitasjon.md) og [resultat](docs/brukertest-resultat.md) (story 6.7), [UU og mobil, del 1: testplan](docs/uu-og-mobil-testplan.md) og [resultat](docs/uu-og-mobil-resultat.md) (story 6.6, del 2 med ekte utstyr gjenstår), [README i rent miljø](docs/rent-miljo-test.md) (story 6.8 del 2), [testplan for KI-kvalitet](docs/ki-testplan.md) og [kontroll av turdatabasen](docs/kontroll-turdatabasen.md).
 
@@ -41,7 +41,7 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 | 1 | FR-17.1 Fremgang mot neste nivå | 6.4 | Planlagt |
 | 2 | NFR-9 Mørk modus | 6.3 | Planlagt |
 | 3 | Turillustrasjon (FR-6) | 6.1 | Planlagt |
-| 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Planlagt |
+| 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | 4.6 levert (feltet er av), 4.7 planlagt |
 | 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Levert: 5.1 (reglene i `domene/tips.py`), 5.2 (MET-tjenesten i `tjenester/met.py`) og 5.3 (Bekledningstips på turforslaget) |
 | 6 | FR-20 Turtypepreferanse | 3.5 | Levert |
 | – | Tur 16–30 (FR-1) | 6.2 | Planlagt |
