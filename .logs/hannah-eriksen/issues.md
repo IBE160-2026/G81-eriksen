@@ -157,3 +157,5 @@
 - [ ] 2026-11-29 [story-6-8-del-4-firefox](945-2026-11-29-story-6-8-del-4-firefox.md) — Safari (Mac, iOS) og Chrome Android, forrige nettleserversjoner, siste test-/axe-runde (docs/nettlesermatrise.md)
 
 - [ ] 2026-11-29 [story-5-1](944-2026-11-29-story-5-1.md) — merge PR for 5.1; sett 5.1 done; 5.2 må avklare hele timer fra MET (deferred-work.md); deretter 5.2
+
+- [ ] 2026-11-29 [story-5-2](943-2026-11-29-story-5-2.md) — merge status/story-5-1-done og PR for 5.2; sjekk preview-bygget (migrate på Postgres); ekte MET-kall ikke prøvd; sett 5.2 done; deretter 5.3

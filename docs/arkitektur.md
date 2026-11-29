@@ -35,7 +35,7 @@ Koden er delt i fire lag, og hvert lag er én mappe (AD-2). Mappestrukturen er a
 | --- | --- | --- |
 | `domene/` | Alle reglene, skrevet i vanlig Python uten Django | Gradering (FR-2), estimert tid (FR-3), utvalg og rangering (FR-5), nivåregler (FR-19), sjekk av KI-svar (FR-13), bekledningstips og varselplan (FR-9, FR-10) |
 | `turforslag/` | Nettsiden: sider, skjemaer, databasemodeller, maler, CSS og JavaScript | Søkeskjemaet, turforslaget, historikken, konto |
-| `tjenester/` | Kontakten med tjenester utenfor appen | Værvarsel fra MET, KI fra Anthropic |
+| `tjenester/` | Kontakten med tjenester utenfor appen | Værvarsel fra MET (`met.py`, med lagrede svar i `Vaerbuffer`), KI fra Anthropic (`ki/`) |
 | `skript/` | Byggeskriptet som lager turdatabasen | Henter rutelinjer og høyder fra Kartverket |
 
 ```mermaid
@@ -161,6 +161,7 @@ Alle tester kjøres med `python manage.py test` (AD-13) og trenger verken intern
 | SQLite | 3.37 eller nyere (følger med Python) |
 | Leaflet | 1.9.4 |
 | anthropic (Python-SDK) | 2.6.0, modell `claude-haiku-5-5` |
+| httpx2 (HTTP-klient for MET; følger også med anthropic) | 2.16.2 |
 | python-dotenv | 1.2.4 |
 | Ruff (kodestil, i `requirements-dev.txt`) | 0.17.4 |
 | psycopg[binary] (bare på Vercel) | 3.3.9 |
@@ -177,7 +178,7 @@ G81-eriksen/
   config/        Django-innstillinger
   turforslag/    nettsiden: sider, skjemaer, modeller, maler, CSS og JavaScript
   domene/        reglene, ren Python
-  tjenester/     MET og KI
+  tjenester/     MET (met.py) og KI (ki/)
   data/          kurateringsliste, OSM-uttrekk, turer.geojson, testbruker
   skript/        byggeskriptet for turdatabasen
   tests/         automatiske tester
