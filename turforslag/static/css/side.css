@@ -780,6 +780,53 @@ main:has(> .forslag) {
   padding-left: 18px;
 }
 
+/* Bekledningstips (FR-9, FR-10, UX-DR20). Prikkene er dekor (aprikos), aldri tekst. */
+.bekledningstips {
+  padding-top: var(--spacing-3);
+}
+
+.bekledningstips h2 {
+  margin: 0 0 2px;
+  color: var(--text-muted);
+}
+
+.bekledningstips .caption {
+  margin: 0 0 var(--spacing-2);
+  color: var(--text-muted);
+}
+
+.bekledningstips .caption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.bekledningsliste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bekledningsliste li {
+  position: relative;
+  padding: 2px 0 2px 20px;
+  overflow-wrap: anywhere;
+}
+
+.bekledningsliste li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 4px;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 /* --- Kart (FR-6, AR-10, UX-DR12, UX-DR13). DESIGN.md › Kart, Kreditering, Kartlag ---
    Alt oppå flisene bruker kart-tokenene (--map-*), like i lys og mørk modus. Høyden er den
    eneste faste høyden på siden og står i vh. overflow: hidden finnes bare i leaflet.css. */

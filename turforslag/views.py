@@ -24,6 +24,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from turforslag import (
+    bekledning,
     engangstoken,
     innloggingsgrense,
     kontosletting,
@@ -102,7 +103,12 @@ def forslag(request, sok_id):  # FR-6, FR-7
     mal = "turforslag/forslag.html"
     if request.headers.get("X-Fragment") == "1":  # 1.11: innholdet i <main> til forbedring.js
         mal = "turforslag/_forslag_innhold.html"
-    svar = render(request, mal, {"visning": visning, "sok_id": sok_id})
+    bekledningstips = bekledning.for_visning(visning, tilstand.sok.dato)  # FR-9, FR-10
+    svar = render(
+        request,
+        mal,
+        {"visning": visning, "sok_id": sok_id, "bekledning": bekledningstips},
+    )
     patch_vary_headers(svar, ["X-Fragment"])
     return svar
 
@@ -351,4 +357,7 @@ def historikk_tur(request, registrering_id):  # FR-17, FR-7, NFR-8
     visning = registrering.historikkvisning(request.user, registrering_id)
     if visning is None:
         raise Http404
-    return render(request, "turforslag/forslag.html", {"visning": visning})
+    bekledningstips = bekledning.for_visning(visning, timezone.localdate())  # FR-9: for i dag
+    return render(
+        request, "turforslag/forslag.html", {"visning": visning, "bekledning": bekledningstips}
+    )
