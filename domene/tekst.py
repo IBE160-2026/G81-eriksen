@@ -365,6 +365,22 @@ def rutekreditering(kilde: str) -> tuple[str, str]:  # NFR-7
     return "Kartverket", "https://www.kartverket.no/api-og-data/vilkar-for-bruk"
 
 
+# Turrutebasen på Geonorges kartkatalog (åpnet og lest 2026-11-30: siden viser datasettet).
+TURRUTEBASEN_URL = "https://kartkatalog.geonorge.no/metadata/d1422d17-6d95-4ef1-96ab-8af31744dd63"
+OSM_RUTEDATA_URL = "https://www.openstreetmap.org/copyright"
+
+
+def kildelenke(kilde: str) -> tuple[str, str, str]:  # FR-6, NFR-7
+    """(synlig tekst, skjult tekst, url) for lenken til rutekilden på turer uten ut.no-lenke.
+
+    Følger turens `kilde`: Turrutebasen hos Kartverket (datasettet på Geonorge) eller OSM.
+    """
+    navn, _ = rutekreditering(kilde)
+    if navn == "Kartverket":
+        return "Se rutedataene hos Kartverket", " (åpnes hos Kartverket)", TURRUTEBASEN_URL
+    return "Se rutedataene hos OpenStreetMap", " (åpnes hos OpenStreetMap)", OSM_RUTEDATA_URL
+
+
 def kart_geojson(tur: Tur) -> dict[str, Any]:  # FR-6, AR-10
     """GeoJSON-`Feature` med rutelinjen (WGS84, lon lat) til `kart.js` via `json_script`.
 
@@ -399,6 +415,9 @@ class Turvisning:  # FR-6
     kartbeskrivelse: str
     kart_navn: str
     kart_geojson: dict[str, Any] = field(hash=False)
+    kildelenke_tekst: str = ""  # FR-6: bare når turen mangler ut.no-lenke
+    kildelenke_skjult: str = ""
+    kildelenke_url: str = ""
     skrevet_med_ki: bool = False  # FR-12: «✦ Skrevet med KI» eller «Begrunnelse fra mal»
     illustrasjon: Illustrasjon | None = None  # FR-6: `None` = ingen figur
     illustrasjon_tekst: str = ""  # FR-6: bildeteksten (figcaption)
@@ -481,6 +500,7 @@ def _turvisning(
     skrevet_med_ki: bool = False,
 ) -> Turvisning:  # FR-6
     illustrasjon = lag_illustrasjon(tur)
+    kilde_tekst, kilde_skjult, kilde_url = ("", "", "") if tur.ut_no_url else kildelenke(tur.kilde)
     return Turvisning(
         id=tur.id,
         navn=tur.navn,
@@ -500,6 +520,9 @@ def _turvisning(
         kartbeskrivelse=kartbeskrivelse(tur),
         kart_navn=f"Kart over {tur.navn}",
         kart_geojson=kart_geojson(tur),
+        kildelenke_tekst=kilde_tekst,
+        kildelenke_skjult=kilde_skjult,
+        kildelenke_url=kilde_url,
         skrevet_med_ki=skrevet_med_ki,
         illustrasjon=illustrasjon,
         illustrasjon_tekst=illustrasjon_bildetekst(tur) if illustrasjon else "",

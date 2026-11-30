@@ -46,7 +46,9 @@ med hele sidetittelen, så forbedring.js kan sette document.title etter byttet.
             <p class="fakta fakta-tid"><span class="fact-value">{{ tur.tid }}</span> <span class="caption">(pauser ikke inkludert)</span></p>
           </div>
           {% if tur.ut_no_url %}
-            <a class="ut-no" href="{{ tur.ut_no_url }}">Se turen på ut.no<span aria-hidden="true">&nbsp;↗</span><span class="skjult-tekst"> (åpnes på ut.no)</span></a>
+            <a class="ut-no" href="{{ tur.ut_no_url }}" rel="noopener">Se turen på ut.no<span aria-hidden="true">&nbsp;↗</span><span class="skjult-tekst"> (åpnes på ut.no)</span></a>
+          {% elif tur.kildelenke_url %}
+            <a class="ut-no" href="{{ tur.kildelenke_url }}" rel="noopener">{{ tur.kildelenke_tekst }}<span aria-hidden="true">&nbsp;↗</span><span class="skjult-tekst">{{ tur.kildelenke_skjult }}</span></a>
           {% endif %}
         </div>
 

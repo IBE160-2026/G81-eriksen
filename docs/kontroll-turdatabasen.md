@@ -70,6 +70,17 @@ Med 25 m og 5 m treffer vi ut.no innen 2 % på Vettakollen, Nøklevann og Fuglem
 
 **Resultat:** 25 m og 5 m beholdes. Ingen konstanter i `domene/rute.py` er endret, og fixturene er ikke laget på nytt.
 
+## ut.no-lenker vurdert 2026-11-30
+
+Kontrollert 2026-11-30 av Claude i Chrome (bare lesing). Kriterier som over: lengde innen ±15 %, samme start og runde. Hannah bekrefter i PR-en.
+
+| Tur | ut.no (side) | Vurdering | Lengde vår / ut.no | Merknad |
+|---|---|---|---|---|
+| `rundtur-ulsrudvann` | [114629161](https://ut.no/turforslag/114629161) | SAMME | 1,65 / 1,7 km (−3 %) | Samme start og runde (research 2026-11-30). |
+| `dalivann-rundt` | [1111493523](https://ut.no/turforslag/1111493523) | TROLIG SAMME | 4,93 / 5,0 km (−1 %) | «Fottur rundt Dælivann», rundtur, «T-bane til Gjettum» og parkering ved start/slutt. Kartet viser en runde rundt Dælivann med stilk sørover mot Gjettum, som vår linje. Høydeprofilen går fra ca. 90 til 125 moh, i samme område som våre 100–122 moh. ut.no oppgir 164 høydemeter mot våre 54. Vurdert TROLIG SAMME, men **ikke lagt inn** (`ut_no_url` er tom): høydeforskjellen (164 mot 54 hm) er uavklart. Hannah kan velge å legge den inn senere (1111493523). |
+
+Grorud–Badedammen (ut.no 115654) er +28 % lengre (går også til Steinbruvann) og er ikke lagt inn. Turene uten ut.no-lenke får kildelenken «Se rutedataene hos Kartverket» til Turrutebasen på Geonorge (adressen er kontrollert 2026-11-30: siden viser datasettet).
+
 ## Kilder
 
 - Turruter: Turrutebasen, © Kartverket, CC BY 4.0 (WFS `wfs.geonorge.no/skwms1/wfs.turogfriluftsruter`), hentet 2026-11-25.

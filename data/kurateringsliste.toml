@@ -141,7 +141,7 @@ navn = "Rundtur Ulsrudvann"
 form = "rundtur"
 turtyper = ["marka"]
 rutenummer = ["F_20200422_1"]
-ut_no_url = ""
+ut_no_url = "https://ut.no/turforslag/114629161"
 startpunkt = { id = "ostmarksetra", navn = "Østmarksetra", lat = 59.889997, lon = 10.864696 }
 
 [tur.rutepunkter]
