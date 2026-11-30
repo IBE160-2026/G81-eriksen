@@ -1,5 +1,6 @@
 """Ett grensesnitt for KI med tre varianter: ekte, reserve og falsk (AR-12, AR-15, AR-16)."""
 
+from collections.abc import Sequence
 from typing import Protocol
 
 from django.conf import settings
@@ -13,6 +14,12 @@ class Ki(Protocol):
         self, sok: KiSok, tur: KiTur, reserve: str, *, topptur_erstattet: bool = False
     ) -> KiSvar:
         """Kall B. `reserve` er ferdig reservetekst. Kaster aldri."""
+        ...
+
+    def tolk(self, onske: str, treff: Sequence[KiTur]) -> KiSvar:
+        """Kall A (FR-11). Svaret er en JSON-liste med tur-ID-er fra `treff`, som systemet
+        validerer. Reserve (uten nøkkel eller over grensen) gir `KiSvar()` uten tekst og årsak.
+        Kaster aldri."""
         ...
 
 

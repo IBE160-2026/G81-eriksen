@@ -9,7 +9,7 @@ from datetime import date
 from html.parser import HTMLParser
 from unittest import mock
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from tests.web.testturer import lagre_testturer
 from turforslag import okt
@@ -123,6 +123,7 @@ class SokTest(TestCase):
         self.assertEqual(plasser, sorted(plasser))
         self.assertLess(innhold.index("<legend"), innhold.index('name="turtype"'))
 
+    @override_settings(FRITEKST_AKTIV=False)
     def test_ingen_fritekst_uten_bryter_og_ingen_style(self, _):  # FR-4, AR-17
         svar = self.client.get("/")
         self.assertNotContains(svar, "<textarea")

@@ -119,3 +119,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-2-vaervarselet-hentes-fra-met-via-en-buffer.md`
   summary: Kjør 5.2 mot ekte MET: kontroller at et ekte Locationforecast-svar tolkes riktig (migrasjon 0002 er kjørt på Neon i produksjonsbygget 2026-11-29), og at `Expires`/`Last-Modified` fra MET stemmer med antagelsene i testene.
   evidence: Review 2026-11-29: alle tester bruker lagrede svar og SQLite; ingen ekte MET-kall er gjort. Race mellom SELECT og INSERT i `update_or_create` (IntegrityError) er ikke testet (Django 6 håndterer den). 304-stien bruker `rad.save` på en rad lest før kallet; slettes raden i mellomtiden, gir det `UTILGJENGELIG` uten ventetid. Svært sjeldent.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-7-ki-tolker-fritekstonsket.md`
+  summary: Kall A og kall B deler grensen på 20 KI-kall per nettleser per time, så et søk med ønske bruker to kall; produkteier bør vurdere grensen.
+  evidence: BegrensetKi teller begge kall mot samme `KI_MAKS_PER_NETTLESER_TIME`; 11 ønsker i testplanen overstiger grensen.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-7-ki-tolker-fritekstonsket.md`
+  summary: Fritekstfeltet (200 tegn) sendes til KI, men feltet advarer ikke mot personopplysninger; produkteier bør avgjøre en hjelpetekst og mykne «KI får aldri personopplysninger» i README.
+  evidence: NFR-5 gjelder kall A (bare ønske og treff), men Ola kan skrive hva som helst i ønsket.

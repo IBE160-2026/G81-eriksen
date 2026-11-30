@@ -8,10 +8,12 @@ import logging
 from collections.abc import Callable
 from dataclasses import replace
 
+from django.conf import settings
+
 from domene import tekst
 from domene.begrunnelse import personaliseringssetning, preferansesetning, reservebegrunnelse
-from domene.ki import KiSok, KiTur
-from domene.ki_validering import valider_begrunnelse
+from domene.ki import KALLTYPE_BEGRUNNELSE, KALLTYPE_TOLKING, KiSok, KiTur
+from domene.ki_validering import valider_begrunnelse, valider_tolking
 from domene.okt import (
     Soketilstand,
     alle_vist,
@@ -34,6 +36,7 @@ from domene.utvalg import (
     velg_turer,
 )
 from tjenester.ki import hent_ki, logg_forkastet
+from tjenester.ki.prompt_tolking import rens_onske_for_prompt
 from turforslag import turdata
 from turforslag.registrering import avgjor_nivaheving, vurder_bruker
 
@@ -45,22 +48,66 @@ def startpunktvalg() -> tuple[tuple[str, str], ...]:  # FR-4
     return tekst.sorter_startpunkter(turdata.startpunkter_med_turer())
 
 
-def utfor_sok(sok: Sok, bruker=None) -> Soketilstand:  # FR-5, FR-8, FR-18, FR-19
+def _ki_tur(tur: Tur) -> KiTur:  # NFR-5
+    return KiTur(tur.id, tur.navn, tur.turtyper, tur.form.value)
+
+
+def _tolk_onske(onske: str, treff: list[Tur], okt) -> tuple[str, ...] | None:  # FR-11, FR-13
+    """Kall A: tur-ID-ene som passer ønsket (kan være tom), eller `None` når ønsket skal
+    ignoreres (uten nøkkel, over grensen, tidsavbrudd, feil eller forkastet svar). Kaster aldri."""
+    try:
+        svar = hent_ki(okt=okt).tolk(onske, tuple(_ki_tur(t) for t in treff))
+        if svar.ok and not svar.tekst:  # reserve: uten nøkkel eller stoppet av grensen
+            return None
+        if not svar.ok:
+            _logg(KALLTYPE_TOLKING, svar.arsak, None)
+            return None
+        resultat = valider_tolking(svar.tekst, [t.id for t in treff])
+        if resultat.ok:
+            return resultat.tur_ider
+        # Bare årsaken: svaret kan gjengi ønsket, og ønsket skal aldri i loggen (NFR-5).
+        _logg(KALLTYPE_TOLKING, str(resultat.forkastelse), None)
+    except Exception as feil:  # noqa: BLE001 - KI-feil når aldri viewet
+        logger.warning("Tolkingen av ønsket falt bort: %s", type(feil).__name__)
+    return None
+
+
+def utfor_sok(
+    sok: Sok, bruker=None, onske: str = "", okt=None
+) -> Soketilstand:  # FR-5, FR-8, FR-11, FR-18, FR-19
     """Velger og rangerer turene og fryser rangeringen og nivåtaket. Gjester og brukere uten
     historikk har grønt tak. For en innlogget bruker styrer historikken taket og rangeringen,
-    og `brukt_heving` lagres (AD-11)."""
+    og `brukt_heving` lagres (AD-11).
+
+    Med `FRITEKST_AKTIV`, et `onske` og minst ett treff sendes kall A én gang (via `okt`, så
+    kallet teller mot grensen). Tolkingen fryses i tilstanden og gir punkt 2 i rangeringen.
+    Svikter kall A, ignoreres ønsket for hele søket (`onske_ignorert`)."""
     registreringer, status = vurder_bruker(bruker)
     nivatak = status.nivatak if status else NIVATAK_UTEN_HISTORIKK
     heving = avgjor_nivaheving(bruker, status) if status else False
     foretrukne = status.foretrukne_turtyper if status else frozenset()
-    utvalg = velg_turer(
-        sok,
-        turdata.alle_turer(),
-        nivatak,
-        registreringer=registreringer,
-        nivaheving=heving,
-        foretrukne_turtyper=foretrukne,
-    )
+    turer = turdata.alle_turer()
+
+    def rangering(onsket=()):
+        return velg_turer(
+            sok,
+            turer,
+            nivatak,
+            registreringer=registreringer,
+            nivaheving=heving,
+            foretrukne_turtyper=foretrukne,
+            onsket_tur_ider=onsket,
+        )
+
+    utvalg = rangering()
+    onske = onske if settings.FRITEKST_AKTIV else ""
+    tolkning, ignorert = None, False
+    if onske and rens_onske_for_prompt(onske) and utvalg.rangerte_tur_ider:
+        ider = set(utvalg.rangerte_tur_ider)
+        tolkning = _tolk_onske(onske, [t for t in turer if t.id in ider], okt)
+        ignorert = tolkning is None
+        if tolkning:
+            utvalg = rangering(tolkning)
     return ny_soketilstand(
         sok,
         utvalg,
@@ -70,6 +117,9 @@ def utfor_sok(sok: Sok, bruker=None) -> Soketilstand:  # FR-5, FR-8, FR-18, FR-1
         sperre=status.sperre if status else None,
         har_historikk=bool(registreringer),
         foretrukne_turtyper=foretrukne,
+        onske=onske,
+        tolkning=tolkning,
+        onske_ignorert=ignorert,
     )
 
 
@@ -88,11 +138,11 @@ def _endringsforslag(tilstand: Soketilstand) -> tuple[Endringsforslag, ...]:  # 
 
 
 def endre_sok(
-    tilstand: Soketilstand, felt: str, verdi: str, bruker=None
-) -> Soketilstand | None:  # FR-8
+    tilstand: Soketilstand, felt: str, verdi: str, bruker=None, okt=None
+) -> Soketilstand | None:  # FR-8, FR-11
     """Kjører søket på nytt med én endring. Feltet og verdien må være et av forslagene som
     gjelder tilstanden akkurat nå, ellers gis `None`. «Velg startpunkt» er en lenke og kan
-    ikke kjøres her."""
+    ikke kjøres her. Ønsket beholdes og gir et nytt kall A (FR-11)."""
     for forslag in _endringsforslag(tilstand):
         if forslag.er_lenke or (forslag.felt, forslag.verdi) != (felt, verdi):
             continue
@@ -102,7 +152,7 @@ def endre_sok(
             sok = replace(tilstand.sok, turtype=verdi or None)
         else:  # pragma: no cover - bare startpunkt, som er en lenke
             continue
-        return utfor_sok(sok, bruker)
+        return utfor_sok(sok, bruker, tilstand.onske, okt)
     return None
 
 
@@ -141,7 +191,21 @@ def forfra(tilstand: Soketilstand) -> Soketilstand:  # FR-7
     return ny
 
 
-def forslagsvisning(tilstand: Soketilstand) -> tekst.Forslagsvisning | None:  # FR-6, FR-7
+def forslagsvisning(tilstand: Soketilstand) -> tekst.Forslagsvisning | None:  # FR-6, FR-7, FR-13
+    """Visningen med meldingen om ignorert ønske på hver tur i søket (FR-13), bare med
+    `FRITEKST_AKTIV`. Resten er `_visning`."""
+    visning = _visning(tilstand)
+    if (
+        visning is not None
+        and visning.tur is not None
+        and tilstand.onske_ignorert
+        and settings.FRITEKST_AKTIV
+    ):
+        visning = replace(visning, onske_ignorert=True)
+    return visning
+
+
+def _visning(tilstand: Soketilstand) -> tekst.Forslagsvisning | None:  # FR-6, FR-7
     """Visningen av gjeldende tur uten ny rangering, eller Tilstandspanelet.
 
     Ved «alle vist» gis Tilstandspanelet med antallet turer som fortsatt passer (er det
@@ -221,6 +285,8 @@ def sikre_begrunnelse(tilstand: Soketilstand, okt) -> Soketilstand:  # FR-12, FR
     if lagret_begrunnelse(tilstand, tur.id) is not None:
         return tilstand
     reserve, tillegg = _reserve_og_tillegg(tilstand, tur)
+    if tilstand.onske_ignorert and settings.FRITEKST_AKTIV:  # FR-13: ingen kall B, reservemal
+        return med_begrunnelse(tilstand, tur.id, " ".join([reserve, *tillegg]), False)
     try:
         ferdig, ki = _kall_ki(tilstand, tur, okt, reserve, tillegg)
     except Exception as feil:  # noqa: BLE001 - KI-feil når aldri viewet
@@ -248,26 +314,30 @@ def _kall_ki(
 ) -> tuple[str, bool]:  # FR-12, FR-13
     sok = tilstand.sok
     ferdig_reserve = " ".join([reserve, *tillegg])
+    # FR-11: ønsket og «ønsket» følger med bare når kall A ble godkjent (også med tom liste)
+    bruk_onske = settings.FRITEKST_AKTIV and bool(tilstand.onske) and tilstand.tolkning is not None
+    onske = tilstand.onske if bruk_onske else ""
+    onsket = bruk_onske and tur.id in (tilstand.tolkning or ())
     svar = hent_ki(okt=okt).begrunnelse(
-        KiSok(sok.varighet_min, sok.dato, sok.turtype, sok.startpunkt_id),
-        KiTur(tur.id, tur.navn, tur.turtyper, tur.form.value),
+        KiSok(sok.varighet_min, sok.dato, sok.turtype, sok.startpunkt_id, onske),
+        replace(_ki_tur(tur), onsket=onsket),
         reserve,
         topptur_erstattet=tilstand.status == Status.TOPPTUR_ERSTATTET,
     )
     if svar.ok and svar.tekst == reserve:  # uten nøkkel, nådd grense: ingen validering
         return ferdig_reserve, False
     if not svar.ok:
-        _logg(svar.arsak, None)
+        _logg(KALLTYPE_BEGRUNNELSE, svar.arsak, None)
         return ferdig_reserve, False
     resultat = valider_begrunnelse(svar.tekst, sok, tur, tilstand.status, tillegg)
     if resultat.ok:
         return resultat.tekst, True
-    _logg(str(resultat.forkastelse), svar.tekst)
+    _logg(KALLTYPE_BEGRUNNELSE, str(resultat.forkastelse), svar.tekst)
     return ferdig_reserve, False
 
 
-def _logg(arsak: str, svar: str | None) -> None:  # FR-13
+def _logg(kalltype: str, arsak: str, svar: str | None) -> None:  # FR-13
     try:
-        logg_forkastet("begrunnelse", arsak, svar)
+        logg_forkastet(kalltype, arsak, svar)
     except Exception:  # noqa: BLE001 - loggfeil når aldri viewet
         pass

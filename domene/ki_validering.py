@@ -6,6 +6,7 @@ systemet har satt inn verdiene fra turdata og søk i de samme formatene som rese
 Forkastelsene er et eget begrep og ikke `KiSvar.arsak` (transportfeil, `domene.ki`).
 """
 
+import json
 import re
 import unicodedata
 from collections.abc import Iterable
@@ -170,3 +171,37 @@ def valider_begrunnelse(
     if len(ferdig) > MAKS_TEGN:
         return Valideringsresultat(forkastelse=Forkastelse.FOR_LANG)
     return Valideringsresultat(tekst=ferdig)
+
+
+@dataclass(frozen=True)
+class Tolkingsresultat:  # FR-11, FR-13
+    """Enten `tur_ider` (hver høyst én gang, i svarets rekkefølge, kan være tom), eller en
+    `forkastelse`."""
+
+    tur_ider: tuple[str, ...] | None = None
+    forkastelse: Forkastelse | None = None
+
+    @property
+    def ok(self) -> bool:
+        return self.forkastelse is None
+
+
+def valider_tolking(svar: str, treff_ider: Iterable[str]) -> Tolkingsresultat:  # FR-11, FR-13
+    """Sjekker svaret på kall A: en JSON-liste med tur-ID-er fra treffene.
+
+    Tomt eller ugyldig svar, og én ID utenfor treffene, forkaster hele svaret. En tom liste er
+    gyldig og betyr at ingen tur passer ønsket. Like ID-er telles én gang. Ingen database,
+    nett eller klokke.
+    """
+    if not isinstance(svar, str) or not svar.strip():
+        return Tolkingsresultat(forkastelse=Forkastelse.TOM)
+    try:
+        liste = json.loads(svar)
+    except ValueError:
+        return Tolkingsresultat(forkastelse=Forkastelse.UGYLDIG)
+    if not isinstance(liste, list) or not all(isinstance(i, str) for i in liste):
+        return Tolkingsresultat(forkastelse=Forkastelse.UGYLDIG)
+    treff = set(treff_ider)
+    if any(i not in treff for i in liste):
+        return Tolkingsresultat(forkastelse=Forkastelse.UGYLDIG)
+    return Tolkingsresultat(tur_ider=tuple(dict.fromkeys(liste)))

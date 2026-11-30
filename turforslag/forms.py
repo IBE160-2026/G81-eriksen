@@ -88,6 +88,8 @@ class SokForm(forms.Form):  # FR-4
             if any(d == sok.dato for d, _ in datoer):
                 self.initial["dato"] = sok.dato.isoformat()
             self.initial["turtype"] = sok.turtype or ""
+            if self.har_onske:  # FR-11: «Endre søk» forhåndsutfyller ønsket
+                self.initial["onske"] = tilstand.onske
             if sok.startpunkt_id in startpunkt_ider:
                 self.initial["startpunkt"] = sok.startpunkt_id
 
@@ -95,8 +97,12 @@ class SokForm(forms.Form):  # FR-4
     def har_onske(self) -> bool:  # FR-4: fritekstfeltet finnes bare med `FRITEKST_AKTIV`
         return "onske" in self.fields
 
+    def til_onske(self) -> str:  # FR-11
+        """Det rensede ønsket fra et gyldig skjema. Tomt uten feltet (`FRITEKST_AKTIV` av)."""
+        return self.cleaned_data.get("onske", "") if self.har_onske else ""
+
     def clean_onske(self) -> str:  # FR-4, NFR-8
-        """Rensket ønske. Over 200 tegn gir feil. Ønsket brukes ikke videre i 4.6."""
+        """Rensket ønske. Over 200 tegn gir feil."""
         onske = onske_regler.rens_onske(self.cleaned_data.get("onske") or "")
         antall = onske_regler.lengde_onske(onske)
         if antall > onske_regler.MAKS_ONSKE:

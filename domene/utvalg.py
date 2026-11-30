@@ -88,13 +88,15 @@ def _rangerte_ider(
     fornoydhet: dict[str, int] | None = None,
     nivaheving: bool = False,
     foretrukne_turtyper: frozenset[str] = frozenset(),
+    onsket_tur_ider: frozenset[str] = frozenset(),
 ) -> tuple[str, ...]:  # FR-5, FR-20
-    """(1) Ikke gåtte først, så gåtte med fornøydhet 3-5, så 1-2. (3) Ved nivåheving kommer
+    """(1) Ikke gåtte først, så gåtte med fornøydhet 3-5, så 1-2. (2) Turer som passer
+    fritekstønsket (KI-tolkingen, FR-11). (3) Ved nivåheving kommer
     turer på nivåtaket foran lavere. (4) Turer med en foretrukket turtype foran andre. Så
     lengst tid først (nærmest varigheten), så tur-ID."""
     fornoydhet = fornoydhet or {}
 
-    def nokkel(tur: Tur) -> tuple[int, int, int, int, str]:
+    def nokkel(tur: Tur) -> tuple[int, int, int, int, int, str]:
         if tur.id not in fornoydhet:
             gruppe = 0
         else:
@@ -103,6 +105,7 @@ def _rangerte_ider(
         foretrukket = not foretrukne_turtyper.isdisjoint(tur.turtyper)
         return (
             gruppe,
+            0 if tur.id in onsket_tur_ider else 1,
             0 if paa_taket else 1,
             0 if foretrukket else 1,
             -tur.estimert_tid_min,
@@ -121,6 +124,7 @@ def velg_turer(
     registreringer: Iterable[Registrering] = (),
     nivaheving: bool = False,
     foretrukne_turtyper: frozenset[str] = frozenset(),
+    onsket_tur_ider: Iterable[str] = (),
 ) -> Utvalg:  # FR-5, FR-8, FR-18, FR-19
     """Velger og rangerer turene som passer søket innenfor nivåtaket.
 
@@ -135,13 +139,16 @@ def velg_turer(
     `registreringer` (brukerens egne) gjør at turer som ikke er gått, rangeres først, og
     `nivaheving` setter turer på nivåtaket foran lavere turer (FR-5 punkt 1 og 3), og
     `foretrukne_turtyper` setter turer med en slik turtype foran andre (FR-5 punkt 4, FR-20).
+    `onsket_tur_ider` (fra KI-tolkingen av fritekstønsket) setter turene som passer ønsket,
+    etter punkt 1 og før punkt 3 til 6 (FR-5 punkt 2, FR-11). Ukjente ID-er har ingen virkning.
     """
     turer = tuple(turer)
     nivatak = Turniva(nivatak)
     fornoydhet = _fornoydhet_per_tur(registreringer)
 
     foretrukne = frozenset(foretrukne_turtyper)
-    treff = _rangerte_ider(turer, sok, nivatak, fornoydhet, nivaheving, foretrukne)
+    onsket = frozenset(onsket_tur_ider)
+    treff = _rangerte_ider(turer, sok, nivatak, fornoydhet, nivaheving, foretrukne, onsket)
     if treff:
         return Utvalg(Status.TREFF, treff)
 
@@ -153,6 +160,7 @@ def velg_turer(
             fornoydhet,
             nivaheving,
             foretrukne,
+            onsket,
         )
         if utsikt:
             return Utvalg(Status.TOPPTUR_ERSTATTET, utsikt)

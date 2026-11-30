@@ -163,3 +163,7 @@
 - [x] 2026-11-29 [story-5-3](942-2026-11-29-story-5-3.md) — merge PR for 5.3; sjekk produksjon (ekte MET fra Vercel, tips eller melding); sett 5.3 done og epic-5 done; deretter 4.6/4.7 (løst 2026-11-29: produksjon viser tips fra ekte MET på 360 og 1280 px; 5.3 og epic 5 done)
 
 - [x] 2026-11-29 [story-4-6](941-2026-11-29-story-4-6.md) — merge PR for 4.6; sett 4.6 done; deretter 4.7 (KI tolker ønsket, slår på FRITEKST_AKTIV) (løst 2026-11-29: 4.6 merget og done; 4.7 gjenstår)
+
+- [ ] 2026-11-30 [story-4-7](940-2026-11-30-story-4-7.md) — produkteier godkjenner [ASSUMPTION]-tekstene: meldingen «Jeg kunne ikke ta hensyn til ønsket ditt denne gangen» og setning 3 «KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil.» (Forklaringspanelet, følger FRITEKST_AKTIV); kjør «Fritekstønsket» i docs/ki-testplan.md med nøkkel (minst 10 ønsker); review og merge 4.7, sett 4.7 done
+
+- [ ] 2026-11-30 [story-4-7](940-2026-11-30-story-4-7.md) — utsatt: delt KI-grense (20/time) halverer kapasitet med ønske, og feltet mangler advarsel mot personopplysninger (README); produkteier avgjør

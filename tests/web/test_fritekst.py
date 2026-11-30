@@ -44,11 +44,12 @@ class FritekstBase(TestCase):
         return re.sub(r"sok=[A-Za-z0-9_-]+", "sok=ID", side)
 
 
+@override_settings(FRITEKST_AKTIV=False)
 class AvTest(FritekstBase):
-    def test_innstillingen_er_av_som_standard(self):  # FR-4, PRD §7.1
-        from django.conf import settings
+    def test_innstillingen_er_paa_som_standard_fra_4_7(self):  # FR-4, FR-11, PRD §7.1
+        from config import settings
 
-        self.assertIs(settings.FRITEKST_AKTIV, False)
+        self.assertIs(settings.FRITEKST_AKTIV, True)
 
     def test_feltet_vises_ikke(self):  # FR-4
         side = self.client.get("/").content.decode()
@@ -160,18 +161,17 @@ class PaTest(FritekstBase):
         self.assertRegex(side, r"<select[^>]*name=\"varighet\"[^>]* autofocus")
         self.assertNotRegex(side, r"<textarea[^>]* autofocus")
 
-    def test_gyldig_onske_gir_samme_soke_og_lagres_ikke(self):  # FR-4, AD-5
-        med = self.client.post("/", data(onske=ONSKE))
-        self.assertNotIn(ONSKE, str(dict(self.client.session)))
-        uten = self.client.post("/", data())
-        self.assertEqual(self.forslag(med), self.forslag(uten))
-        self.assertNotIn("ønsket", self.client.get(med["Location"]).content.decode().lower())
+    def test_gyldig_onske_lagres_i_soketilstanden(self):  # FR-4, FR-11, AD-5
+        svar = self.client.post("/", data(onske=ONSKE))
+        self.assertEqual(svar.status_code, 302)
+        lagret = next(iter(self.client.session["sok"].values()))
+        self.assertEqual(lagret["onske"], ONSKE)
 
-    def test_endre_sok_fyller_ikke_inn_onsket(self):  # FR-4, AD-5
+    def test_endre_sok_fyller_inn_onsket(self):  # FR-11, UX-DR10
         svar = self.client.post("/", data(onske=ONSKE))
         sok_id = svar["Location"].rstrip("/").rsplit("/", 1)[1]
         side = self.client.get(f"/?sok={sok_id}").content.decode()
-        self.assertRegex(side, r"<textarea[^>]*></textarea>")
+        self.assertRegex(side, r"<textarea[^>]*>forbi et vann</textarea>")
 
 
 class JavaScriptTest(TestCase):

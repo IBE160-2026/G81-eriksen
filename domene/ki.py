@@ -1,7 +1,8 @@
 """Dataene som kan sendes til KI, og svaret derfra (NFR-5, AD-10).
 
-Bare søket og de filtrerte turene går til KI. Aldri e-post, bruker-ID, historikk, nivåtak eller
-fritekst. Dataklassene har bare feltene under, og en test sjekker at ingen kommer til.
+Bare søket (med fritekstønsket, FR-11) og de filtrerte turene går til KI. Aldri e-post, bruker-ID,
+historikk eller nivåtak. Dataklassene har bare feltene under, og en test sjekker at ingen kommer
+til.
 """
 
 from dataclasses import dataclass
@@ -23,6 +24,7 @@ class KiSok:  # NFR-5
     dato: date
     turtype: str | None
     startpunkt_id: str | None
+    onske: str = ""  # FR-11: fritekstønsket, bare i kall B når tolkingen (kall A) ble godkjent
 
 
 @dataclass(frozen=True)
@@ -31,6 +33,7 @@ class KiTur:  # NFR-5
     navn: str
     turtyper: tuple[str, ...]
     form: str
+    onsket: bool = False  # FR-11: turen er blant turene kall A valgte (bare kall B)
 
 
 @dataclass(frozen=True)

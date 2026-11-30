@@ -32,6 +32,11 @@ med hele sidetittelen, så forbedring.js kan sette document.title etter byttet.
           <p class="turtype-merke"><span class="turtype-treff">{% include "turforslag/_sol.html" %}{{ tur.turtype_treff }}</span></p>
         {% endif %}
 
+        {# FR-13: ønsket ble ignorert. Rett etter turnavn og Turtype-treff, på hver tur i søket. #}
+        {% if visning.onske_ignorert %}
+          {% include "turforslag/_melding.html" with type="info" tittel="Jeg kunne ikke ta hensyn til ønsket ditt denne gangen" %}
+        {% endif %}
+
         <div class="nokkeltall">
           <p class="formrad"><span class="formmerke">{{ tur.form }}</span> <span>Start: {{ tur.startpunkt_navn }}</span></p>
           {# Faktarute: verdien først og etiketten under, så den leses «3,5 km totalt». #}
@@ -63,7 +68,8 @@ med hele sidetittelen, så forbedring.js kan sette document.title etter byttet.
               <li>Ruten, tiden og nivået kommer fra Kartverkets turdata og faste formler, ikke fra KI.</li>
               <li>Tiden kan bomme med rundt 15 prosent, og nybegynnere bruker ofte lenger tid enn beregnet.</li>
               {# Godkjent 2026-11-28, Mikrotekst: setning 3, foreløpig til produkteier har godkjent den. #}
-              <li>KI skriver begrunnelsen, og den kan ta feil.</li>
+              {# [ASSUMPTION] FR-12, UX-DR19: setning 3 følger FRITEKST_AKTIV. Foreløpig til produkteier har godkjent den. #}
+              <li>{% if fritekst_aktiv %}KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil.{% else %}KI skriver begrunnelsen, og den kan ta feil.{% endif %}</li>
             </ul>
           </details>
         </section>

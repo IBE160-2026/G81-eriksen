@@ -1,5 +1,6 @@
 """Omslag som begrenser KI-kall per nettleser og per døgn (FR-13, NFR-8, AD-10 punkt 9)."""
 
+from collections.abc import Sequence
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -41,9 +42,8 @@ class BegrensetKi:
         self.indre = indre
         self.okt = okt
 
-    def begrunnelse(
-        self, sok: KiSok, tur: KiTur, reserve: str, *, topptur_erstattet: bool = False
-    ) -> KiSvar:
+    def _slipp_inn(self) -> bool:
+        """Teller kallet mot grensen (nettleser og døgn) og sier om det får sendes."""
         na = datetime.now(OSLO)
         dato = na.date()
         tidspunkter = behold_siste_time(_les_okt(self.okt), na)
@@ -61,11 +61,22 @@ class BegrensetKi:
         except Exception:  # noqa: BLE001 - feil i telling gir reserve, aldri unntak
             slapp_inn, ny_verdi = False, 0
         self.okt[NOKKEL] = [t.isoformat() for t in tidspunkter + ([na] if slapp_inn else [])]
-        if not slapp_inn:
-            return KiSvar(tekst=reserve)
-        if ny_verdi == settings.KI_MAKS_PER_DOGN:
+        if slapp_inn and ny_verdi == settings.KI_MAKS_PER_DOGN:
             logg_totalgrense_nadd()
+        return slapp_inn
+
+    def begrunnelse(
+        self, sok: KiSok, tur: KiTur, reserve: str, *, topptur_erstattet: bool = False
+    ) -> KiSvar:
+        if not self._slipp_inn():
+            return KiSvar(tekst=reserve)
         return self.indre.begrunnelse(sok, tur, reserve, topptur_erstattet=topptur_erstattet)
+
+    def tolk(self, onske: str, treff: Sequence[KiTur]) -> KiSvar:  # FR-11
+        """Kall A teller mot samme grense som kall B. Stoppet av grensen gir `KiSvar()`."""
+        if not self._slipp_inn():
+            return KiSvar()
+        return self.indre.tolk(onske, treff)
 
     @staticmethod
     def _reserver(dato) -> tuple[bool, int]:
