@@ -50,7 +50,7 @@ Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og m
 
 ### Kjente begrensninger
 
-- Bare 4 av 15 turer har lenke til ut.no (bevisst, se `docs/kontroll-turdatabasen.md`).
+- 5 av 15 turer har lenke til ut.no (bare der ut.no følger samme rute, se `docs/kontroll-turdatabasen.md`). De øvrige 10 har «Se rutedataene hos Kartverket ↗» til Turrutebasen på Geonorge.
 - README er ikke prøvd i et helt rent miljø ennå, og nettlesermatrisen (Chrome, Edge, Firefox, Safari) og UU-runden for mobil (story 6.6) er ikke kjørt. Resultatene kommer i `docs/` når de er gjort.
 - Åpne punkter og utsatt arbeid står i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md).
 

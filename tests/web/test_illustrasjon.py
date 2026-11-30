@@ -88,6 +88,13 @@ class ForslagIllustrasjonTest(TestCase):
         self.assertLess(html.index("<figure"), html.index(KART))
         self.assertLess(html.index("<figure"), html.index("Kartet i tekst</h2>"))
 
+    def test_plass_5_med_kildelenke_i_stedet_for_ut_no(self, _):  # UX-DR12, FR-6
+        _, svar = self.forslag(turtype="", varighet="180")
+        html = svar.content.decode()
+        self.assertEqual(html.count('class="ut-no"'), 1)
+        self.assertLess(html.index('class="faktarute"'), html.index('class="ut-no"'))
+        self.assertLess(html.index('class="ut-no"'), html.index("<figure"))
+
     def test_ingen_figur_for_tur_med_for_faa_punkter(self, _):  # FR-6, NFR-2, AR-22
         turdata.lagre_turer([replace(TURER[1], geometry=TURER[1].geometry[:1])])
         _, svar = self.forslag()
@@ -145,6 +152,23 @@ class HistorikkIllustrasjonTest(TestCase):
         self.assertEqual(len(figurer(html)), 1)
         self.assertIn(BILDETEKST, html)
         self.assertLess(html.index("<figure"), html.index(KART))
+
+    def test_historikk_har_kildelenke_for_tur_uten_url(self):  # FR-6, FR-17
+        lagre_testturer()
+        ola = Bruker.objects.create_user("ola2@eksempel.no", "Passord2026!")
+        self.client.force_login(ola)
+        r = Registrering.objects.create(
+            bruker=ola,
+            tur_id="utsikt-kort",
+            dato=date(2026, 11, 7),
+            brukt_tid_min=110,
+            vanskelighet="lett",
+            fornoydhet=5,
+        )
+        html = self.client.get(f"/historikk/{r.id}/").content.decode()
+        self.assertEqual(html.count('class="ut-no"'), 1)
+        self.assertIn("Se rutedataene hos Kartverket", html)
+        self.assertNotIn("Se turen på ut.no", html)
 
 
 class SokPyntTest(TestCase):

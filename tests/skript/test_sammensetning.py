@@ -17,6 +17,7 @@ import json
 import unittest
 from collections import Counter
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 from domene.tur import TURTYPER, Tur, Turniva
@@ -195,3 +196,50 @@ class RegelbruddTest(unittest.TestCase):
     def test_tur_uten_kilde_og_lisens_feiler(self):  # FR-1
         kopi = [replace(self.turer[0], kilde="", lisens=""), *self.turer[1:]]
         self.assert_brudd(kopi, f"«{self.turer[0].id}»", "kilde")
+
+
+class UtNoLenkeTest(unittest.TestCase):
+    """`ut_no_url` i kurateringslista og turdatabasen (spec ut-no-og-kildelenker-pa-turene)."""
+
+    def test_toml_og_geojson_er_enige_om_ut_no_url(self):
+        import tomllib
+
+        toml = tomllib.loads((ROT / "data" / "kurateringsliste.toml").read_text(encoding="utf-8"))
+        fra_toml = {rad["id"]: rad.get("ut_no_url", "") for rad in toml["tur"]}
+        fra_geojson = {tur.id: tur.ut_no_url for tur in les_turer()}
+        self.assertEqual(fra_toml, fra_geojson)
+
+    def test_ut_no_adresser_er_kontrollerte(self):
+        adresser = {tur.id: tur.ut_no_url for tur in les_turer() if tur.ut_no_url}
+        self.assertEqual(
+            adresser,
+            {
+                "frognerseteren-kobberhaughytta": "https://ut.no/turforslag/1112157534",
+                "vettakollen-topp": "https://ut.no/turforslag/114607",
+                "vettakollen-fuglemyrhytta": "https://ut.no/turforslag/1112154257",
+                "rundtur-ulsrudvann": "https://ut.no/turforslag/114629161",
+                "noklevann-rundt": "https://ut.no/turforslag/1110939",
+            },
+        )
+
+    def test_hver_tur_far_noyaktig_en_lenke(self):  # FR-6
+        from domene.sok import Sok
+        from domene.tekst import turvisning
+        from domene.utvalg import Status
+
+        sok = Sok(180, date(2026, 11, 30))
+        visninger = [turvisning(sok, Status.TREFF, tur, "") for tur in les_turer()]
+        for v in visninger:
+            self.assertEqual(bool(v.ut_no_url) + bool(v.kildelenke_url), 1, v.id)
+        self.assertEqual(sum(bool(v.ut_no_url) for v in visninger), 5)
+        self.assertEqual(sum(bool(v.kildelenke_url) for v in visninger), 10)
+
+    def test_adresseformat(self):
+        from urllib.parse import urlparse
+
+        from domene.tekst import TURRUTEBASEN_URL
+
+        for tur in les_turer():
+            if tur.ut_no_url:
+                self.assertRegex(tur.ut_no_url, r"^https://ut\.no/turforslag/\d+$", tur.id)
+        self.assertEqual(urlparse(TURRUTEBASEN_URL).hostname, "kartkatalog.geonorge.no")

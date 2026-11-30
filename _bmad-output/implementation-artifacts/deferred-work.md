@@ -96,6 +96,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-7-turdatabasen-har-15-kontrollerte-turer.md` (kurateringen av turdatabasen, se også `docs/kontroll-turdatabasen.md`)
   summary: Bare 4 av 15 turer har `ut_no_url`, så «Se turen på ut.no» mangler på 11 turer. Finn ut.no-turforslag som følger de samme rutene, og fyll inn lenkene.
   evidence: Funksjonen finnes (Epic 1, FR-6) og viser lenken når `ut_no_url` er satt. Story 1.7 satte den bare der ut.no sitt turforslag følger i hovedsak samme rute (`vettakollen-topp`, `vettakollen-fuglemyrhytta`, `noklevann-rundt`, `frognerseteren-kobberhaughytta`); kandidater med annen rute ble tatt bort. Ingen story i Epic 4–6 fyller inn de resterende, og story 6.2 (tur 16–30) nevner ikke ut.no. Gjøres i nettleser per tur, med rutekontroll mot Kartverket-linjen som i story 1.7. Oppdater `data/turer.geojson`, `data/kurateringsliste.toml`, `data/README.md` og `docs/kontroll-turdatabasen.md`. Ikke gjett på adresser. Ble oppdaget da Hannah testet turforslag på produksjon 2026-11-27.
+  AVSLUTTET 2026-11-30 (spec-ut-no-og-kildelenker-pa-turene): ut.no-lenke lagt til for `rundtur-ulsrudvann` (nå 5 av 15; `dalivann-rundt` vurdert TROLIG SAMME, men ikke lagt inn, høydeforskjell uavklart); de øvrige 10 turene viser «Se rutedataene hos Kartverket» til Turrutebasen. Ingen flere funnet ut.no-forslag med samme rute.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-6-8-readme-rotmappe-og-kutt.md`
   summary: Story 6.8 del 2: test av README i rent miljø (under 20 min, to OS) og dokumentasjon i docs/ med avvik rettet i README.
@@ -127,3 +128,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-7-ki-tolker-fritekstonsket.md`
   summary: Fritekstfeltet (200 tegn) sendes til KI, men feltet advarer ikke mot personopplysninger; produkteier bør avgjøre en hjelpetekst og mykne «KI får aldri personopplysninger» i README.
   evidence: NFR-5 gjelder kall A (bare ønske og treff), men Ola kan skrive hva som helst i ønsket.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-ut-no-og-kildelenker-pa-turene.md`
+  summary: Krav fra Hannah 2026-11-30 til story 6.2 (tur 16–30): hver ny tur skal stemme overens med et turforslag på ut.no (samme start og mål, i hovedsak samme rute, lengde innen ±15 %), og få `ut_no_url` fra starten. Kandidater velges fra ut.no-forslag som finnes i Turrutebasen.
+  evidence: Hannah godkjente ut.no-/kildelenke-spec-en og sa at de neste turene MÅ stemme med ut.no. Kontrollmåte som i `docs/kontroll-turdatabasen.md`.

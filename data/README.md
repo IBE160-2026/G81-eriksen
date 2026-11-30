@@ -73,7 +73,7 @@ koblinger = [[[60.0, 10.7], [60.00005, 10.7]]]   # [[lat, lon], [lat, lon]] per 
 | `rutenummer` | Liste med rutenummer (`app:rutenummer`) som segmentene hentes for. Segmenter som deles mellom rutenumrene, tas med én gang. |
 | `startpunkt` | `id`, `navn`, `lat`, `lon`. Det Ola ser og går fra, for eksempel en holdeplass eller en parkering. Uavhengig av rutepunktene. Samme startpunkt-ID må ha samme navn og koordinat i hele lista. |
 | `rutepunkter` | `fra`, valgfri `via` og `til`, alle som `[lat, lon]` i WGS84. |
-| `ut_no_url` | Valgfri tekst. Settes når turforslaget på ut.no dekker i hovedsak samme rute, med små forskjeller i start eller mål. |
+| `ut_no_url` | Valgfri tekst. Settes når turforslaget på ut.no dekker i hovedsak samme rute, med små forskjeller i start eller mål. Turer uten `ut_no_url` får i stedet lenken «Se rutedataene hos Kartverket» (Turrutebasen på Geonorge). |
 | `koblinger` | Valgfri liste med par av `[lat, lon]`. Hvert par blir et rett segment i nettverket. Høyst 10 m mellom punktene. |
 
 Hele lista sjekkes før noe hentes. Brudd på reglene gir stopp med tur-ID-en (eller startpunkt-ID-en). Ukjente felt i `[[tur]]`, `startpunkt` og `rutepunkter` gir også stopp, så en skrivefeil som `vai` for `via` ikke gir en annen rute.
@@ -134,7 +134,7 @@ De 15 turene i `kurateringsliste.toml` (story 1.7), bygget 2026-11-25. Lengde og
 | `vettakollen-topp` | Vettakollen fra Vettakollen stasjon | Vettakollen stasjon | tur-retur | 2,15 | 185/24 | grønn | 2 t 10 min | topptur, utsikt | [114607](https://ut.no/turforslag/114607) |
 | `vettakollen-fuglemyrhytta` | Vettakollen stasjon–Fuglemyrhytta | Vettakollen stasjon | tur-retur | 2,74 | 192/35 | grønn | 2 t 35 min | utsikt | [1112154257](https://ut.no/turforslag/1112154257) |
 | `vettakollen-rundtur` | Rundtur Vettakollen og Fuglemyrhytta | Vettakollen stasjon | rundtur | 6,08 | 209/209 | blå | 2 t 40 min | topptur, utsikt | – |
-| `rundtur-ulsrudvann` | Rundtur Ulsrudvann | Østmarksetra | rundtur | 1,65 | 13/13 | grønn | 30 min | marka | – |
+| `rundtur-ulsrudvann` | Rundtur Ulsrudvann | Østmarksetra | rundtur | 1,65 | 13/13 | grønn | 30 min | marka | [114629161](https://ut.no/turforslag/114629161) |
 | `noklevann-rundt` | Nøklevann rundt | Østmarksetra | rundtur | 8,23 | 156/156 | blå | 3 t | marka | [1110939](https://ut.no/turforslag/1110939) |
 | `ostmarksetra-mariholtet` | Østmarksetra–Mariholtet | Østmarksetra | tur-retur | 3,92 | 146/136 | grønn | 3 t 30 min | marka | – |
 | `kolsastoppen` | Kolsåstoppen fra Gjettum | Gjettum | tur-retur | 3,17 | 295/38 | grønn | 3 t 15 min | topptur, utsikt | – |
@@ -144,7 +144,7 @@ De 15 turene i `kurateringsliste.toml` (story 1.7), bygget 2026-11-25. Lengde og
 
 Startpunktene er holdeplasser eller kjente steder: `sognsvann` og `ostmarksetra` er uendret fra story 1.5, `frognerseteren`, `vettakollen` og `grorud` er tatt fra kandidatlista (holdeplassene i Kartverkets stedsnavn-API), og `gjettum` er Gjettum (gard) fra stedsnavn-API-et. API-et gir tre treff for Gjettum; punktet for «Gjettum stasjon» ligger ca. 640 m fra ruten og ca. 550 m fra der Kolsåsbanen stopper i dag, så gården ble brukt. Holdeplassen Gjettum ligger ca. 300 m sørøst for gården.
 
-`ut_no_url` står der turforslaget på ut.no dekker i hovedsak samme rute, med små forskjeller i start eller mål (for eksempel starter ut.no-turen rundt Nøklevann ved Ulsrud stasjon, og turen til Kobberhaughytta fortsetter opp på Kobberhaugene). Forskjellene står i `docs/kontroll-turdatabasen.md`. Kandidatene hadde flere lenker til turer med annen rute (eller som ikke finnes lenger); de er tatt bort.
+`ut_no_url` står der turforslaget på ut.no dekker i hovedsak samme rute, med små forskjeller i start eller mål (for eksempel starter ut.no-turen rundt Nøklevann ved Ulsrud stasjon, og turen til Kobberhaughytta fortsetter opp på Kobberhaugene). Forskjellene står i `docs/kontroll-turdatabasen.md`. Lenken til `rundtur-ulsrudvann` er lagt til 2026-11-30 etter kontroll; `dalivann-rundt` er ikke lagt inn (høydeforskjell uavklart) (se kontrolldokumentet); turene uten ut.no-lenke viser en kildelenke til Turrutebasen (`https://kartkatalog.geonorge.no/metadata/d1422d17-6d95-4ef1-96ab-8af31744dd63`). Kandidatene hadde flere lenker til turer med annen rute (eller som ikke finnes lenger); de er tatt bort.
 
 ## Sammensetning og unntak
 

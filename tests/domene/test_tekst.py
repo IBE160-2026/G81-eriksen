@@ -147,6 +147,35 @@ class TurteksterTest(unittest.TestCase):
         )
 
 
+class KildelenkeTest(unittest.TestCase):  # FR-6, NFR-7
+    def test_kartverket_for_turrutebasen(self):
+        tekst_, skjult, url = tekst.kildelenke("turrutebasen")
+        self.assertEqual(tekst_, "Se rutedataene hos Kartverket")
+        self.assertEqual(skjult, " (åpnes hos Kartverket)")
+        self.assertEqual(url, tekst.TURRUTEBASEN_URL)
+
+    def test_openstreetmap_for_osm(self):
+        for kilde in ("osm", "OpenStreetMap"):
+            tekst_, skjult, url = tekst.kildelenke(kilde)
+            self.assertEqual(tekst_, "Se rutedataene hos OpenStreetMap")
+            self.assertEqual(skjult, " (åpnes hos OpenStreetMap)")
+            self.assertEqual(url, "https://www.openstreetmap.org/copyright")
+
+    def test_visning_uten_ut_no_url_har_kildelenke(self):
+        visning = tekst.turvisning(Sok(180, I_DAG), Status.TREFF, lag_tur(ut_no_url=""), "")
+        self.assertEqual(visning.kildelenke_url, tekst.TURRUTEBASEN_URL)
+        self.assertEqual(visning.kildelenke_tekst, "Se rutedataene hos Kartverket")
+
+    def test_visning_med_ut_no_url_har_ingen_kildelenke(self):
+        tur = lag_tur(ut_no_url="https://ut.no/turforslag/1")
+        visning = tekst.turvisning(Sok(180, I_DAG), Status.TREFF, tur, "")
+        self.assertEqual(visning.ut_no_url, "https://ut.no/turforslag/1")
+        self.assertEqual(
+            (visning.kildelenke_tekst, visning.kildelenke_skjult, visning.kildelenke_url),
+            ("", "", ""),
+        )
+
+
 class ForslagsvisningTest(unittest.TestCase):
     def test_tur_retur_viser_totalene_og_lagret_tid(self):  # FR-3, FR-6, AD-2
         tur = lag_tur(

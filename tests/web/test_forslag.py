@@ -7,6 +7,7 @@ views ikke importerer formaterings- eller beregningsfunksjoner (AR-2, SM-2).
 import ast
 import json
 import re
+from dataclasses import replace
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,6 +15,7 @@ from unittest import mock
 
 from django.test import Client, TestCase, override_settings
 
+from domene.tekst import TURRUTEBASEN_URL
 from tests.web.testturer import TURER, lag_tur, lagre_testturer
 from turforslag import turdata
 from turforslag.models import Tur
@@ -143,7 +145,7 @@ class ForslagTest(TestCase):
         svar = self.client.get(self.sok())
         self.assertContains(
             svar,
-            '<a class="ut-no" href="https://ut.no/turforslag/123">Se turen på ut.no'
+            '<a class="ut-no" href="https://ut.no/turforslag/123" rel="noopener">Se turen på ut.no'
             '<span aria-hidden="true">&nbsp;↗</span>'
             '<span class="skjult-tekst"> (åpnes på ut.no)</span></a>',
             html=True,
@@ -159,7 +161,41 @@ class ForslagTest(TestCase):
     def test_uten_url_ingen_ut_no_lenke(self, _):  # FR-6
         svar = self.client.get(self.sok(turtype="utsikt"))
         self.assertContains(svar, "Åsen utsikt")
-        self.assertNotContains(svar, "ut.no")
+        self.assertNotContains(svar, "Se turen på ut.no")
+
+    def test_uten_url_kildelenke_til_kartverket(self, _):  # FR-6
+        svar = self.client.get(self.sok(turtype="utsikt"))
+        self.assertContains(
+            svar,
+            f'<a class="ut-no" href="{TURRUTEBASEN_URL}" rel="noopener">'
+            "Se rutedataene hos Kartverket"
+            '<span aria-hidden="true">&nbsp;↗</span>'
+            '<span class="skjult-tekst"> (åpnes hos Kartverket)</span></a>',
+            html=True,
+        )
+        self.assertContains(svar, 'class="ut-no"', count=1)
+
+    def test_med_url_ingen_kildelenke(self, _):  # FR-6
+        svar = self.client.get(self.sok())
+        self.assertContains(svar, 'class="ut-no"', count=1)
+        self.assertNotContains(svar, "Se rutedataene")
+        self.assertNotContains(svar, TURRUTEBASEN_URL)
+
+    def test_osm_tur_far_kildelenke_til_osm(self, _):  # FR-6
+        turdata.lagre_turer([replace(TURER[1], kilde="osm")])
+        svar = self.client.get(self.sok(turtype="utsikt"))
+        self.assertContains(svar, "Se rutedataene hos OpenStreetMap")
+        self.assertContains(svar, 'href="https://www.openstreetmap.org/copyright"')
+
+    def test_fragmentet_har_samme_lenker(self, _):  # FR-6, FR-7
+        adresse = self.sok()
+        fragment = self.client.get(adresse, headers={"x-fragment": "1"})
+        self.assertContains(fragment, "Se turen på ut.no")
+        self.assertNotContains(fragment, "Se rutedataene")
+        turdata.lagre_turer([replace(TURER[0], ut_no_url="")])
+        fragment = self.client.get(adresse, headers={"x-fragment": "1"})
+        self.assertContains(fragment, "Se rutedataene hos Kartverket", count=1)
+        self.assertNotContains(fragment, "Se turen på ut.no")
 
     # --- Ny innlasting og to faner ---
 

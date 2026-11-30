@@ -117,6 +117,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Knapper på turforslaget | «Nytt forslag», «Registrer gjennomført tur» | PRD |
 | Knapp, turforslag fra historikken | «Finn en ny tur» | PRD (FR-17) |
 | ut.no-lenke | «Se turen på ut.no ↗», skjult tillegg «(åpnes på ut.no)» | Godkjent (mock) |
+| Kildelenke (turer uten ut.no-lenke, samme plass og stil) | «Se rutedataene hos Kartverket ↗», skjult tillegg «(åpnes hos Kartverket)»; for OSM-turer «Se rutedataene hos OpenStreetMap ↗» | [ASSUMPTION], spec ut-no-og-kildelenker-pa-turene (2026-11-30) |
 | Begrunnelse (reservemalen) | «Turen tar ca. 2 t og har utsikt, som du ba om» | PRD (addendum, eksempel på reservemalen, FR-13) |
 | Begrunnelse (KI, eksempel fra UJ-1) | KI skriver «Turen tar {tid}, så den passer innenfor {varighet}. Den har utsikt, som du ba om, og er {nivå}, som passer når du er ny.» Systemet setter inn tallene og nivået, så brukeren ser «Turen tar ca. 1 t 35 min, så den passer innenfor 2 timer. Den har utsikt, som du ba om, og er grønn, som passer når du er ny.» | Godkjent (mock), rettet etter PRD FR-12: plassholderne `{tid}`, `{varighet}`, `{lengde}` og `{nivå}` settes inn av systemet |
 | Begrunnelse (personalisering) | «Du får en blå tur fordi de tre siste grønne turene var lette for deg.» (personaliseringssetning fra setningsmalen, lagt til av systemet i første søk etter en heving) | PRD (FR-12) |
