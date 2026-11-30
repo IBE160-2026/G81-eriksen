@@ -43,6 +43,16 @@ from turforslag.registrering import avgjor_nivaheving, vurder_bruker
 logger = logging.getLogger(__name__)
 
 
+# Turen som pyntvarianten av Turillustrasjon på Søk tegner (FR-6, UX-DR10). Finnes den ikke,
+# vises ingen pynt.
+PYNT_TUR_ID = "noklevann-rundt"
+
+
+def sokpynt() -> tekst.Pynt | None:  # FR-6, UX-DR10
+    """Pynten på Søk, eller `None` når turen mangler eller har for få punkter."""
+    return tekst.pynt(turdata.hent_tur(PYNT_TUR_ID))
+
+
 def startpunktvalg() -> tuple[tuple[str, str], ...]:  # FR-4
     """Startpunktene som har turer, som (id, navn) sortert på navn etter norsk alfabet."""
     return tekst.sorter_startpunkter(turdata.startpunkter_med_turer())

@@ -49,6 +49,9 @@ med hele sidetittelen, så forbedring.js kan sette document.title etter byttet.
             <a class="ut-no" href="{{ tur.ut_no_url }}">Se turen på ut.no<span aria-hidden="true">&nbsp;↗</span><span class="skjult-tekst"> (åpnes på ut.no)</span></a>
           {% endif %}
         </div>
+
+        {# FR-6, UX-DR12: Turillustrasjon er plass 5, etter ut.no-lenken og før kartet. #}
+        {% include "turforslag/_turillustrasjon.html" %}
       </div>
 
       {% include "turforslag/_kart.html" %}

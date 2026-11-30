@@ -1452,3 +1452,121 @@ fieldset.skjemafelt legend {
   margin: var(--spacing-3) 0 0;
   color: var(--text-muted);
 }
+
+/* --- Turillustrasjon (FR-6, UX-DR12). DESIGN.md › Turillustrasjon ---
+   Inline SVG fra serveren. Fargene kommer fra tokenene via klasser, så mørk modus (6.3) kan
+   bytte dem. Ingen faste høyder og ingen overflow: hidden: SVG-ene skalerer med bredden. */
+
+.turillustrasjon {
+  margin: 0;
+  padding: 10px var(--spacing-3) var(--spacing-2);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--rounded-md);
+}
+
+.turillustrasjon-tegning {
+  display: grid;
+  grid-template-columns: minmax(0, 96fr) minmax(0, 300fr);
+  gap: var(--spacing-3);
+  align-items: end;
+}
+
+.turillustrasjon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.turillustrasjon figcaption {
+  margin-top: 6px;
+  color: var(--text);
+}
+
+.illu-rute-linje,
+.illu-profil-linje {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.illu-start {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.illu-sol {
+  fill: var(--sun);
+}
+
+.illu-asene {
+  fill: var(--gradient-2);
+  fill-opacity: 0.28;
+}
+
+.illu-profil-flate {
+  fill: var(--profile-fill);
+  stroke: none;
+}
+
+.illu-grunnlinje {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+/* Liten variant i Turoppsummering: uten bildetekst, under teksten på kortet. */
+.turillustrasjon-liten {
+  max-width: 320px;
+  margin-top: var(--spacing-3);
+}
+
+.illustrasjon-kreditering {
+  margin: var(--spacing-2) 0 0;
+  color: var(--text-muted);
+}
+
+.illustrasjon-kreditering a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Pyntvarianten på Søk: skjult under 720 px og tar ingen plass. */
+.sok-pynt {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .sok:has(> .sok-pynt) {
+    display: grid;
+    grid-template-columns: minmax(0, var(--form-max-width)) minmax(0, var(--side-illustration-max-width));
+    gap: 0 var(--spacing-7);
+    align-items: start;
+    max-width: none;
+  }
+
+  .sok-pynt {
+    display: block;
+    min-width: 0;
+    padding-top: var(--spacing-4);
+  }
+
+  .turillustrasjon-pynt {
+    padding: var(--spacing-5) var(--spacing-5) var(--spacing-4);
+    border-radius: var(--rounded-xl);
+  }
+
+  .turillustrasjon-pynt .turillustrasjon-tegning {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4);
+  }
+
+  .turillustrasjon-pynt .illu-rute {
+    width: 55%;
+    margin-inline: auto;
+  }
+}

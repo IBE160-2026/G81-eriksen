@@ -1,0 +1,18 @@
+{% comment %}
+Turillustrasjon, tegningen (FR-6, UX-DR12, AR-17). Bruk: {% include "turforslag/_illustrasjon_svg.html" with illustrasjon=... %}
+med en `Illustrasjon` fra domene/illustrasjon.py. To SVG-er side om side: ruten (96×72, nord opp)
+og høydeprofilen (300×76). Solen og åsene er faste dekorformer. Ingen fargeverdier,
+style-attributter, <title>, skript, lenker eller eksterne ressurser: fargene kommer fra
+klassene `illu-*` i side.css (tokens). SVG-ene er aria-hidden fordi bildeteksten er komplett.
+{% endcomment %}
+<svg class="illu-rute" viewBox="0 0 96 72" aria-hidden="true" focusable="false">
+  <path class="illu-rute-linje" d="{{ illustrasjon.rute_sti }}"/>
+  <circle class="illu-start" cx="{{ illustrasjon.start.0|stringformat:'g' }}" cy="{{ illustrasjon.start.1|stringformat:'g' }}" r="5"/>
+</svg>
+<svg class="illu-profil" viewBox="0 0 300 76" aria-hidden="true" focusable="false">
+  <circle class="illu-sol" cx="262" cy="18" r="12"/>
+  <path class="illu-asene" d="M0,48 C50,30 90,40 140,26 C190,12 230,30 300,22 V76 H0 Z"/>
+  <path class="illu-profil-flate" d="{{ illustrasjon.profil_flate }}"/>
+  <path class="illu-profil-linje" d="{{ illustrasjon.profil_sti }}"/>
+  <path class="illu-grunnlinje" d="M0,75 H300"/>
+</svg>

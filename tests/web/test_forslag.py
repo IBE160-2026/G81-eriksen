@@ -100,6 +100,7 @@ class ForslagTest(TestCase):
             "totalt",
             "høydemeter",
             "(pauser ikke inkludert)",
+            "Tur-retur. Laveste punkt 210 moh, høyeste 270 moh.",  # 6.1: plass 5, Turillustrasjon
             "Begrunnelse fra mal",
             "Begrunnelse",
             "Turen tar ca. 2 t 20 min og passer innenfor 2,5 timer. Den har utsikt, som du ba om.",

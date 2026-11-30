@@ -1,0 +1,14 @@
+{% comment %}
+Turillustrasjon på Turforslag (FR-6, UX-DR12, UX-DR18): plass 5, etter ut.no-lenken og før
+kartet. `figure` med `figcaption`. Bildeteksten er komplett, så SVG-ene er aria-hidden.
+Bruk: {% include "turforslag/_turillustrasjon.html" %} med `tur` (Turvisning). Uten
+illustrasjon (færre enn to punkter) står det ingenting, og ingen tom flate.
+{% endcomment %}
+{% if tur.illustrasjon %}
+  <figure class="turillustrasjon">
+    <div class="turillustrasjon-tegning">
+      {% include "turforslag/_illustrasjon_svg.html" with illustrasjon=tur.illustrasjon %}
+    </div>
+    <figcaption class="caption">{{ tur.illustrasjon_tekst }}</figcaption>
+  </figure>
+{% endif %}

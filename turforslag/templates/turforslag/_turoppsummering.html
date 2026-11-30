@@ -6,4 +6,13 @@
     <span>{{ oppsummering.lengde }}</span>
     <span>{{ oppsummering.estimert_tid }}</span>
   </p>
+  {# FR-6, UX-DR28: liten Turillustrasjon uten bildetekst. Teksten over gir det samme, så den er aria-hidden. #}
+  {% if oppsummering.illustrasjon %}
+    <div class="turillustrasjon turillustrasjon-liten" aria-hidden="true">
+      <div class="turillustrasjon-tegning">
+        {% include "turforslag/_illustrasjon_svg.html" with illustrasjon=oppsummering.illustrasjon %}
+      </div>
+    </div>
+    {% include "turforslag/_illustrasjon_kreditering.html" with kreditering=oppsummering.kreditering kreditering_url=oppsummering.kreditering_url %}
+  {% endif %}
 </section>

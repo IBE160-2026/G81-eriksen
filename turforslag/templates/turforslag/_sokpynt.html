@@ -1,0 +1,14 @@
+{% comment %}
+Turillustrasjon, pyntvarianten på Søk (FR-6, UX-DR10): skjult under 720 px, uten bildetekst,
+aria-hidden. Tegner én fast tur (PYNT_TUR_ID i turforslag/sokflyt.py). Uten `pynt` står det ingenting.
+{% endcomment %}
+{% if pynt %}
+  <div class="sok-pynt">
+    <div class="turillustrasjon turillustrasjon-pynt" aria-hidden="true">
+      <div class="turillustrasjon-tegning">
+        {% include "turforslag/_illustrasjon_svg.html" with illustrasjon=pynt.illustrasjon %}
+      </div>
+    </div>
+    {% include "turforslag/_illustrasjon_kreditering.html" with kreditering=pynt.kreditering kreditering_url=pynt.kreditering_url %}
+  </div>
+{% endif %}

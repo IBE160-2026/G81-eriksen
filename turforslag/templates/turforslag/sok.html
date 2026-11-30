@@ -10,6 +10,7 @@
   {# FR-4, UX-DR6/7/10/11: Søk (Turkort). Rekkefølgen følger DESIGN.md › Layout & Spacing › Søk. #}
   {# Tekstene er ordrett fra EXPERIENCE.md › Mikrotekst. Fritekstønsket (4.6) vises bare med FRITEKST_AKTIV. #}
   <div class="sok">
+    <div class="sok-innhold">
     <h1 class="display" tabindex="-1">Hvor lang tid har du?</h1>
     {% if utilgjengelig %}
       {# Godkjent 2026-11-28, Mikrotekst («Forslaget finnes ikke lenger») #}
@@ -49,5 +50,8 @@
 
       <button class="knapp-primaer" type="submit">Finn en tur</button>
     </form>
+    </div>
+    {# FR-6, UX-DR10: pyntvarianten av Turillustrasjon til høyre fra 720 px. #}
+    {% include "turforslag/_sokpynt.html" %}
   </div>
 {% endblock %}
