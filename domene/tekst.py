@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
+from domene.illustrasjon import Illustrasjon, lag_illustrasjon
 from domene.okt import Soketilstand
 from domene.okt import alle_vist as er_alle_vist
 from domene.sok import (
@@ -347,6 +348,22 @@ def kartbeskrivelse(tur: Tur) -> str:  # FR-6, UX-DR15
     )
 
 
+def illustrasjon_bildetekst(tur: Tur) -> str:  # FR-6, UX-DR15
+    """«Rundtur. Laveste punkt 180 moh, høyeste 310 moh.»: bildeteksten til Turillustrasjon.
+
+    Tallene kommer fra `laveste_og_hoyeste`, som «Kartet i tekst» også bruker.
+    """
+    laveste, hoyeste = laveste_og_hoyeste(tur.hoydeprofil)
+    return f"{formater_form(tur.form)}. Laveste punkt {laveste} moh, høyeste {hoyeste} moh."
+
+
+def rutekreditering(kilde: str) -> tuple[str, str]:  # NFR-7
+    """(tekst, url) for «Rute: © …» der illustrasjonen står uten kart. Etter turens `kilde`."""
+    if kilde.lower().startswith(("osm", "openstreetmap")):
+        return "OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"
+    return "Kartverket", "https://www.kartverket.no/api-og-data/vilkar-for-bruk"
+
+
 def kart_geojson(tur: Tur) -> dict[str, Any]:  # FR-6, AR-10
     """GeoJSON-`Feature` med rutelinjen (WGS84, lon lat) til `kart.js` via `json_script`.
 
@@ -382,6 +399,8 @@ class Turvisning:  # FR-6
     kart_navn: str
     kart_geojson: dict[str, Any] = field(hash=False)
     skrevet_med_ki: bool = False  # FR-12: «✦ Skrevet med KI» eller «Begrunnelse fra mal»
+    illustrasjon: Illustrasjon | None = None  # FR-6: `None` = ingen figur
+    illustrasjon_tekst: str = ""  # FR-6: bildeteksten (figcaption)
 
 
 @dataclass(frozen=True)
@@ -460,6 +479,7 @@ def _turvisning(
     topptur_erstattet: bool,
     skrevet_med_ki: bool = False,
 ) -> Turvisning:  # FR-6
+    illustrasjon = lag_illustrasjon(tur)
     return Turvisning(
         id=tur.id,
         navn=tur.navn,
@@ -480,6 +500,8 @@ def _turvisning(
         kart_navn=f"Kart over {tur.navn}",
         kart_geojson=kart_geojson(tur),
         skrevet_med_ki=skrevet_med_ki,
+        illustrasjon=illustrasjon,
+        illustrasjon_tekst=illustrasjon_bildetekst(tur) if illustrasjon else "",
     )
 
 
@@ -592,6 +614,33 @@ class Turoppsummering:  # FR-16, UX-DR27
     form: str
     lengde: str
     estimert_tid: str
+    illustrasjon: Illustrasjon | None = None  # FR-6: liten variant uten bildetekst
+    kreditering: str = ""  # NFR-7: «Kartverket» eller «OpenStreetMap contributors»
+    kreditering_url: str = ""
+
+
+def illustrasjonsfelt(tur: Tur) -> dict[str, Any]:  # FR-6, NFR-7
+    """Illustrasjon og kreditering for varianter uten kart (Søk og Turoppsummering)."""
+    illustrasjon = lag_illustrasjon(tur)
+    if illustrasjon is None:
+        return {}
+    tekst, url = rutekreditering(tur.kilde)
+    return {"illustrasjon": illustrasjon, "kreditering": tekst, "kreditering_url": url}
+
+
+@dataclass(frozen=True)
+class Pynt:  # FR-6, UX-DR10
+    """Pyntvarianten av Turillustrasjon på Søk, med krediteringen under."""
+
+    illustrasjon: Illustrasjon
+    kreditering: str
+    kreditering_url: str
+
+
+def pynt(tur: Tur | None) -> Pynt | None:  # FR-6, UX-DR10
+    """Pynten for turen, eller `None` uten tur eller uten nok punkter."""
+    felt = illustrasjonsfelt(tur) if tur else {}
+    return Pynt(**felt) if felt else None
 
 
 def turoppsummering(tur: Tur) -> Turoppsummering:  # FR-16, UX-DR27
@@ -604,6 +653,7 @@ def turoppsummering(tur: Tur) -> Turoppsummering:  # FR-16, UX-DR27
         form=formater_form(tur.form),
         lengde=formater_lengde(total_lengde_m(tur.form, tur.lengde_m)),
         estimert_tid=formater_estimert_tid(tur.estimert_tid_min),
+        **illustrasjonsfelt(tur),
     )
 
 

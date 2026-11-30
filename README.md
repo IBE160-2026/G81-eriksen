@@ -28,7 +28,7 @@ Teknologi: Python og Django, SQLite lokalt og Postgres hos Neon på den publiser
 | UX | Ferdig | [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-G81-eriksen-2026-11-06/EXPERIENCE.md) og [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G81-eriksen-2026-11-06/DESIGN.md) |
 | Arkitektur | Ferdig | [Arkitektur](docs/arkitektur.md) |
 | Epics og stories | Ferdig: 6 epics og 41 stories | [epics.md](_bmad-output/planning-artifacts/epics.md) |
-| Implementering og testing | Pågår: epic 1, 2 og 3 er ferdige, epic 4 er ferdig til og med story 4.5 (KI skriver begrunnelsen), og 4.7 (KI tolker fritekstønsket) er levert og venter på review, epic 5 (bekledningstips) er levert, og story 6.5 og 6.7 er ferdige. Ikke laget: 6.1–6.4 og 6.6 del 2 (UU og mobil på ekte utstyr; del 1 i Chrome er gjort). Story 6.8 (repo og README for sensor) er delvis gjort. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| Implementering og testing | Pågår: epic 1, 2 og 3 er ferdige, epic 4 er ferdig til og med story 4.5 (KI skriver begrunnelsen), og 4.7 (KI tolker fritekstønsket) er levert og venter på review, epic 5 (bekledningstips) er levert, story 6.1 (turillustrasjon) er levert og venter på review, og story 6.5 og 6.7 er ferdige. Ikke laget: 6.2–6.4 og 6.6 del 2 (UU og mobil på ekte utstyr; del 1 i Chrome er gjort). Story 6.8 (repo og README for sensor) er delvis gjort. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 
 **Dokumentasjon av testing og kvalitet:** [kartfarger](docs/kartfarger.md) (story 6.5: kartfargene målt mot kartfliser, med [skjermbilder](docs/skjermbilder/)), [brukertest: testplan](docs/brukertest-testplan.md), [invitasjon](docs/brukertest-invitasjon.md) og [resultat](docs/brukertest-resultat.md) (story 6.7), [UU og mobil, del 1: testplan](docs/uu-og-mobil-testplan.md) og [resultat](docs/uu-og-mobil-resultat.md) (story 6.6, del 2 med ekte utstyr gjenstår), [README i rent miljø](docs/rent-miljo-test.md) (story 6.8 del 2), [testplan for KI-kvalitet](docs/ki-testplan.md) og [kontroll av turdatabasen](docs/kontroll-turdatabasen.md).
 
@@ -40,7 +40,7 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 |---|---|---|---|
 | 1 | FR-17.1 Fremgang mot neste nivå | 6.4 | Planlagt |
 | 2 | NFR-9 Mørk modus | 6.3 | Planlagt |
-| 3 | Turillustrasjon (FR-6) | 6.1 | Planlagt |
+| 3 | Turillustrasjon (FR-6) | 6.1 | Levert: ren funksjon i `domene/illustrasjon.py`, figur på turforslaget (plass 5), pynt på Søk og liten variant i Turoppsummering. Venter på review |
 | 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Levert: 4.6 (feltet og valideringen) og 4.7 (KI tolker ønsket, `FRITEKST_AKTIV = True`). Manuell test med nøkkel gjenstår (`docs/ki-testplan.md`) |
 | 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Levert: 5.1 (reglene i `domene/tips.py`), 5.2 (MET-tjenesten i `tjenester/met.py`) og 5.3 (Bekledningstips på turforslaget) |
 | 6 | FR-20 Turtypepreferanse | 3.5 | Levert |
