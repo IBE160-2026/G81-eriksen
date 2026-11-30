@@ -183,6 +183,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Kvittering etter sletting | «Kontoen din er slettet.» | [ASSUMPTION] |
 | Sletting feilet | «Kontoen ble ikke slettet. Prøv igjen.» (Melding (feil), uten egen knapp: «Slett kontoen» er selve «Prøv igjen») | [ASSUMPTION]. Story 2.6 |
 | Kreditering (på kartet) | «© Kartverket · © OpenStreetMap contributors» | PRD (NFR-7) |
+| Bildetekst for Turillustrasjon | «Rundtur. Laveste punkt 180 moh, høyeste 310 moh.» eller «Tur-retur. Laveste punkt … moh, høyeste … moh.» (tallene som i «Kartet i tekst») | [ASSUMPTION] |
 | Kreditering for turillustrasjon uten kart | «Rute: © Kartverket» eller «Rute: © OpenStreetMap contributors», etter turens kilde | [ASSUMPTION] |
 
 ## Component Patterns
