@@ -147,8 +147,9 @@ INNLOGGING_SPERRETID_MIN = 15
 KI_MAKS_PER_NETTLESER_TIME = 20
 KI_MAKS_PER_DOGN = 200
 
-# Fritekstønske på Søk (FR-4, FR-11). Av til story 4.7 (KI tolker ønsket) slår det på (PRD §7.1).
-FRITEKST_AKTIV = False
+# Fritekstønske på Søk (FR-4, FR-11). På fra story 4.7 (KI tolker ønsket). `False` kutter hele
+# P2-delen: ingen felt, ingen kall A, ingen punkt 2, ingen melding (PRD §7.1).
+FRITEKST_AKTIV = True
 
 # Etter en feil mot MET kalles ikke samme koordinat på nytt før ventetiden er over (NFR-2).
 MET_VENTETID_ETTER_FEIL_S = 60

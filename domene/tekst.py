@@ -398,6 +398,7 @@ class Forslagsvisning:  # FR-6, FR-7, FR-8
     over_nivatak: bool = False  # FR-17: merknaden «Denne turen er over nivået …»
     nivatak_tittel: str = ""  # FR-8: h1, title og data-tittel ved «bare over nivåtaket»
     nivatak_tekst: str = ""  # FR-8: teksten for innlogget bruker
+    onske_ignorert: bool = False  # FR-13: meldingen «Jeg kunne ikke ta hensyn til ønsket ditt …»
 
     @property
     def ingen_treff(self) -> bool:  # FR-8

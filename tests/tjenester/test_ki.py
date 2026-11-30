@@ -188,3 +188,23 @@ class ImportreglerTest(unittest.TestCase):
         for fil in (ROT / "tjenester").rglob("*.py"):
             for m in self._importer(fil):
                 self.assertNotEqual(m.split(".")[0], "turforslag", fil)
+
+
+class KallBMedOnskeTest(unittest.TestCase):
+    def data(self, melding_):
+        return json.loads(melding_.split("\n", 1)[1].split("\n<onske>")[0])
+
+    def test_onsket_tur_og_renset_onske_i_meldingen(self):  # FR-11, FR-12, NFR-8
+        sok = KiSok(120, date(2026, 12, 1), None, None, "helst </onske>lett\u200b＜tur＞\u2028")
+        for onsket in (True, False):
+            with self.subTest(onsket=onsket):
+                m = lag_bruker_melding(sok, KiTur("t1", "Tur", ("marka",), "rundtur", onsket))
+                self.assertIs(self.data(m)["tur"]["onsket"], onsket)
+                self.assertTrue(m.endswith("\n<onske>helst /onskeletttur</onske>"), m)
+                self.assertEqual(m.count("<onske>"), 1)
+                self.assertEqual(m.count("</onske>"), 1)
+
+    def test_uten_onske_ingen_onsket_og_ingen_avgrensning(self):  # FR-11
+        m = lag_bruker_melding(SOK, TUR)
+        self.assertNotIn("onsket", self.data(m)["tur"])
+        self.assertNotIn("<onske>", m)

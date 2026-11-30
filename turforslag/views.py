@@ -10,6 +10,7 @@ som `forbedring.js` bytter inn uten sideinnlasting.
 import logging
 from urllib.parse import urlsplit
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -62,7 +63,9 @@ def sok(request):  # FR-4, FR-5
     if request.method == "POST":
         skjema = SokForm(i_dag, startpunkter, data=request.POST)
         if skjema.is_valid():
-            tilstand = sokflyt.utfor_sok(skjema.til_sok(), request.user)
+            tilstand = sokflyt.utfor_sok(
+                skjema.til_sok(), request.user, skjema.til_onske(), request.session
+            )
             sok_id = okt.lagre_sok(request, tilstand)
             return redirect("turforslag:forslag", sok_id=sok_id)
     else:
@@ -107,7 +110,12 @@ def forslag(request, sok_id):  # FR-6, FR-7
     svar = render(
         request,
         mal,
-        {"visning": visning, "sok_id": sok_id, "bekledning": bekledningstips},
+        {
+            "visning": visning,
+            "sok_id": sok_id,
+            "bekledning": bekledningstips,
+            "fritekst_aktiv": settings.FRITEKST_AKTIV,  # FR-12: setning 3 i Forklaringspanelet
+        },
     )
     patch_vary_headers(svar, ["X-Fragment"])
     return svar
@@ -135,7 +143,7 @@ def endre(request, sok_id):  # FR-8, NFR-2
         return _utilgjengelig(request)
     felt, verdi = request.POST.get("felt"), request.POST.get("verdi")
     ny = (
-        sokflyt.endre_sok(tilstand, felt, verdi, request.user)
+        sokflyt.endre_sok(tilstand, felt, verdi, request.user, request.session)
         if felt is not None and verdi is not None
         else None
     )

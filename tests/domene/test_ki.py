@@ -10,9 +10,11 @@ class KiDataTest(unittest.TestCase):
     def test_felt_er_fast_liste(self):  # NFR-5
         self.assertEqual(
             [f.name for f in fields(KiSok)],
-            ["varighet_min", "dato", "turtype", "startpunkt_id"],
+            ["varighet_min", "dato", "turtype", "startpunkt_id", "onske"],
         )
-        self.assertEqual([f.name for f in fields(KiTur)], ["id", "navn", "turtyper", "form"])
+        self.assertEqual(
+            [f.name for f in fields(KiTur)], ["id", "navn", "turtyper", "form", "onsket"]
+        )
 
     def test_er_frosne(self):
         for klasse in (KiSok, KiTur, KiSvar):

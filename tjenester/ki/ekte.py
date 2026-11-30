@@ -1,13 +1,17 @@
 """Den ekte varianten (Anthropic). Bare her importeres `anthropic` (AR-12, AD-10)."""
 
+from collections.abc import Sequence
+
 import anthropic
 
 from domene.ki import ARSAK_FEIL, ARSAK_TIDSAVBRUDD, ARSAK_UGYLDIG, KiSok, KiSvar, KiTur
+from tjenester.ki import prompt_tolking
 from tjenester.ki.prompt import SYSTEMPROMPT, lag_bruker_melding
 
 MODELL = "claude-haiku-5-5"
 TIMEOUT_SEKUNDER = 5.0
 MAKS_TOKENS = 400
+MAKS_TOKENS_TOLKING = 600  # en JSON-liste med tur-ID-er
 
 
 class EkteKi:
@@ -23,11 +27,18 @@ class EkteKi:
         self, sok: KiSok, tur: KiTur, reserve: str, *, topptur_erstattet: bool = False
     ) -> KiSvar:
         prompt = lag_bruker_melding(sok, tur, topptur_erstattet)
+        return self._kall(SYSTEMPROMPT, prompt, MAKS_TOKENS)
+
+    def tolk(self, onske: str, treff: Sequence[KiTur]) -> KiSvar:  # FR-11
+        prompt = prompt_tolking.lag_bruker_melding(onske, treff)
+        return self._kall(prompt_tolking.SYSTEMPROMPT, prompt, MAKS_TOKENS_TOLKING)
+
+    def _kall(self, system: str, prompt: str, maks_tokens: int) -> KiSvar:
         try:
             svar = self.klient.messages.create(
                 model=MODELL,
-                max_tokens=MAKS_TOKENS,
-                system=SYSTEMPROMPT,
+                max_tokens=maks_tokens,
+                system=system,
                 messages=[{"role": "user", "content": prompt}],
                 # Uten dette bruker modellen tokens på tenkeblokker (målt: tomme eller avkuttede
                 # svar og engelsk resonnement i teksten), og kallet nærmer seg tidsgrensen.

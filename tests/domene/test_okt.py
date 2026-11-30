@@ -68,6 +68,9 @@ class SoketilstandTest(unittest.TestCase):
                 "har_historikk": False,
                 "foretrukne_turtyper": [],
                 "begrunnelser": [],
+                "onske": "",
+                "tolkning": None,
+                "onske_ignorert": False,
             },
         )
         self.assertEqual(json.loads(json.dumps(data)), data)

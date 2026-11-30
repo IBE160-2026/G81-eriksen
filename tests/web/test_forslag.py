@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
 
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 
 from tests.web.testturer import TURER, lag_tur, lagre_testturer
 from turforslag import turdata
@@ -107,7 +107,7 @@ class ForslagTest(TestCase):
             "Ruten, tiden og nivået kommer fra Kartverkets turdata og faste formler, ikke fra KI.",
             "Tiden kan bomme med rundt 15 prosent, og nybegynnere bruker ofte lenger tid enn "
             "beregnet.",
-            "KI skriver begrunnelsen, og den kan ta feil.",
+            "KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil.",
         ]
         plasser = [tekst.index(f"| {del_} |") for del_ in rekkefolge]
         self.assertEqual(plasser, sorted(plasser))
@@ -122,6 +122,13 @@ class ForslagTest(TestCase):
         )
         self.assertContains(svar, '<details class="forklaringspanel">')
         self.assertNotContains(svar, "<details open")
+        # 4.7: setning 3 følger FRITEKST_AKTIV (på som standard)
+        self.assertContains(
+            svar, "KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil."
+        )
+        with override_settings(FRITEKST_AKTIV=False):
+            svar = self.client.get(self.sok())
+        self.assertContains(svar, "<li>KI skriver begrunnelsen, og den kan ta feil.</li>")
         self.assertNotContains(svar, "KI tolker ønsket ditt")
 
     def test_endre_sok_lenker_til_sok_med_id(self, _):  # UX-DR16
@@ -430,7 +437,9 @@ class KartTest(TestCase):
         self.assertTrue(
             tekst.endswith(
                 "| Tiden kan bomme med rundt 15 prosent, og nybegynnere bruker ofte lenger tid "
-                "enn beregnet. | KI skriver begrunnelsen, og den kan ta feil. | Nytt forslag | "
+                "enn beregnet. | "
+                "KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil. | "
+                "Nytt forslag | "
                 "Registrer gjennomført tur | Kartet i tekst | "
                 "Rundtur på 3,5 km totalt fra "
                 "Bråten. Ruten stiger ca. 130 høydemeter, fra 200 til 260 moh. |"

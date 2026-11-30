@@ -44,6 +44,11 @@ class Soketilstand:  # AD-5, FR-7
     har_historikk: bool = False
     foretrukne_turtyper: tuple[str, ...] = ()  # sortert, frosset ved søket (FR-20)
     begrunnelser: tuple[LagretBegrunnelse, ...] = ()  # lagres første gang turen vises (FR-12)
+    # Fritekstønsket (FR-11), tolkingen (kall A) og om ønsket ble ignorert, frosset ved søket.
+    # `tolkning` er `None` når kall A ikke er gjort, og en tom tuple når ingen tur passer ønsket.
+    onske: str = ""
+    tolkning: tuple[str, ...] | None = None
+    onske_ignorert: bool = False
 
     def til_dict(self) -> dict[str, Any]:  # AD-5
         return {
@@ -70,6 +75,9 @@ class Soketilstand:  # AD-5, FR-7
             "begrunnelser": [
                 {"tur_id": b.tur_id, "tekst": b.tekst, "ki": b.ki} for b in self.begrunnelser
             ],
+            "onske": self.onske,
+            "tolkning": None if self.tolkning is None else list(self.tolkning),
+            "onske_ignorert": self.onske_ignorert,
         }
 
     @classmethod
@@ -99,6 +107,9 @@ class Soketilstand:  # AD-5, FR-7
                 har_historikk=bool(data.get("har_historikk", False)),
                 foretrukne_turtyper=tuple(sorted(_ider(data.get("foretrukne_turtyper", [])))),
                 begrunnelser=_begrunnelser(data.get("begrunnelser", [])),
+                onske=onske if isinstance(onske := data.get("onske"), str) else "",
+                tolkning=_tolkning(data.get("tolkning")),
+                onske_ignorert=data.get("onske_ignorert") is True,
             )
         except (KeyError, TypeError, AttributeError) as feil:
             raise ValueError(f"Søketilstanden kan ikke leses: {feil!r}.") from feil
@@ -108,6 +119,13 @@ def _sperre(verdi: Any) -> Sperre | None:  # FR-19
     if verdi is None:
         return None
     return Sperre(niva=Turniva(verdi["niva"]), turniva=Turniva(verdi["turniva"]))
+
+
+def _tolkning(verdi: Any) -> tuple[str, ...] | None:  # NFR-2, AD-5
+    """Leser tolkingen defensivt: mangler den eller er den ugyldig, er kall A «ikke gjort»."""
+    if not isinstance(verdi, list | tuple) or not all(isinstance(i, str) for i in verdi):
+        return None
+    return tuple(verdi)
 
 
 def _begrunnelser(verdi: Any) -> tuple[LagretBegrunnelse, ...]:  # NFR-2, AD-5
@@ -145,6 +163,9 @@ def ny_soketilstand(
     sperre: Sperre | None = None,
     har_historikk: bool = False,
     foretrukne_turtyper: Iterable[str] = (),
+    onske: str = "",
+    tolkning: Iterable[str] | None = None,
+    onske_ignorert: bool = False,
 ) -> Soketilstand:  # AD-5, FR-7
     """Tilstanden rett etter et søk: første tur i rangeringen vises, om det finnes en."""
     forste = utvalg.rangerte_tur_ider[0] if utvalg.rangerte_tur_ider else None
@@ -160,6 +181,9 @@ def ny_soketilstand(
         sperre=sperre,
         har_historikk=har_historikk,
         foretrukne_turtyper=tuple(sorted(foretrukne_turtyper)),
+        onske=onske,
+        tolkning=None if tolkning is None else tuple(tolkning),
+        onske_ignorert=onske_ignorert,
     )
 
 
