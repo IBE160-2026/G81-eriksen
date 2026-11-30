@@ -35,6 +35,19 @@ startpunkt = { id = "sognsvann", navn = "Sognsvann", lat = 59.96711, lon = 10.73
 fra = [59.971026, 10.733128]
 til = [59.971357, 10.747841]
 
+[[tur]]
+id = "sognsvann-midtpunkt"
+navn = "Oslos midtpunkt fra Sognsvann"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["F_20170630_01", "osl"]
+ut_no_url = "https://ut.no/turforslag/1112172880"
+startpunkt = { id = "sognsvann", navn = "Sognsvann", lat = 59.96711, lon = 10.73382 }
+
+[tur.rutepunkter]
+fra = [59.969176, 10.731676]
+til = [59.982029, 10.740419]
+
 # --- Frognerseteren -----------------------------------------------------------------
 
 [[tur]]
