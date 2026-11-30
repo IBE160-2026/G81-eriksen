@@ -84,7 +84,7 @@ def sok(request):  # FR-4, FR-5
             "utilgjengelig": utilgjengelig,
             "utlogget": utloggetmelding,
             "slettet": slettet,
-            "pynt": sokflyt.sokpynt(),
+            "sokkart": sokflyt.sokkart(),
         },
     )
 

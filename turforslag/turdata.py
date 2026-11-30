@@ -129,6 +129,15 @@ def startpunkter_med_turer() -> tuple[tuple[str, str], ...]:  # FR-4
     )
 
 
+def startpunkter_med_posisjon() -> tuple[tuple[str, str, float, float], ...]:  # FR-4, FR-6
+    """(id, navn, breddegrad, lengdegrad) for startpunktene som har minst én tur."""
+    return tuple(
+        Startpunkt.objects.filter(turer__isnull=False)
+        .distinct()
+        .values_list("id", "navn", "lat", "lon")
+    )
+
+
 def mangler_med_registreringer(turer: Sequence[domenetur.Tur]) -> tuple[str, ...]:  # AR-5
     """Tur-ID-ene som har registreringer, men ikke er med i `turer`, sortert."""
     mangler = (

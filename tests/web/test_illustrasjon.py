@@ -1,19 +1,17 @@
 """Turillustrasjon på Turforslag, Søk og Turoppsummering (story 6.1, FR-6, UX-DR12, AR-17)."""
 
 import re
+import tempfile
 from dataclasses import replace
 from datetime import date
-from io import StringIO
+from pathlib import Path
 from unittest import mock
 
-from django.core.management import call_command
 from django.test import TestCase
 
-from domene.illustrasjon import lag_illustrasjon
 from tests.web.testturer import TURER, lag_tur, lagre_testturer
-from turforslag import turdata
+from turforslag import sokflyt, turdata
 from turforslag.models import Bruker, Registrering
-from turforslag.sokflyt import PYNT_TUR_ID
 
 I_DAG = date(2026, 11, 26)
 SVG = re.compile(r"<svg class=.illu-.*?</svg>", re.DOTALL)
@@ -25,7 +23,7 @@ def figurer(html: str) -> list[str]:
     return re.findall(r"<figure\b.*?</figure>", html, re.DOTALL)
 
 
-def lang_tur(tur_id=PYNT_TUR_ID, **endringer):
+def lang_tur(tur_id="noklevann-rundt", **endringer):
     """En tur med mange punkter: 600 punkter i ruten og 400 i profilen."""
     ruten = tuple((10.7 + i * 1e-4, 59.95 + ((i * 7) % 50) * 1e-4) for i in range(600))
     profilen = tuple((i * 10.0, 200.0 + (i % 40) * 3) for i in range(400))
@@ -171,51 +169,106 @@ class HistorikkIllustrasjonTest(TestCase):
         self.assertNotIn("Se turen på ut.no", html)
 
 
-class SokPyntTest(TestCase):
-    def test_pynt_tur_finnes_i_de_ekte_turdataene_med_illustrasjon(self):  # FR-6, UX-DR10
-        call_command("lastinn", stdout=StringIO(), stderr=StringIO())
-        tur = turdata.hent_tur(PYNT_TUR_ID)
-        self.assertIsNotNone(tur, f"{PYNT_TUR_ID} finnes ikke i data/turer.geojson")
-        self.assertIsNotNone(lag_illustrasjon(tur))
-        self.assertIn("sok-pynt", self.client.get("/").content.decode())
+class SokKartTest(TestCase):
+    """Kartet på Søk (FR-4, FR-6, UX-DR10, NFR-7): kartfil og startpunktene som prikker."""
 
-    def test_pynt_uten_bildetekst_med_kreditering(self):  # FR-6, UX-DR10, NFR-7
-        lagre_testturer()
-        turdata.lagre_turer([lang_tur()])
+    def setUp(self):
+        sokflyt._tom_kartcache()
+        self.addCleanup(sokflyt._tom_kartcache)
+
+    def kart(self):
         html = self.client.get("/").content.decode()
-        (pynt,) = re.findall(r'<div class="sok-pynt">.*?</p>\s*</div>', html, re.DOTALL)
-        self.assertIn('aria-hidden="true"', pynt)
-        self.assertIn("turillustrasjon-pynt", pynt)
-        self.assertEqual(len(SVG.findall(pynt)), 2)
-        self.assertNotIn("figcaption", pynt)
-        self.assertNotIn(" moh", pynt)
-        self.assertIn(
-            'Rute: © <a href="https://www.kartverket.no/api-og-data/vilkar-for-bruk">Kartverket</a>',
-            pynt,
-        )
-        self.assertEqual(figurer(html), [])
+        (kart,) = re.findall(r'<div class="sok-kart">.*?</p>\s*</div>', html, re.DOTALL)
+        (svg,) = re.findall(r"<svg .*?</svg>", kart, re.DOTALL)
+        return html, kart, svg
+
+    def test_sok_har_kartet_med_en_prikk_og_et_navn_per_startpunkt(self):  # FR-4, FR-6
+        lagre_testturer()
+        _, _, svg = self.kart()
+        self.assertEqual(svg.count('class="sok-kart-prikk"'), 3)
+        for navn in ("Bråten", "Åsen", "Øvresetra", "Oslo sentrum"):
+            self.assertEqual(svg.count(f">{navn}</text>"), 1, navn)
+        self.assertNotIn("Aaa uten turer", svg)  # uten turer, så ikke med
+        self.assertIn("sok-kart-hav", svg)
+        self.assertIn("sok-kart-vann", svg)
+        self.assertIn("sok-kart-vei", svg)
+
+    def test_svg_er_pynt_uten_title_style_farger_lenker_og_skript(self):  # AR-17, FR-6
+        lagre_testturer()
+        html, kart, svg = self.kart()
+        self.assertIn('aria-hidden="true"', svg)
+        self.assertIn('focusable="false"', svg)
+        for forbudt in ("<title", "style=", "#", "rgb", "hsl", "<a ", "href", "<script", "<image"):
+            self.assertNotIn(forbudt, svg)
         self.assertNotIn("style=", html)
+        self.assertEqual(figurer(html), [])
+        self.assertEqual(SVG.findall(html), [])  # ingen Turillustrasjon på Søk
+        self.assertNotIn("sok-pynt", html)
 
-    def test_kreditering_for_osm(self):  # NFR-7
+    def test_kreditering_under_kartet(self):  # NFR-7
         lagre_testturer()
-        turdata.lagre_turer([lang_tur(kilde="osm")])
-        self.assertContains(
-            self.client.get("/"),
-            'Rute: © <a href="https://www.openstreetmap.org/copyright" lang="en">'
+        _, kart, svg = self.kart()
+        self.assertIn(
+            'Kart: © <a href="https://www.openstreetmap.org/copyright" lang="en">'
             "OpenStreetMap contributors</a>",
+            kart,
         )
+        self.assertLess(kart.index("</svg>"), kart.index("OpenStreetMap"))
+        self.assertNotIn("Kartverket", kart)
 
-    def test_ukjent_pynt_tur_gir_ingen_pynt_og_ingen_feil(self):  # FR-6
-        lagre_testturer()
-        svar = self.client.get("/")
+    def test_kartet_finnes_uten_turdata_bare_uten_startpunkter(self):  # FR-6
+        svar = self.client.get("/")  # tom database: ingen prikker, men kartet og sentrum
         self.assertEqual(svar.status_code, 200)
-        self.assertNotContains(svar, "sok-pynt")
         self.assertContains(svar, "Hvor lang tid har du?")
+        self.assertNotContains(svar, "sok-kart-prikk")
 
-    def test_pynt_tur_med_for_faa_punkter_gir_ingen_pynt(self):  # FR-6
+    def test_nytt_startpunkt_i_data_gir_ny_prikk_uten_kodeendring(self):  # FR-4
         lagre_testturer()
-        turdata.lagre_turer([lang_tur(geometry=((10.7, 59.95),))])
-        self.assertNotContains(self.client.get("/"), "sok-pynt")
+        _, _, for_ = self.kart()
+        ny = replace(
+            lag_tur("ny-tur", "brate"),
+            startpunkt_id="nytt",
+            startpunkt_navn="Nytt sted",
+            startpunkt_lat=59.9,
+            startpunkt_lon=10.6,
+        )
+        turdata.lagre_turer([ny])
+        _, _, etter = self.kart()
+        self.assertEqual(for_.count("sok-kart-prikk"), 3)
+        self.assertEqual(etter.count("sok-kart-prikk"), 4)
+        self.assertIn(">Nytt sted</text>", etter)
+
+    def test_ingen_kart_og_ingen_feil_uten_gyldig_kartfil(self):  # FR-6
+        lagre_testturer()
+        with tempfile.TemporaryDirectory() as mappe:
+            ugyldig = Path(mappe) / "sokkart.json"
+            for innhold in (None, "ikke json", "{}", "[]"):
+                if innhold is not None:
+                    ugyldig.write_text(innhold)
+                sokflyt._tom_kartcache()
+                with self.subTest(innhold=innhold), mock.patch.object(sokflyt, "KARTFIL", ugyldig):
+                    svar = self.client.get("/")
+                    self.assertEqual(svar.status_code, 200)
+                    self.assertNotContains(svar, "sok-kart")
+                    self.assertContains(svar, "Hvor lang tid har du?")
+
+    def test_forbigaaende_lesefeil_lagres_ikke(self):  # FR-6
+        lagre_testturer()
+        with mock.patch.object(sokflyt, "KARTFIL", Path("finnes-ikke.json")):
+            with self.assertLogs("turforslag.sokflyt", "WARNING"):
+                self.assertNotContains(self.client.get("/"), "sok-kart")
+        self.assertContains(self.client.get("/"), "sok-kart-prikk")  # fila er lesbar igjen
+
+    def test_kartet_er_skjult_under_1100_px_og_tar_ingen_plass(self):  # FR-6
+        css = (Path(__file__).resolve().parents[2] / "turforslag/static/css/side.css").read_text(
+            encoding="utf-8"
+        )
+        avsnitt = css.split("/* Kart over Oslomarka")[1].split("\n.sok-kart-hav")[0]
+        for_media, i_media = avsnitt.split("@media (min-width: 1100px) {")
+        self.assertIn(".sok-kart {\n  display: none;\n}", for_media)
+        self.assertNotIn("display: block", for_media)
+        self.assertIn("display: block", i_media)
+        self.assertNotIn("display: none", i_media)
 
 
 class TuroppsummeringIllustrasjonTest(TestCase):

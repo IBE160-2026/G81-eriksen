@@ -4,6 +4,7 @@ Mappa har kurateringslista og turdatabasen som bygges fra den (AD-3).
 
 - `kurateringsliste.toml`: turene vi har valgt, skrevet for hånd.
 - `turer.geojson`: turdatabasen. Den bygges av skriptet og committes. Appen henter aldri turdata mens den kjører.
+- `sokkart.json`: kartet på Søk (hav, vann og hovedveier i et fast utsnitt rundt Oslomarka). Bygges av `skript/bygg_sokkart.py` og committes. Appen henter aldri kartdata mens den kjører.
 - `osm-uttrekk.geojson` (finnes ikke ennå): et engangsuttrekk fra OpenStreetMap. Skriptet leser fila bare hvis den finnes, og stopper hvis den har 100 objekter eller flere (AD-3 punkt 3). Det finnes ikke noe OSM-uttrekk (0 objekter), og alle de 15 turene er fra Turrutebasen.
 
 ## Bygge turdatabasen
@@ -17,6 +18,16 @@ Skriptet krever nett. Det henter rutene fra Turrutebasen og høydene fra Kartver
 Testene (`python manage.py test`) bruker lagrede svar i `tests/fixtures/` og trenger ikke nett.
 
 `python manage.py lastinn` laster `turer.geojson` inn i databasen (lokalt og i byggesteget på Vercel). Den validerer hele fila først, oppretter eller oppdaterer turer og startpunkter etter ID og sletter aldri noe. Turer i databasen som mangler i fila, blir stående med en advarsel, og `--fil <sti>` laster en annen fil.
+
+## Kartet på Søk
+
+`sokkart.json` har kystlinje (Oslofjorden), vann og hovedveier (motorvei, trunk og primary) fra OpenStreetMap, hentet fra Overpass API. Kilden er OpenStreetMap contributors, lisens ODbL (kreditering under kartet, NFR-7), og trenger ingen nøkkel eller konto. Kartverkets N50 ble vurdert, men finnes bare som bulknedlasting og WMS, ikke som vektordata via WFS. Utsnittet er fast (`BBOX` i skriptet, ca. 4:5), og fila er høyst 150 kB. Bare startpunktene (fra turdataene) tegnes oppå kartet, aldri rutene.
+
+```
+python -m skript.bygg_sokkart
+```
+
+Skriptet krever nett, prøver flere Overpass-tjenere med nye forsøk, forenkler geometrien (Douglas–Peucker) og runder koordinatene. Alt beregnes i minnet før noe skrives. Ved feil stopper det med en norsk melding og exit-kode 1, og fila er uendret. Samme svar gir samme fil. Testene bruker falske svar og trenger ikke nett.
 
 ## Testbrukeren
 
