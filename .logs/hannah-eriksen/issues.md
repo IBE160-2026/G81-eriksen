@@ -169,3 +169,5 @@
 - [ ] 2026-11-30 [story-4-7](940-2026-11-30-story-4-7.md) — utsatt: delt KI-grense (20/time) halverer kapasitet med ønske, og feltet mangler advarsel mot personopplysninger (README); produkteier avgjør
 
 - [ ] 2026-11-30 [story-6-1](939-2026-11-30-story-6-1.md) — produkteier godkjenner [ASSUMPTION]-tekstene i Mikrotekst: bildeteksten «Rundtur|Tur-retur. Laveste punkt {l} moh, høyeste {h} moh.» og krediteringen «Rute: © Kartverket» / «Rute: © OpenStreetMap contributors»; Pynt-tur på Søk er «noklevann-rundt» (PYNT_TUR_ID i turforslag/sokflyt.py); skjermbilder 1280 × 800 og 360 × 640 i docs/ og Chrome-sjekk (CSP, rulling)
+
+- [ ] 2026-11-30 [story-6-3](938-2026-11-30-story-6-3.md) — mørk modus: se skjermbildene (`docs/skjermbilder/6-3-*.png`); ekte enheter (Safari, Chrome Android, iOS/Android) og live-bytte ikke testet; CSP ikke målt på Registrer med feil, Bekreft sletting og Tilstandspanelet; merge 6.3 og sett done
