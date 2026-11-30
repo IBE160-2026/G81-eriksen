@@ -39,7 +39,7 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 | Kutt-nr. | P2-krav | Story | Status |
 |---|---|---|---|
 | 1 | FR-17.1 Fremgang mot neste nivå | 6.4 | Planlagt |
-| 2 | NFR-9 Mørk modus | 6.3 | Planlagt |
+| 2 | NFR-9 Mørk modus | 6.3 | Levert: `-dark`-tokenene kobles i én `prefers-color-scheme: dark`-blokk i `tokens.css`, ingen bryter eller JavaScript. Kartfliser og `map-*` uendret. Skjermbilder i `docs/skjermbilder/6-3-*`, axe i [UU-resultatet](docs/uu-og-mobil-resultat.md). Venter på review |
 | 3 | Turillustrasjon (FR-6) | 6.1 | Levert: ren funksjon i `domene/illustrasjon.py`, figur på turforslaget (plass 5), pynt på Søk og liten variant i Turoppsummering. Venter på review |
 | 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Levert: 4.6 (feltet og valideringen) og 4.7 (KI tolker ønsket, `FRITEKST_AKTIV = True`). Manuell test med nøkkel gjenstår (`docs/ki-testplan.md`) |
 | 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Levert: 5.1 (reglene i `domene/tips.py`), 5.2 (MET-tjenesten i `tjenester/met.py`) og 5.3 (Bekledningstips på turforslaget) |

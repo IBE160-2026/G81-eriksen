@@ -1,9 +1,11 @@
 /* Designtokens fra DESIGN.md (frontmatter), som CSS-variabler. UX-DR1.
    Dette er den eneste fila med fargeverdier. Navnene følger token-navnene i DESIGN.md.
-   -dark-variablene er bare definert. Mørk modus kommer i Epic 6 (story 6.3).
+   -dark-variablene kobles til de vanlige tokenene i @media (prefers-color-scheme: dark) nederst (story 6.3).
    Kartlagene har bevisst ingen -dark-par. */
 
 :root {
+  color-scheme: light dark;
+
   /* Farger – Granskog – Mosegrønn */
   --background: #f3f3ec;
   --background-dark: #141a15;
@@ -164,4 +166,42 @@
 
   /* Opasitet (1.11): det gamle forslaget står dempet mens «Nytt forslag» hentes. */
   --busy-opacity: 0.5;
+}
+
+/* Mørk modus (NFR-9, UX-DR32): hvert vanlige token peker på sitt -dark-par. Ingen komponent
+   har egne mørke verdier. Kartlagene (--map-*) har ingen par og er like i begge modi. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--background-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --primary: var(--primary-dark);
+    --on-primary: var(--on-primary-dark);
+    --accent: var(--accent-dark);
+    --accent-2: var(--accent-2-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --border: var(--border-dark);
+    --input-border: var(--input-border-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --success: var(--success-dark);
+    --info: var(--info-dark);
+    --warning: var(--warning-dark);
+    --error: var(--error-dark);
+    --profile-fill: var(--profile-fill-dark);
+    --sun: var(--sun-dark);
+    --gradient-1: var(--gradient-1-dark);
+    --gradient-2: var(--gradient-2-dark);
+    --gradient-3: var(--gradient-3-dark);
+    --gradient-4: var(--gradient-4-dark);
+    --level-gronn: var(--level-gronn-dark);
+    --level-gronn-on: var(--level-gronn-on-dark);
+    --level-bla: var(--level-bla-dark);
+    --level-bla-on: var(--level-bla-on-dark);
+    --level-rod: var(--level-rod-dark);
+    --level-rod-on: var(--level-rod-on-dark);
+    --level-svart: var(--level-svart-dark);
+    --level-svart-on: var(--level-svart-on-dark);
+  }
 }

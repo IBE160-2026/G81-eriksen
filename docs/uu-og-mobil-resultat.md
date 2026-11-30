@@ -57,3 +57,27 @@ Testplan: [uu-og-mobil-testplan.md](uu-og-mobil-testplan.md). Testet 28.11.2026 
 - Fargekontrast er «incomplete» i axe på sider med kartet (axe kan ikke måle tekst over kartfliser). Kartfargene er målt i [kartfarger.md](kartfarger.md).
 - Fargekontrast «incomplete» på Turforslag hadde ingen noder ved gjentatt kjøring (flisene lastet), så det er ikke et brudd.
 - Rettingene ble sjekket lokalt (h1-fokus på Søk, Logg inn og Lag konto; autofocus beholdt ved feil; «Konto» 60 × 44 px). De må sjekkes igjen på den publiserte siden etter merge.
+
+## 5. Mørk modus (story 6.3)
+
+Testet 30.11.2026 mot lokal `runserver` (SQLite, ingen kall mot produksjon) i Chrome med Puppeteer og `prefers-color-scheme: dark` (`emulateMediaFeatures`), 1280 × 800. axe-core med de samme taggene som i del 1 (testverktøyet slo av CSP bare for å injisere axe). Skjermbilder av begge moduser: `skjermbilder/6-3-dark-*.png` og `skjermbilder/6-3-light-*.png` (Søk, Turforslag med kart, Historikk, Logg inn med feil), og `skjermbilder/6-3-dark-kart-feil.png` (flisene blokkert: `.kart-melding` følger mørk modus).
+
+| Skjerm | Tilstand (mørk) | Brudd |
+|---|---|---|
+| Søk | første visning og med feil | 0 (fargekontrast «incomplete») |
+| Turforslag | vanlig, øverst og nederst | 0 (fargekontrast «incomplete», kartet) |
+| Lag konto | med feil | 0 |
+| Logg inn | med feil | 0 |
+| Konto | vanlig | 0 |
+| Historikk | tom (egenlaget konto, slettet etterpå) | 0 |
+| Historikk | med to rader (lokal testbruker, slettet etterpå) | 0 |
+| Registrer tur | med feil (ugyldig timer) | 0 |
+| Bekreft sletting | vanlig | 0 |
+| Tilstandspanel | topptur 2 t og utsikt 1 t fra Grorud stasjon (begge ga panelet) | 0 |
+| 404 | vanlig | 0 |
+
+**CSP.** Målt separat med CSP på (ingen `setBypassCSP`, ingen axe-injeksjon), mørk modus, med `securitypolicyviolation`-lytter (`evaluateOnNewDocument`) og konsollfeil: Søk, Søk med feil, Turforslag med kart, Lag konto med feil, Logg inn med feil, 404, Historikk med rader og Konto ga **0 brudd** og ingen konsollfeil, bortsett fra den ventede 404-meldingen på «finnes ikke»-siden. Registrer tur med feil, Bekreft sletting og Tilstandspanelet er ikke målt for CSP (bare axe).
+
+**Kontrast i testene.** `test_mork_kontrast_mot_design_md` i `test_grunnoppsett.py` tester disse mørke parene: `text` mot `surface` og `background`; `text-muted`, `primary`, `focus-ring` og `input-border` mot `surface`, `background` og `surface-alt`; `on-primary` mot `primary`; `text` mot `accent-soft` og `surface-alt`; `success`, `info`, `warning` og `error` mot `surface` og `background` (DESIGN.md lover bare `surface`); `primary` mot `profile-fill`; `level-*-on` mot `level-*`; `text-muted` mot `level-svart` (innkanten); og tre avrundede tabelltall. Tallene i tabellen for nivåmerkene er ikke sammenlignet enkeltvis. Lys modus er uendret ved sammenligning av skjermbildene. Ekte enhet med mørk modus er ikke testet.
+
+**Åpent.** Ingen ekte enhet. Registrer tur med feil, Bekreft sletting og Tilstandspanelet mangler CSP-måling i mørk modus.
