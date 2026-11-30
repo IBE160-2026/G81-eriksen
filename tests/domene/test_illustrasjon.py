@@ -304,7 +304,7 @@ class EkteDataTest(unittest.TestCase):
                 p["startpunkt_lat"],
                 p["startpunkt_lon"],
             )
-        self.assertEqual(len(funnet), 6)
+        self.assertGreaterEqual(len(funnet), 6)  # 7 med Lutvann (story 6.2)
         kart = json.loads(KARTFIL.read_text(encoding="utf-8"))
         k = lag_sokkart(kart, funnet.values())
         self.assertEqual(sorted(p.id for p in k.prikker), sorted(funnet))

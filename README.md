@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 En bruker med konto kan registrere og vurdere turene sine. Tjenesten bruker vurderingene til å foreslå riktig nivå og variasjon neste gang. Tilpasningen følger enkle, faste regler som alltid kan forklares. KI tolker bare ønsker og formulerer begrunnelser, og velger aldri en tur utenfor den kuraterte turdatabasen.
 
-**Hva appen kan nå:** Brukeren velger tid, dato, startpunkt og turtype og får ett turforslag fra en kontrollert database med 15 turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå og estimert tid. Hen kan be om nytt forslag, og får forslag til hva som kan endres når ingen tur passer. Hen kan lage konto, registrere og vurdere turer og se historikken. Nivåtaket og turtypene hen har vært fornøyd med styrer forslagene, og begrunnelsen skrives av KI med en fast mal som reserve. Hen ser bekledningstips for startpunktet ut fra værvarselet fra MET, eller en melding når varselet mangler. Fritekstønske (story 4.6 og 4.7): feltet og valideringen (4.6) er på (`FRITEKST_AKTIV`), og KI tolker ønsket og setter turene som passer foran i forslaget (4.7). Svikter tolkingen, ignoreres ønsket med en melding.
+**Hva appen kan nå:** Brukeren velger tid, dato, startpunkt og turtype og får ett turforslag fra en kontrollert database med 18 turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå og estimert tid. Hen kan be om nytt forslag, og får forslag til hva som kan endres når ingen tur passer. Hen kan lage konto, registrere og vurdere turer og se historikken. Nivåtaket og turtypene hen har vært fornøyd med styrer forslagene, og begrunnelsen skrives av KI med en fast mal som reserve. Hen ser bekledningstips for startpunktet ut fra værvarselet fra MET, eller en melding når varselet mangler. Fritekstønske (story 4.6 og 4.7): feltet og valideringen (4.6) er på (`FRITEKST_AKTIV`), og KI tolker ønsket og setter turene som passer foran i forslaget (4.7). Svikter tolkingen, ignoreres ønsket med en melding.
 
 **Prøv dette (testbrukeren, FR-21):** logg inn med `testbruker@example.com` og `Testbruker2026` (se avsnittet «Testbrukeren» under [Installasjon og kjøring](#installasjon-og-kjøring)), velg startpunkt Østmarksetra og varighet 4 timer, og søk. Den blå turen «Nøklevann rundt» kommer først, med begrunnelsen «Du får en blå tur fordi de tre siste grønne turene var lette for deg.» Det viser personaliseringen uten at du må gå turer selv. Flere søk å prøve står under Installasjon og kjøring.
 
@@ -44,13 +44,13 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 | 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Levert: 4.6 (feltet og valideringen) og 4.7 (KI tolker ønsket, `FRITEKST_AKTIV = True`). Manuell test med nøkkel gjenstår (`docs/ki-testplan.md`) |
 | 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Levert: 5.1 (reglene i `domene/tips.py`), 5.2 (MET-tjenesten i `tjenester/met.py`) og 5.3 (Bekledningstips på turforslaget) |
 | 6 | FR-20 Turtypepreferanse | 3.5 | Levert |
-| – | Tur 16–30 (FR-1) | 6.2 | Planlagt |
+| – | Tur 16–30 (FR-1) | 6.2 | Pågår: 18 av opptil 30 turer |
 
 Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og mobil), 6.7 og 6.8 er P1 og kuttes aldri.
 
 ### Kjente begrensninger
 
-- 5 av 15 turer har lenke til ut.no (bare der ut.no følger samme rute, se `docs/kontroll-turdatabasen.md`). De øvrige 10 har «Se rutedataene hos Kartverket ↗» til Turrutebasen på Geonorge.
+- 8 av 18 turer har lenke til ut.no (bare der ut.no følger samme rute, se `docs/kontroll-turdatabasen.md`). De øvrige 10 har «Se rutedataene hos Kartverket ↗» til Turrutebasen på Geonorge.
 - README er ikke prøvd i et helt rent miljø ennå, og nettlesermatrisen (Chrome, Edge, Firefox, Safari) og UU-runden for mobil (story 6.6) er ikke kjørt. Resultatene kommer i `docs/` når de er gjort.
 - Åpne punkter og utsatt arbeid står i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md).
 

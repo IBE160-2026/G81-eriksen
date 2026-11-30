@@ -12,7 +12,7 @@ Testet slik: `git clone https://github.com/IBE160-2026/G81-eriksen.git` (commit 
 | `python -m venv venv` | 7 s |
 | `pip install -r requirements.txt` | 27 s |
 | `migrate` | 2 s |
-| `lastinn` (15 turer, 6 startpunkter, testbruker med 5 registreringer) | 1 s |
+| `lastinn` (18 turer, 7 startpunkter, testbruker med 5 registreringer) | 1 s |
 | Sum til appen kan startes | ca. 40 s |
 | `pip install -r requirements-dev.txt` + `manage.py test` (855 tester, OK) + `ruff check` + `ruff format --check` | ca. 2 min |
 

@@ -33,6 +33,9 @@ Høydene er fra `hoydeprofil` (25 m punktavstand). «To ganger» er andelen av l
 | `dalivann-rundt` | 2026-11-25 | ok | 147 m | rundtur i ring, 38 % to ganger (stilken fra Gjettum) | 100,0 / 121,6 | Lavest ved Dælivannet (99 på kartet), høyest ved første punkt ved Toppås like ved Gjettum, i bebyggelsen mellom kotene 120 og 140. | Claude | ingen |
 | `grorud-badedammen` | 2026-11-25 | ok | 434 m | tur-retur, 0 % | 169,8 / 243,6 | Lavest ved første punkt sør for Trondheimsveien, høyest ved Badedammen. | Claude | ingen |
 | `grorud-grefsenkollen` | 2026-11-25 | ok | 434 m | tur-retur, 0 % | 169,8 / 360,6 | Høyest ved serveringsstedet på Grefsenkollen. Toppen (høydetall 380) ligger ca. 20 m høyere og nås ikke av noen rute i Turrutebasen, så turen er merket `utsikt`, ikke `topptur`. Ruten går nordover gjennom Lillomarka. | Claude | ingen etter rettingen (se under) |
+| `lutvann-rundt` | 2026-11-30 | ok | 49 m | rundtur i ring, 0 % to ganger | 203,0 / 308,6 | Lavest ved Lutvann, høyest på åsen sør for vannet. 216/216 hm. | Claude | ingen |
+| `lutvann-fottur` | 2026-11-30 | ok | 455 m | tur-retur, 0 % | 203,0 / 224,7 | Lavest ved Lutvann, stigning 25 m opp og 17 m ned én vei. | Claude | ingen |
+| `sognsvann-midtpunkt` | 2026-11-30 | ok | 259 m | tur-retur, 0 % | 186,3 / 224,5 | Fra Sognsvann nordover mot Oslos geografiske midtpunkt. 42 m opp og 11 m ned én vei. | Claude | ingen |
 
 Startpunktene ligger alle under 500 m fra rutens første punkt. `gjettum` er koordinaten til Gjettum (gard) fra Kartverkets stedsnavn-API, ca. 150 m fra rutens første punkt. Stedsnavn-API-et gir tre treff for Gjettum; punktet for «Gjettum stasjon» ligger ca. 640 m fra ruten og ca. 550 m fra der Kolsåsbanen stopper i dag, så det ble ikke brukt.
 
@@ -80,6 +83,18 @@ Kontrollert 2026-11-30 av Claude i Chrome (bare lesing). Kriterier som over: len
 | `dalivann-rundt` | [1111493523](https://ut.no/turforslag/1111493523) | TROLIG SAMME | 4,93 / 5,0 km (−1 %) | «Fottur rundt Dælivann», rundtur, «T-bane til Gjettum» og parkering ved start/slutt. Kartet viser en runde rundt Dælivann med stilk sørover mot Gjettum, som vår linje. Høydeprofilen går fra ca. 90 til 125 moh, i samme område som våre 100–122 moh. ut.no oppgir 164 høydemeter mot våre 54. Vurdert TROLIG SAMME, men **ikke lagt inn** (`ut_no_url` er tom): høydeforskjellen (164 mot 54 hm) er uavklart. Hannah kan velge å legge den inn senere (1111493523). |
 
 Grorud–Badedammen (ut.no 115654) er +28 % lengre (går også til Steinbruvann) og er ikke lagt inn. Turene uten ut.no-lenke får kildelenken «Se rutedataene hos Kartverket» til Turrutebasen på Geonorge (adressen er kontrollert 2026-11-30: siden viser datasettet).
+
+## Nye turer i story 6.2 (del 1)
+
+Hver ny tur MÅ stemme med et ut.no-turforslag og ha `ut_no_url`. Målt 2026-11-30: andel av linja vår innen 30 m av ut.no-linja / omvendt, og lengde mot ut.no.
+
+| Tur | ut.no (side) | Overlapp vår / ut.no | Lengde vår / ut.no | Høydemeter vår | Merknad |
+|---|---|---|---|---|---|
+| `lutvann-rundt` | [115659](https://ut.no/turforslag/115659) | 100 / 94,5 % | 4,97 / 5,31 km (−6 %) | 216/216 | Fottur rundt Lutvann. |
+| `lutvann-fottur` | [115716](https://ut.no/turforslag/115716) | 100 / 100 % | 1,08 / 1,06 km (én vei) | 25/17 | Fottur til Lutvann. |
+| `sognsvann-midtpunkt` | [1112172880](https://ut.no/turforslag/1112172880) | 93 / 100 % | 1,55 / 1,44 km (+7 %) | 42/11 | Oslos geografiske midtpunkt fra Sognsvann. |
+
+Ikke tatt med: Haukåsen (117052387, Turrutebasen har 36 m hull midt mellom segmenter), Sognsvann rundt (115076), Vettakollen-turene (1112212346, 118737) og Sæteren Gård (1112157278). Lutvann-startpunktet `{ lat = 59.9207, lon = 10.8750 }` ligger innenfor kartutsnittet på Søk (`BBOX` i `skript/bygg_sokkart.py`), så `sokkart.json` er ikke regenerert. Hannah bekrefter koordinaten og rutene mot Kartverkets kart og ut.no i PR-en.
 
 ## Kilder
 
