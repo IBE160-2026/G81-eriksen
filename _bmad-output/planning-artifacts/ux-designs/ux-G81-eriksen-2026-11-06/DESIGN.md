@@ -172,7 +172,7 @@ spacing:
   info-column-padding: 28px
   form-max-width: 560px
   content-max-width: 960px          # Historikk (mockups/key-historikk.html) og Konto
-  side-illustration-max-width: 440px
+  side-illustration-max-width: 600px
   map-control-size: 44px
 opacity:
   # Story 1.11: det gamle forslaget står dempet mens «Nytt forslag» hentes (CSS: --busy-opacity).
@@ -530,7 +530,7 @@ Skalaen bygger på 4 px: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64. **Desktop k
 
 **Turforslag (Stille kart).** Over `{spacing.breakpoint-stack}`: to kolonner. Infokolonne står til høyre (mellom ca. 340 px og `{spacing.info-column-max-width}`). Kartet fyller resten av bredden til venstre og er `position: sticky`. Kartbeskrivelse står under kartet. Under bruddet stables alt i én kolonne i rekkefølgen fra EXPERIENCE.md (Component Patterns › Turforslag – rekkefølge). Kartet står da **innenfor sidemargen** (`{spacing.page-margin}` på begge sider) med 1 px `border` og er ca. 60 % av skjermhøyden. Margen ved siden av kartet gjør at siden alltid kan rulles med fingeren. Begge bredder: [mockups/key-turforslag.html](mockups/key-turforslag.html).
 
-**Søk (Turkort).** Skjemaet står til venstre, og en pyntillustrasjon (høyst `{spacing.side-illustration-max-width}`, `{spacing.7}` fra skjemaet) står til høyre. Rekkefølgen i skjemaet er Varighet og Dato side om side, så Turtype (fire kort i én rad når det er plass, ellers to per rad), så Startpunkt og så Fritekstønske. Under bruddet stables Varighet og Dato, og pyntillustrasjonen skjules. → [mockups/key-sok.html](mockups/key-sok.html)
+**Søk (Turkort).** Skjemaet står til venstre, og et kart over Oslomarka (høyst `{spacing.side-illustration-max-width}`, `{spacing.7}` fra skjemaet, øverst på linje med skjemaet) står til høyre. Kartet er tegnet fra forhåndsbygde OpenStreetMap-data (hav, vann og hovedveier) med startpunktene som prikker i `primary` og Oslo sentrum som egen markør, og har kreditering i `caption` under seg. Rekkefølgen i skjemaet er Varighet og Dato side om side, så Turtype (fire kort i én rad når det er plass, ellers to per rad), så Startpunkt og så Fritekstønske. Under bruddet stables Varighet og Dato, og kartet skjules under 1100 px (kartet vises bare på PC, der det er plass). → [mockups/key-sok.html](mockups/key-sok.html)
 
 **Tilstandspanel (Turkort).** Forklaringen står til venstre og endringsforslagene til høyre. Under bruddet står de under hverandre.
 
@@ -584,7 +584,7 @@ Komponentnavnene er de samme som i EXPERIENCE.md under Component Patterns, som e
 - **Kreditering** (`kreditering`): én linje i `caption` på hvit flate, med understrekede lenker. Den ligger kant i kant med kartets nedre høyre hjørne og har bare det øvre venstre hjørnet rundet. På smal skjerm brytes den over flere linjer, høyrejustert.
 - **Kartbeskrivelse** (`kartbeskrivelse`): et kort med overskriften «Kartet i tekst» i `headline-sm` og en kort, datagenerert tekst i `body-md`.
 - **Infokolonne** (`infokolonne`): `surface` med 1 px kant mot kartet. Innholdet har `{spacing.3}` mellomrom. Under bruddet fyller den hele bredden og mister venstrekanten. → [mockups/key-turforslag.html](mockups/key-turforslag.html)
-- **Turillustrasjon** (`turillustrasjon`): en liten stilisert rute og en høydeprofil tegnet fra data. Profilen har fyll i `profile-fill` og en linje i `primary` (3 px, bevisst unntak fra skalaen). Åsene er i `gradient-2` med 28 % dekkevne, og solen er i `sun`. Startpunktet er en prikk i `primary` med kant i `surface`. Bildeteksten under oppgir turens form og laveste og høyeste punkt. Samme tegning brukes i en stor variant på Søk og en liten i Turoppsummering. Den store pyntvarianten på Søk har `rounded.xl` og **ingen bildetekst**.
+- **Turillustrasjon** (`turillustrasjon`): en liten stilisert rute og en høydeprofil tegnet fra data. Profilen har fyll i `profile-fill` og en linje i `primary` (3 px, bevisst unntak fra skalaen). Åsene er i `gradient-2` med 28 % dekkevne, og solen er i `sun`. Startpunktet er en prikk i `primary` med kant i `surface`. Bildeteksten under oppgir turens form og laveste og høyeste punkt. Samme tegning brukes i en liten variant i Turoppsummering. Søk har i stedet et kart over Oslomarka med startpunktene (kort med `surface-alt`, 1 px `border`, `rounded.xl`, **ingen bildetekst**).
 - **Nivåmerke** (`nivamerke`): et rektangulært merke i nivåfargen med nivåteksten («Grønn – lett» osv.) og et lite ikon. Den faste nivåforklaringen står ved siden av i `caption`. I mørk modus får Svart en innvendig kant.
 - **Turtype-treff** (`turtype-treff`): en pille i `accent-soft` med kant og solikon i `accent`. Teksten står i `text` med vekt 600.
 - **Formmerke** (`formmerke`): en pille i `surface-alt` med «Rundtur» eller «Tur-retur».
