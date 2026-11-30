@@ -10,6 +10,10 @@
     {% if registrert %}
       {% include "turforslag/_melding.html" with type="suksess" tittel="Turen er registrert i historikken din." fokus=True %}
     {% endif %}
+    {% if fremgang %}
+      {# FR-17.1: vanlig avsnitt, uten aria-live, role eller fokus. Beregnet fra registreringene ved hver lasting. #}
+      <p class="historikk-fremgang body-lg">{{ fremgang.foran }}{% if fremgang.pynt %} <span aria-hidden="true">{{ fremgang.pynt }}</span> {{ fremgang.etter }}{% endif %}</p>
+    {% endif %}
     {% if rader %}
       <div class="historikktabell-region" role="region" aria-label="Historikk" tabindex="0">
         <table class="historikktabell">

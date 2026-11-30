@@ -1400,7 +1400,17 @@ fieldset.skjemafelt legend {
   margin-bottom: var(--spacing-4);
 }
 
+/* FR-17.1: spacing.3 fra meldingen, spacing.5 til tabellen. Uten linje finnes ingen plass. */
+.historikk-fremgang {
+  margin: 0 0 var(--spacing-5);
+}
+
+.historikk .melding:has(+ .historikk-fremgang) {
+  margin-bottom: var(--spacing-3);
+}
+
 .historikktabell-region {
+  position: relative; /* skjult-tekst i cellene klippes her og gir ikke sidelengs rulling */
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--border);

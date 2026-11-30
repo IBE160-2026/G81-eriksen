@@ -7,7 +7,7 @@ from django.test import Client, TestCase
 
 from tests.web.test_registrering import PASSORD
 from tests.web.testturer import lagre_testturer
-from turforslag.models import Bruker, Registrering
+from turforslag.models import Bruker, Registrering, Tur
 
 I_DAG = date(2026, 11, 27)
 SOK = {"varighet": "300", "dato": I_DAG.isoformat(), "turtype": "", "startpunkt": ""}
@@ -46,6 +46,25 @@ class NivaSokBase(TestCase):
 
     def brukt(self, bruker=None):
         return Bruker.objects.get(pk=(bruker or self.ola).pk).brukt_heving
+
+
+class FremgangSokTest(NivaSokBase):  # FR-17.1, FR-19, SM-C1
+    def test_tredje_lette_gir_malet_nadd_og_sa_bla_sok_uten_tur_over_taket(self):
+        for dag in (1, 2, 3):
+            self.lag(self.ola, "marka-lang", dag=dag)
+        linje = 'class="historikk-fremgang body-lg"'
+        svar = self.client.get("/historikk/")
+        self.assertContains(svar, linje)
+        self.assertContains(svar, "Tre grønne turer som føltes lette – godt gått!")
+        _, _, tilstand = self.sok()
+        self.assertIs(tilstand["nivaheving"], True)
+        self.assertEqual(tilstand["nivatak"], "bla")
+        niva = {t.id: t.turniva for t in Tur.objects.all()}
+        self.assertTrue(tilstand["rangerte_tur_ider"])
+        for tur_id in tilstand["rangerte_tur_ider"]:
+            self.assertIn(niva[tur_id], ("gronn", "bla"))
+        self.assertEqual(self.brukt(), 1)
+        self.assertNotContains(self.client.get("/historikk/"), linje)
 
 
 class GjestTest(NivaSokBase):

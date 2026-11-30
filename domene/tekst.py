@@ -12,6 +12,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from domene.illustrasjon import Illustrasjon, lag_illustrasjon
+from domene.niva import TURER_PER_HEVING, Fremgang, Fremgangsvariant
 from domene.okt import Soketilstand
 from domene.okt import alle_vist as er_alle_vist
 from domene.sok import (
@@ -697,3 +698,51 @@ def historikkrad(
         vanskelighet=formater_vanskelighet(vanskelighet),
         fornoydhet=formater_fornoydhet(fornoydhet),
     )
+
+
+# Fremgangslinjen i Historikk (FR-17.1). Godkjent 2026-11-28, Mikrotekst: målet nådd og
+# underveis med teller 2 («Etter én til»). IKKE godkjent: «Etter to til» ved teller 1, som er
+# [ASSUMPTION] til produkteier har godkjent den (PRD §10).
+FREMGANG_MALET_NADD_FOR = "{antall} {niva} turer som føltes lette – godt gått!"
+FREMGANG_MALET_NADD_PYNT = "🎉"
+FREMGANG_MALET_NADD_ETTER = "Neste gang kan du få {neste} turer."
+FREMGANG_UNDERVEIS = (
+    "Du har gått {teller} av {mal} {niva} turer som føltes lette. "
+    "Etter {igjen} til foreslår jeg {neste} turer først neste gang du søker."
+)
+_TELLEORD = {1: "én", 2: "to", 3: "Tre"}
+
+
+@dataclass(frozen=True)
+class Fremgangstekst:  # FR-17.1
+    """Teksten ferdig delt: `pynt` (🎉) skal stå i `aria-hidden`. `pynt` og `etter` er tomme
+    ved underveis."""
+
+    foran: str
+    pynt: str = ""
+    etter: str = ""
+
+
+def fremgangstekst(fremgang: Fremgang) -> Fremgangstekst | None:  # FR-17.1, AR-16
+    """Linjen for fremgangen, eller `None` når ingen linje skal stå."""
+    if fremgang.niva is None or fremgang.neste_niva is None:
+        return None
+    niva = nivaord(fremgang.niva, "bestemt")
+    neste = nivaord(fremgang.neste_niva, "bestemt")
+    if fremgang.variant == Fremgangsvariant.MALET_NADD:
+        return Fremgangstekst(
+            FREMGANG_MALET_NADD_FOR.format(antall=_TELLEORD[TURER_PER_HEVING], niva=niva),
+            FREMGANG_MALET_NADD_PYNT,
+            FREMGANG_MALET_NADD_ETTER.format(neste=neste),
+        )
+    if fremgang.variant == Fremgangsvariant.UNDERVEIS:
+        return Fremgangstekst(
+            FREMGANG_UNDERVEIS.format(
+                teller=fremgang.teller,
+                mal=TURER_PER_HEVING,
+                niva=niva,
+                igjen=_TELLEORD[TURER_PER_HEVING - fremgang.teller],
+                neste=neste,
+            )
+        )
+    return None

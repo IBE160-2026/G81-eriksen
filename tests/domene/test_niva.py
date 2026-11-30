@@ -9,7 +9,14 @@ import unittest
 from dataclasses import FrozenInstanceError, replace
 from datetime import date, timedelta
 
-from domene.niva import NivaStatus, Registrering, Sperre, vurder_historikk
+from domene.niva import (
+    Fremgangsvariant,
+    NivaStatus,
+    Registrering,
+    Sperre,
+    fremgang,
+    vurder_historikk,
+)
 from domene.tur import Turniva
 
 GRONN, BLA, ROD, SVART = Turniva.GRONN, Turniva.BLA, Turniva.ROD, Turniva.SVART
@@ -184,6 +191,66 @@ class NivaTest(unittest.TestCase):
         status = vurder_historikk([])
         with self.assertRaises(FrozenInstanceError):
             status.teller = 1  # type: ignore[misc]
+
+
+class FremgangTest(unittest.TestCase):  # FR-17.1, FR-19, AD-11
+    def fra(self, historikk_, brukt=0):
+        return fremgang(vurder_historikk(historikk_), brukt)
+
+    def test_malet_nadd_etter_tre_lette(self):  # FR-17.1
+        f = self.fra(til_blatt())
+        self.assertEqual(f.variant, Fremgangsvariant.MALET_NADD)
+        self.assertEqual((f.niva, f.neste_niva), (GRONN, BLA))
+
+    def test_malet_nadd_forsvinner_nar_hevingen_er_brukt(self):  # AD-11
+        self.assertEqual(self.fra(til_blatt(), 1).variant, Fremgangsvariant.INGEN)
+
+    def test_malet_nadd_blir_staende_med_nye_lette_turer_pa_det_gamle_nivaet(self):  # FR-17.1
+        f = self.fra(til_blatt((BLA, "lett")))
+        self.assertEqual(f.variant, Fremgangsvariant.MALET_NADD)
+
+    def test_to_ubrukte_hevinger_gir_malet_nadd(self):  # FR-17.1
+        f = self.fra(historikk((GRONN, "lett", 3), (BLA, "lett", 3)))
+        self.assertEqual(f.variant, Fremgangsvariant.MALET_NADD)
+        self.assertEqual((f.niva, f.neste_niva), (BLA, ROD))
+
+    def test_malet_nadd_til_svart(self):  # FR-17.1
+        f = self.fra(historikk((GRONN, "lett", 3), (BLA, "lett", 3), (ROD, "lett", 3)))
+        self.assertEqual((f.niva, f.neste_niva), (ROD, SVART))
+
+    def test_underveis_med_teller_1_og_2(self):  # FR-17.1
+        for antall in (1, 2):
+            f = self.fra(historikk((GRONN, "lett", antall)))
+            self.assertEqual(f.variant, Fremgangsvariant.UNDERVEIS)
+            self.assertEqual((f.teller, f.niva, f.neste_niva), (antall, GRONN, BLA))
+
+    def test_underveis_pa_nytt_grunnniva_etter_brukt_heving(self):  # FR-17.1
+        f = self.fra(til_blatt((BLA, "lett", 2)), 1)
+        self.assertEqual(f.variant, Fremgangsvariant.UNDERVEIS)
+        self.assertEqual((f.teller, f.niva, f.neste_niva), (2, BLA, ROD))
+
+    def test_teller_0_uten_ubrukt_heving_gir_ingen_linje(self):  # FR-17.1
+        self.assertEqual(self.fra([]).variant, Fremgangsvariant.INGEN)
+        self.assertEqual(self.fra(historikk((GRONN, "moderat"))).variant, Fremgangsvariant.INGEN)
+
+    def test_sperre_gir_ingen_linje(self):  # FR-19
+        for h in (til_blatt((BLA, "vanskelig")), historikk((GRONN, "lett", 2), (BLA, "vanskelig"))):
+            self.assertEqual(self.fra(h).variant, Fremgangsvariant.INGEN)
+            self.assertEqual(self.fra(h, 1).variant, Fremgangsvariant.INGEN)
+
+    def test_grunnniva_svart_gir_ingen_linje_uten_ubrukt_heving(self):  # FR-19
+        h = historikk((GRONN, "lett", 3), (BLA, "lett", 3), (ROD, "lett", 3), (SVART, "lett", 2))
+        self.assertEqual(self.fra(h, 3).variant, Fremgangsvariant.INGEN)
+
+    def test_flere_brukte_enn_hevinger_gir_ingen_linje(self):  # AD-11
+        self.assertEqual(self.fra(til_blatt(), 2).variant, Fremgangsvariant.INGEN)
+        self.assertEqual(self.fra(historikk((GRONN, "lett", 2)), 1).variant, Fremgangsvariant.INGEN)
+
+    def test_ingen_nye_felt_i_nivastatus(self):  # FR-17.1
+        self.assertEqual(
+            set(NivaStatus.__dataclass_fields__),
+            {"nivatak", "grunnniva", "sperre", "antall_hevinger", "teller", "foretrukne_turtyper"},
+        )
 
 
 class ForetrukneTurtyperTest(unittest.TestCase):  # FR-20

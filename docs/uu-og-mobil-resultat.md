@@ -81,3 +81,12 @@ Testet 30.11.2026 mot lokal `runserver` (SQLite, ingen kall mot produksjon) i Ch
 **Kontrast i testene.** `test_mork_kontrast_mot_design_md` i `test_grunnoppsett.py` tester disse mørke parene: `text` mot `surface` og `background`; `text-muted`, `primary`, `focus-ring` og `input-border` mot `surface`, `background` og `surface-alt`; `on-primary` mot `primary`; `text` mot `accent-soft` og `surface-alt`; `success`, `info`, `warning` og `error` mot `surface` og `background` (DESIGN.md lover bare `surface`); `primary` mot `profile-fill`; `level-*-on` mot `level-*`; `text-muted` mot `level-svart` (innkanten); og tre avrundede tabelltall. Tallene i tabellen for nivåmerkene er ikke sammenlignet enkeltvis. Lys modus er uendret ved sammenligning av skjermbildene. Ekte enhet med mørk modus er ikke testet.
 
 **Åpent.** Ingen ekte enhet. Registrer tur med feil, Bekreft sletting og Tilstandspanelet mangler CSP-måling i mørk modus.
+
+## 6. Fremgangslinjen i Historikk (story 6.4)
+
+Testet 30.11.2026 mot lokal `runserver` (SQLite, ingen kall mot produksjon) som testbrukeren etter `lastinn`, så siden viser målet nådd-linjen. Chrome med Puppeteer, lys og mørk modus (`emulateMediaFeatures`), 1280 × 800 og 360 px. axe-core med wcag2a, wcag2aa, wcag21a og wcag21aa (CSP slått av bare for å injisere axe). Skjermbilder: `skjermbilder/6-4-historikk-{lys,mork}-{1280,360}.png`.
+
+- Linjen står rett under h1 og før tabellen, 16 px under h1 (margen på h1) og `spacing.5` (24 px) til tabellen. Etter registrering skal den stå `spacing.3` (12 px) fra suksessmeldingen via `.melding:has(+ .historikk-fremgang)`. Det er dekket av CSS og tester av rekkefølge, men ikke målt i nettleser.
+- Linjen er 16 px `body-lg` og ligger ikke i en live-region (ingen `aria-live`, `role` eller `tabindex`). 🎉 er `aria-hidden`.
+- axe: 0 brudd og ingen «incomplete» i alle fire kombinasjonene.
+- **Funn rettet:** ved 360 px ga Historikk sidelengs rulling (dokumentbredde 848 px mot 360 px). Årsaken fantes fra før: `.skjult-tekst` (absolutt posisjonert, `nowrap`) i handlingscellene ble ikke klippet av den rullbare tabellregionen, fordi regionen ikke var en containing block. Rettet med `position: relative` på `.historikktabell-region`. Etter rettingen er det ingen sidelengs rulling ved 360 eller 1280 px i noen av modusene.
