@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-22-2026 19:23
-last_updated: 11-28-2026 13:00
+last_updated: 11-30-2026 12:00
 project: G81-eriksen
 project_key: NOKEY
 tracking_system: file-system
@@ -74,7 +74,7 @@ development_status:
   4-4-ki-kallene-har-en-grense-per-nettleser-og-per-døgn: done
   4-5-ki-skriver-begrunnelsen: done
   4-6-p2-ola-kan-skrive-et-fritekstønske: done
-  4-7-p2-ki-tolker-fritekstønsket: backlog
+  4-7-p2-ki-tolker-fritekstønsket: review
   epic-4-retrospective: optional
 
   epic-5: done
