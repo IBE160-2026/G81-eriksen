@@ -4,6 +4,7 @@ import unittest
 from datetime import date
 
 from domene import tekst
+from domene.niva import NivaStatus, fremgang
 from domene.okt import Soketilstand
 from domene.sok import Sok
 from domene.tekst import formater_lengde_totalt, formater_niva, formater_tid
@@ -421,3 +422,39 @@ class NivatakTekstTest(unittest.TestCase):  # FR-8, UX-DR22
         )
         self.assertNotIn("Lag konto", nivatak_tekst(gront, False))
         self.assertTrue(nivatak_tekst(gront, False).startswith("Som ny bruker får du grønne"))
+
+
+class FremgangstekstTest(unittest.TestCase):  # FR-17.1, AR-16
+    def tekst(self, status, brukt=0):
+        return tekst.fremgangstekst(fremgang(status, brukt))
+
+    def test_malet_nadd(self):  # FR-17.1
+        t = self.tekst(NivaStatus(Turniva.BLA, Turniva.BLA, None, 1, 0))
+        self.assertEqual(t.foran, "Tre grønne turer som føltes lette – godt gått!")
+        self.assertEqual(t.pynt, "🎉")
+        self.assertEqual(t.etter, "Neste gang kan du få blå turer.")
+
+    def test_malet_nadd_boyer_nivaene(self):  # AR-16
+        t = self.tekst(NivaStatus(Turniva.SVART, Turniva.SVART, None, 3, 0), 2)
+        self.assertEqual(t.foran, "Tre røde turer som føltes lette – godt gått!")
+        self.assertEqual(t.etter, "Neste gang kan du få svarte turer.")
+
+    def test_underveis_2(self):  # FR-17.1
+        t = self.tekst(NivaStatus(Turniva.GRONN, Turniva.GRONN, None, 0, 2))
+        self.assertEqual(
+            t.foran,
+            "Du har gått 2 av 3 grønne turer som føltes lette. Etter én til foreslår jeg "
+            "blå turer først neste gang du søker.",
+        )
+        self.assertEqual((t.pynt, t.etter), ("", ""))
+
+    def test_underveis_1(self):  # FR-17.1
+        t = self.tekst(NivaStatus(Turniva.BLA, Turniva.BLA, None, 1, 1), 1)
+        self.assertEqual(
+            t.foran,
+            "Du har gått 1 av 3 blå turer som føltes lette. Etter to til foreslår jeg "
+            "røde turer først neste gang du søker.",
+        )
+
+    def test_ingen_linje_gir_none(self):  # FR-17.1
+        self.assertIsNone(self.tekst(NivaStatus(Turniva.GRONN, Turniva.GRONN, None, 0, 0)))

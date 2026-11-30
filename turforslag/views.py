@@ -354,7 +354,11 @@ def historikk(request):  # FR-17, NFR-8
     return render(
         request,
         "turforslag/historikk.html",
-        {"rader": registrering.historikk(request.user), "registrert": REGISTRERT in meldinger},
+        {
+            "rader": registrering.historikk(request.user),
+            "registrert": REGISTRERT in meldinger,
+            "fremgang": registrering.fremgangstekst(request.user),
+        },
     )
 
 

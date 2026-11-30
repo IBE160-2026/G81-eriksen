@@ -258,6 +258,16 @@ class ReadmeSokTest(TestCase):
         for tur in Tur.objects.filter(registreringer__bruker__email=EPOST).distinct():
             self.assertContains(svar, tur.navn)
 
+    def test_historikk_viser_malet_nadd_for_forste_sok_og_ingen_linje_etter(self):  # FR-17.1
+        for_sok = self.klient.get("/historikk/")
+        self.assertContains(for_sok, "Tre grønne turer som føltes lette – godt gått!")
+        self.assertContains(for_sok, "Neste gang kan du få blå turer.")
+        self.assertContains(
+            self.klient.get("/historikk/"), "historikk-fremgang"
+        )  # lasting endrer ikke
+        self.sok()
+        self.assertNotContains(self.klient.get("/historikk/"), "historikk-fremgang")
+
     def test_ny_vanskelig_bla_tur_gir_sperresetning(self):  # FR-19, FR-21
         self.sok()
         Registrering.objects.create(

@@ -7,6 +7,7 @@ tidligere dato kan endre nivåtaket. Nivåer sammenlignes med posisjonen i `NIVA
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
+from enum import StrEnum
 
 from domene.tur import NIVAREKKEFOLGE, Turniva
 
@@ -107,3 +108,38 @@ def nivaheving(status: NivaStatus, brukt_heving: int) -> bool:  # FR-19, AD-11
     """Om dette søket er det første etter en ny heving: flere hevinger enn de som er brukt,
     og ingen aktiv sperre. Med sperre regnes hevingen som brukt, uten å gi `True`."""
     return status.sperre is None and status.antall_hevinger > brukt_heving
+
+
+class Fremgangsvariant(StrEnum):  # FR-17.1
+    INGEN = "ingen"
+    UNDERVEIS = "underveis"
+    MALET_NADD = "malet_nadd"
+
+
+@dataclass(frozen=True)
+class Fremgang:  # FR-17.1
+    """Utfallet for fremgangslinjen i Historikk. `teller` er antall lette turer (bare for
+    underveis), `niva` er nivået turene ble gått på og `neste_niva` nivået som foreslås først."""
+
+    variant: Fremgangsvariant
+    teller: int = 0
+    niva: Turniva | None = None
+    neste_niva: Turniva | None = None
+
+
+INGEN_FREMGANG = Fremgang(Fremgangsvariant.INGEN)
+
+
+def fremgang(status: NivaStatus, brukt_heving: int) -> Fremgang:  # FR-17.1, FR-19, AD-11
+    """Fremgangen mot neste nivå fra status og brukerens `brukt_heving`. Ingen linje med
+    aktiv sperre, ved grunnnivå svart uten ubrukt heving, uten teller og uten ubrukt heving,
+    og når flere hevinger er brukt enn registrert."""
+    if status.sperre is not None or status.antall_hevinger < brukt_heving:
+        return INGEN_FREMGANG
+    if nivaheving(status, brukt_heving):
+        under = NIVAREKKEFOLGE[max(_pos(status.grunnniva) - 1, 0)]
+        return Fremgang(Fremgangsvariant.MALET_NADD, 0, under, status.grunnniva)
+    if 0 < status.teller < TURER_PER_HEVING and status.grunnniva != NIVAREKKEFOLGE[-1]:
+        neste = NIVAREKKEFOLGE[_pos(status.grunnniva) + 1]
+        return Fremgang(Fremgangsvariant.UNDERVEIS, status.teller, status.grunnniva, neste)
+    return INGEN_FREMGANG

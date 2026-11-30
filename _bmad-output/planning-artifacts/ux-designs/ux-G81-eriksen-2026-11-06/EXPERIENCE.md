@@ -174,6 +174,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Historikktabell, kolonner | «Tur», «Dato», «Brukt tid», «Opplevd vanskelighet», «Fornøydhet» og skjult «Handlinger» | Godkjent (mock) |
 | Historikktabell, formater | Dato «7. nov.», brukt tid «1 t 50 min» med «estimert ca. 1 t 35 min» under, vanskelighet «Lett» / «Moderat» / «Vanskelig», fornøydhet «5 av 5» | Godkjent (mock) |
 | Fremgang (valgfri), underveis | «Du har gått 2 av 3 grønne turer som føltes lette. Etter én til foreslår jeg blå turer først neste gang du søker.» (tallet følger historikken) | Godkjent (memlog). Krav: PRD FR-17.1 |
+| Fremgang (valgfri), underveis, teller 1 | «Du har gått 1 av 3 grønne turer som føltes lette. Etter to til foreslår jeg blå turer først neste gang du søker.» | «Etter to til»: [ASSUMPTION] til produkteier har godkjent den (6.4). Krav: PRD FR-17.1 |
 | Fremgang (valgfri), målet nådd | «Tre grønne turer som føltes lette – godt gått! 🎉 Neste gang kan du få blå turer.» | Godkjent (memlog). Krav: PRD FR-17.1 |
 | Tom historikk | «Du har ikke registrert noen turer ennå.» og «Finn tur» | [ASSUMPTION] |
 | Personvern på Konto | «Jeg lagrer bare e-postadressen din, passordet ditt i sikret form og turene du registrerer. Jeg sporer ikke hvor du er, og KI-tjenesten får ingen personopplysninger om deg.» | Innhold: Godkjent (memlog). Ordlyd: [ASSUMPTION] |

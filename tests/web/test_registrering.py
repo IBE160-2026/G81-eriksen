@@ -1,5 +1,6 @@
 """Registrer gjennomført tur og Historikk (story 2.3, FR-16, FR-17, AD-14, NFR-8)."""
 
+import re
 from datetime import date, datetime
 from unittest import mock
 from zoneinfo import ZoneInfo
@@ -342,6 +343,100 @@ class HistorikkTest(RegistreringTestBase):
         self.lag(self.ola)
         self.ola.delete()
         self.assertEqual(Registrering.objects.count(), 0)
+
+
+class FremgangTest(RegistreringTestBase):  # FR-17.1, FR-19
+    MALET = "Tre grønne turer som føltes lette – godt gått!"
+    UNDERVEIS = "Du har gått 2 av 3 grønne turer som føltes lette."
+
+    def lette(self, antall, bruker=None):
+        for n in range(antall):
+            Registrering.objects.create(
+                bruker=bruker or self.ola,
+                tur_id=TUR,
+                dato=date(2026, 11, 1 + n),
+                brukt_tid_min=110,
+                vanskelighet="lett",
+                fornoydhet=5,
+            )
+
+    def avsnitt(self, svar):
+        treff = re.findall(
+            r'<p class="historikk-fremgang body-lg">.*?</p>', svar.content.decode(), re.S
+        )
+        return treff
+
+    def test_malet_nadd_under_h1_for_tabellen(self):  # FR-17.1
+        self.lette(3)
+        svar = self.client.get("/historikk/")
+        (avsnitt,) = self.avsnitt(svar)
+        self.assertIn(self.MALET, avsnitt)
+        self.assertIn('<span aria-hidden="true">🎉</span> Neste gang kan du få blå turer.', avsnitt)
+        t = svar.content.decode()
+        self.assertLess(t.index("</h1>"), t.index(avsnitt))
+        self.assertLess(t.index(avsnitt), t.index("<table"))
+        self.assertNotIn("data-fokus", t)
+
+    def test_underveis(self):  # FR-17.1
+        self.lette(2)
+        svar = self.client.get("/historikk/")
+        (avsnitt,) = self.avsnitt(svar)
+        self.assertIn(self.UNDERVEIS, avsnitt)
+        self.assertIn("Etter én til foreslår jeg blå turer først neste gang du søker.", avsnitt)
+        self.assertNotIn("aria-hidden", avsnitt)
+
+    def test_ikke_live_region_og_ingen_fokus(self):  # UX-DR21
+        self.lette(3)
+        (avsnitt,) = self.avsnitt(self.client.get("/historikk/"))
+        for ord_ in ("aria-live", "role=", "tabindex", "data-fokus", "autofocus"):
+            self.assertNotIn(ord_, avsnitt)
+
+    def test_under_suksessmeldingen_med_fokus_pa_meldingen(self):  # FR-17.1, UX-DR21
+        self.lette(2)
+        svar = self.client.post(self.adresse(), self.data(self.token()), follow=True)
+        t = svar.content.decode()
+        (avsnitt,) = self.avsnitt(svar)
+        self.assertIn("Turen er registrert i historikken din.", t)
+        self.assertLess(t.index("Turen er registrert"), t.index(avsnitt))
+        self.assertLess(t.index(avsnitt), t.index("<table"))
+        self.assertEqual(t.count("data-fokus"), 1)
+        self.assertIn(self.MALET, avsnitt)
+
+    def test_ingen_linje_uten_teller_eller_med_tom_historikk(self):  # FR-17.1
+        svar = self.client.get("/historikk/")
+        self.assertEqual(self.avsnitt(svar), [])
+        self.assertContains(svar, "Du har ikke registrert noen turer ennå.")
+        self.lette(1)
+        self.assertIn("1 av 3 grønne turer", self.avsnitt(self.client.get("/historikk/"))[0])
+
+    def test_ingen_linje_med_sperre(self):  # FR-19
+        self.lette(3)
+        Registrering.objects.create(
+            bruker=self.ola,
+            tur_id="utsikt-kort",
+            dato=date(2026, 11, 10),
+            brukt_tid_min=110,
+            vanskelighet="vanskelig",
+            fornoydhet=2,
+        )
+        svar = self.client.get("/historikk/")
+        self.assertEqual(self.avsnitt(svar), [])
+        self.assertContains(svar, "<table")
+
+    def test_linjen_forsvinner_nar_hevingen_er_brukt_og_lagres_ikke_av_historikk(self):  # AD-11
+        self.lette(3)
+        self.client.get("/historikk/")
+        self.ola.refresh_from_db()
+        self.assertEqual(self.ola.brukt_heving, 0)
+        self.ola.brukt_heving = 1
+        self.ola.save()
+        self.assertEqual(self.avsnitt(self.client.get("/historikk/")), [])
+
+    def test_andres_registreringer_teller_ikke(self):  # NFR-8
+        kari = Bruker.objects.create_user("kari@eksempel.no", PASSORD)
+        self.lette(3, kari)
+        self.lette(1)
+        self.assertIn("1 av 3", self.avsnitt(self.client.get("/historikk/"))[0])
 
 
 class HistorikkTurTest(RegistreringTestBase):

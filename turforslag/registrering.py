@@ -7,7 +7,7 @@ from datetime import date
 
 from domene import tekst
 from domene.begrunnelse import historikkbegrunnelse
-from domene.niva import NivaStatus, nivaheving, vurder_historikk
+from domene.niva import NivaStatus, fremgang, nivaheving, vurder_historikk
 from domene.niva import Registrering as DomeneRegistrering
 from domene.tur import Turniva
 from domene.utvalg import NIVATAK_UTEN_HISTORIKK, er_over_nivatak
@@ -66,6 +66,15 @@ def avgjor_nivaheving(bruker, status: NivaStatus) -> bool:  # FR-19, AD-11
         bruker.brukt_heving = status.antall_hevinger
         bruker.save(update_fields=["brukt_heving"])
     return heving
+
+
+def fremgangstekst(bruker) -> tekst.Fremgangstekst | None:  # FR-17.1, FR-19
+    """Fremgangslinjen for Historikk, regnet ut fra registreringene ved hver lasting. Lagrer
+    ingenting."""
+    _, status = vurder_bruker(bruker)
+    if status is None:
+        return None
+    return tekst.fremgangstekst(fremgang(status, bruker.brukt_heving))
 
 
 def historikk(bruker) -> tuple[tekst.Historikkrad, ...]:  # FR-17, NFR-8
