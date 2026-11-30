@@ -309,6 +309,13 @@ class FeilIMatrisenTest(MidlertidigDataTest):
         self.assert_stopper_og_gammel_fil_star(hent, "«brekke»", "via")
         self.assertEqual(hent.kall, [])
 
+    def test_mer_enn_30_turer_stopper_for_noe_hentes(self):  # FR-1, story 6.2
+        tekst = "".join(tur_toml(tur_id=f"tur-{nr}") for nr in range(bygg.MAKS_TURER + 1))
+        self.skriv_liste(tekst)
+        hent = FalskHent()
+        self.assert_stopper_og_gammel_fil_star(hent, "31 turer", "30")
+        self.assertEqual(hent.kall, [])
+
     def test_rundtur_med_til_stopper(self):  # AD-3 punkt 2
         self.skriv_liste(tur_toml(form="rundtur"))
         self.assert_stopper_og_gammel_fil_star(FalskHent(), "«brekke»", "til")

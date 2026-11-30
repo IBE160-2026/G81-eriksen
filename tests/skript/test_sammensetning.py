@@ -211,16 +211,18 @@ class UtNoLenkeTest(unittest.TestCase):
 
     def test_ut_no_adresser_er_kontrollerte(self):
         adresser = {tur.id: tur.ut_no_url for tur in les_turer() if tur.ut_no_url}
-        self.assertEqual(
-            adresser,
-            {
-                "frognerseteren-kobberhaughytta": "https://ut.no/turforslag/1112157534",
-                "vettakollen-topp": "https://ut.no/turforslag/114607",
-                "vettakollen-fuglemyrhytta": "https://ut.no/turforslag/1112154257",
-                "rundtur-ulsrudvann": "https://ut.no/turforslag/114629161",
-                "noklevann-rundt": "https://ut.no/turforslag/1110939",
-            },
-        )
+        kontrollerte = {
+            "frognerseteren-kobberhaughytta": "https://ut.no/turforslag/1112157534",
+            "vettakollen-topp": "https://ut.no/turforslag/114607",
+            "vettakollen-fuglemyrhytta": "https://ut.no/turforslag/1112154257",
+            "rundtur-ulsrudvann": "https://ut.no/turforslag/114629161",
+            "noklevann-rundt": "https://ut.no/turforslag/1110939",
+        }
+        # De fem første er kontrollert (story 1.7 og 2026-11-30). Nye turer (6.2) kommer til
+        # og må ha en adresse; formatet sjekkes i `test_adresseformat`.
+        for tur_id, adresse in kontrollerte.items():
+            self.assertEqual(adresser.get(tur_id), adresse, tur_id)
+        self.assertEqual(len(adresser), len(set(adresser.values())), "adressene er unike")
 
     def test_hver_tur_far_noyaktig_en_lenke(self):  # FR-6
         from domene.sok import Sok
@@ -231,8 +233,12 @@ class UtNoLenkeTest(unittest.TestCase):
         visninger = [turvisning(sok, Status.TREFF, tur, "") for tur in les_turer()]
         for v in visninger:
             self.assertEqual(bool(v.ut_no_url) + bool(v.kildelenke_url), 1, v.id)
-        self.assertEqual(sum(bool(v.ut_no_url) for v in visninger), 5)
-        self.assertEqual(sum(bool(v.kildelenke_url) for v in visninger), 10)
+        med_ut_no = {tur.id for tur in les_turer() if tur.ut_no_url}
+        self.assertGreaterEqual(len(med_ut_no), 5)
+        self.assertEqual(sum(bool(v.ut_no_url) for v in visninger), len(med_ut_no))
+        self.assertEqual(
+            sum(bool(v.kildelenke_url) for v in visninger), len(visninger) - len(med_ut_no)
+        )
 
     def test_adresseformat(self):
         from urllib.parse import urlparse

@@ -1,7 +1,7 @@
 # Kurateringslista for turdatabasen (AD-3 punkt 2, FR-1). Formatet står i data/README.md.
 # Bygg data/turer.geojson med: python -m skript.bygg_turdatabase
 #
-# De 15 kontrollerte turene fra story 1.7, valgt fra
+# De 15 første kontrollerte turene fra story 1.7, valgt fra
 # _bmad-output/implementation-artifacts/research-1-7/kandidater.md. De tre testturene fra
 # story 1.5 er med uendret. Tur-ID-ene er permanente og endres eller slettes aldri.
 # Rutepunktene er [lat, lon] og ligger på noder (segmentender) i Turrutebasen.
@@ -34,6 +34,19 @@ startpunkt = { id = "sognsvann", navn = "Sognsvann", lat = 59.96711, lon = 10.73
 [tur.rutepunkter]
 fra = [59.971026, 10.733128]
 til = [59.971357, 10.747841]
+
+[[tur]]
+id = "sognsvann-midtpunkt"
+navn = "Oslos midtpunkt fra Sognsvann"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["F_20170630_01", "osl"]
+ut_no_url = "https://ut.no/turforslag/1112172880"
+startpunkt = { id = "sognsvann", navn = "Sognsvann", lat = 59.96711, lon = 10.73382 }
+
+[tur.rutepunkter]
+fra = [59.969176, 10.731676]
+til = [59.982029, 10.740419]
 
 # --- Frognerseteren -----------------------------------------------------------------
 
@@ -230,3 +243,31 @@ startpunkt = { id = "grorud", navn = "Grorud stasjon", lat = 59.96144, lon = 10.
 [tur.rutepunkter]
 fra = [59.958932, 10.876049]
 til = [59.957616, 10.804707]
+
+# --- Lutvann ------------------------------------------------------------------------
+
+[[tur]]
+id = "lutvann-rundt"
+navn = "Rundt Lutvann"
+form = "rundtur"
+turtyper = ["marka"]
+rutenummer = ["F_20170614_01"]
+ut_no_url = "https://ut.no/turforslag/115659"
+startpunkt = { id = "lutvann", navn = "Lutvann", lat = 59.9207, lon = 10.8750 }
+
+[tur.rutepunkter]
+fra = [59.92036, 10.87555]
+via = [[59.91756, 10.88274], [59.90129, 10.87674], [59.90361, 10.87458], [59.91288, 10.87193]]
+
+[[tur]]
+id = "lutvann-fottur"
+navn = "Til Lutvann"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["F_20170614_01"]
+ut_no_url = "https://ut.no/turforslag/115716"
+startpunkt = { id = "lutvann", navn = "Lutvann", lat = 59.9207, lon = 10.8750 }
+
+[tur.rutepunkter]
+fra = [59.92438, 10.87143]
+til = [59.91815, 10.88247]

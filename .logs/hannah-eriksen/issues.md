@@ -177,3 +177,4 @@
 - [ ] 2026-11-30 [ut-no-lenker](936-2026-11-30-ut-no-lenker.md) — produkteier godkjenner teksten «Se rutedataene hos Kartverket» ([ASSUMPTION]); avgjør om Dælivann (ut.no 1111493523) skal legges inn; story 6.2: nye turer MÅ stemme med ut.no; sjekk produksjon etter merge
 
 - [ ] 2026-11-30 [sok-kart](935-2026-11-30-sok-kart.md) — produkteier godkjenner krediteringsteksten «Kart: © OpenStreetMap contributors» ([ASSUMPTION]); Søk-siden er ca. 100 kB (inline SVG, skjult under 1100 px); sjekk produksjon etter merge; ev. gjør kartet klikkbart senere
+- [ ] 2026-11-30 [story-6-2-del-1](934-2026-12-01-story-6-2-del-1.md) — Hannah sjekker Lutvann-koordinaten og rutene mot kart/ut.no i PR-en; push + PR (ikke pushet); README-søk sjekkes i prod etter publisering; tur 19–30 gjenstår (hver må ha ut.no-treff)
