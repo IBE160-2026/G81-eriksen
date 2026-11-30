@@ -47,6 +47,7 @@ KURATERINGSLISTE = "kurateringsliste.toml"
 TURER = "turer.geojson"
 OSM_UTTREKK = "osm-uttrekk.geojson"
 MAKS_OSM_OBJEKTER = 100  # AD-3 punkt 3: 100 eller flere gir stopp.
+MAKS_TURER = 30  # FR-1: turdatabasen har aldri mer enn 30 turer.
 
 USER_AGENT = "YourNextAdventure/0.1 https://github.com/IBE160-2026/G81-eriksen"
 TIDSAVBRUDD_S = 60
@@ -359,6 +360,10 @@ def les_kurateringsliste(sti: Path) -> list[KuratertTur]:  # AD-3 punkt 2
     rader = innhold.get("tur")
     if not isinstance(rader, list) or not rader:
         raise ByggFeil("Kurateringslista har ingen turer ([[tur]]).")
+    if len(rader) > MAKS_TURER:
+        raise ByggFeil(
+            f"Kurateringslista har {len(rader)} turer, men høyst {MAKS_TURER} er tillatt."
+        )
     turer = [_les_tur(rad, nummer) for nummer, rad in enumerate(rader, start=1)]
 
     sett: set[str] = set()
