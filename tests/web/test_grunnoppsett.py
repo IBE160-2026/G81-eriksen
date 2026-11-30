@@ -9,6 +9,8 @@ from pathlib import Path
 
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 
+from skript import mal_kartfarger as kartfarger
+
 ROT = Path(__file__).resolve().parents[2]
 STATIC = ROT / "turforslag" / "static"
 TOKENS_CSS = STATIC / "css" / "tokens.css"
@@ -118,6 +120,13 @@ SVG_FARGEATTRIBUTT = re.compile(
     r"\s(fill|stroke|stop-color|color|flood-color|lighting-color)\s*=\s*([\"'])(.*?)\2",
     re.IGNORECASE,
 )
+
+
+MORK_MEDIA = "@media (prefers-color-scheme: dark)"
+
+
+def mork_blokk():
+    return deklarasjoner_for(TOKENS_CSS.read_text(encoding="utf-8"), ":root", MORK_MEDIA)
 
 
 def uten_kommentarer(css):
@@ -251,6 +260,25 @@ class SideTest(TestCase):  # Søk leser startpunktene fra databasen (story 1.9).
         self.assert_toppmeny(svar)
         self.assertNotContains(svar, "aria-current", status_code=500)
 
+    def assert_color_scheme_meta(self, svar):
+        metaer = les_html(svar).finn("meta", name="color-scheme")
+        self.assertEqual(len(metaer), 1)
+        self.assertEqual(metaer[0]["content"], "light dark")
+
+    def test_color_scheme_meta_pa_alle_sider(self):  # NFR-9, UX-DR32
+        self.assert_color_scheme_meta(self.client.get("/"))
+        self.assert_color_scheme_meta(self.client.get("/finnes-ikke/"))
+        svar = Client(enforce_csrf_checks=True).post("/")
+        self.assertEqual(svar.status_code, 403)
+        self.assert_color_scheme_meta(svar)
+
+    @override_settings(ROOT_URLCONF="tests.web.urls_feil")
+    def test_color_scheme_meta_pa_500(self):  # NFR-9
+        with self.assertLogs("django.request", "ERROR"):
+            svar = Client(raise_request_exception=False).get("/feil/")
+        self.assertEqual(svar.status_code, 500)
+        self.assert_color_scheme_meta(svar)
+
     def test_basismalen_bruker_ikke_url_oppslag(self):  # 500-siden skal virke uten oppslag
         base = (ROT / "turforslag" / "templates" / "base.html").read_text(encoding="utf-8")
         self.assertNotIn("{% url", base)
@@ -309,11 +337,66 @@ class TokensTest(SimpleTestCase):
     def setUp(self):
         self.tokens = deklarasjoner_for(TOKENS_CSS.read_text(encoding="utf-8"), ":root")
 
-    def test_tokens_css_har_bare_root(self):  # UX-DR1
+    def test_tokens_css_har_bare_root_og_en_mork_blokk(self):  # UX-DR1, NFR-9
         alle = regler(TOKENS_CSS.read_text(encoding="utf-8"))
         self.assertEqual(
-            [(media, selektorer) for media, selektorer, _ in alle], [(None, [":root"])]
+            [(media, selektorer) for media, selektorer, _ in alle],
+            [(None, [":root"]), (MORK_MEDIA, [":root"])],
         )
+
+    def test_color_scheme_er_satt_i_root(self):  # NFR-9
+        self.assertEqual(self.tokens["color-scheme"], "light dark")
+
+    def test_hvert_dark_par_er_koblet_i_den_morke_blokken(self):  # NFR-9, UX-DR32
+        mork = mork_blokk()
+        navn = FARGER_MED_DARK + NIVA_MED_DARK
+        for token in navn:
+            with self.subTest(token=token):
+                self.assertEqual(mork[f"--{token}"], f"var(--{token}-dark)")
+        self.assertEqual(sorted(mork), sorted(f"--{token}" for token in navn))
+        # Hvert -dark-token i :root er koblet, ingen -dark-token mangler en kobling.
+        dark = {k[: -len("-dark")] for k in self.tokens if k.endswith("-dark")}
+        self.assertEqual(dark, set(mork))
+
+    def test_ingen_kartlag_er_koblet_i_den_morke_blokken(self):  # NFR-9, DESIGN.md › Kartlag
+        mork = mork_blokk()
+        for token in KARTLAG_UTEN_DARK:
+            with self.subTest(token=token):
+                self.assertNotIn(f"--{token}", mork)
+        self.assertFalse([k for k in mork if k.startswith("--map-")])
+
+    def test_mork_kontrast_mot_design_md(self):  # NFR-9, DESIGN.md › Kontrastmål (kolonnen Mørk)
+        verdi = {}
+        for token in FARGER_MED_DARK + NIVA_MED_DARK:
+            verdi[token] = kartfarger.hex_til_rgb(self.tokens[f"--{token}-dark"].upper())
+
+        def k(a, b):
+            return kartfarger.kontrast(verdi[a], verdi[b])
+
+        for flate in ("surface", "background"):
+            self.assertGreaterEqual(k("text", flate), 4.5)
+        for flate in ("surface", "background", "surface-alt"):
+            self.assertGreaterEqual(k("text-muted", flate), 4.5)
+            self.assertGreaterEqual(k("primary", flate), 4.5)
+            self.assertGreaterEqual(k("focus-ring", flate), 3.0)
+            self.assertGreaterEqual(k("input-border", flate), 3.0)
+        self.assertGreaterEqual(k("on-primary", "primary"), 4.5)
+        # primary er tekst på surface-alt i lys og mørk, men i mørk er on-primary på primary lyst.
+        self.assertGreaterEqual(k("text", "accent-soft"), 4.5)
+        self.assertGreaterEqual(k("text", "surface-alt"), 4.5)
+        for farge in ("success", "info", "warning", "error"):
+            for flate in ("surface", "background"):  # DESIGN.md lover bare surface
+                with self.subTest(farge=farge, flate=flate):
+                    self.assertGreaterEqual(k(farge, flate), 4.5)
+        self.assertGreaterEqual(k("primary", "profile-fill"), 3.0)
+        for niva in ("gronn", "bla", "rod", "svart"):
+            self.assertGreaterEqual(k(f"level-{niva}-on", f"level-{niva}"), 4.5)
+        # Svart ligger nesten i flatens tone og får innkant i text-muted (DESIGN.md › Kontrastmål).
+        self.assertGreaterEqual(k("text-muted", "level-svart"), 4.5)
+        # Tabellverdiene i DESIGN.md (avrundet).
+        self.assertEqual(round(k("text", "surface"), 1), 13.4)
+        self.assertEqual(round(k("text-muted", "background"), 1), 8.2)
+        self.assertEqual(round(k("focus-ring", "surface"), 1), 9.1)
 
     def test_alle_tokens_finnes(self):  # UX-DR1
         for navn in TYPOGRAFI + ROUNDED + SPACING + LAYOUT + KARTLAG_UTEN_DARK:
@@ -447,6 +530,34 @@ class StilarkTest(SimpleTestCase):
                 regel = deklarasjoner_for(self.css, selektor)
                 self.assertEqual(regel["min-height"], "var(--map-control-size)")
                 self.assertEqual(regel["min-width"], "var(--map-control-size)")
+
+    def test_svart_nivamerke_far_innkant_i_mork_modus(self):  # NFR-9, DESIGN.md › Kontrastmål
+        regel = deklarasjoner_for(self.css, ".nivamerke-svart", MORK_MEDIA)
+        self.assertEqual(regel, {"box-shadow": "inset 0 0 0 1.5px var(--text-muted)"})
+        self.assertNotIn("box-shadow", deklarasjoner_for(self.css, ".nivamerke-svart"))
+
+    def test_kartmelding_og_lasteflate_ligger_ikke_pa_fliser(self):  # NFR-9
+        for selektor in (".kart-melding", ".kart-lastes"):
+            with self.subTest(selektor=selektor):
+                regel = deklarasjoner_for(self.css, selektor)
+                self.assertEqual(regel["background"], "var(--surface)")
+                self.assertEqual(regel["color"], "var(--text)")
+        self.assertEqual(
+            deklarasjoner_for(self.css, ".kart-melding .melding-tittel a")["color"],
+            "var(--primary)",
+        )
+        for selektor in (".kart-melding a:focus-visible", ".kart-melding button:focus-visible"):
+            with self.subTest(selektor=selektor):
+                regel = deklarasjoner_for(self.css, selektor)
+                self.assertEqual(regel["outline"], "3px solid var(--focus-ring)")
+                self.assertEqual(regel["box-shadow"], "0 0 0 6px var(--surface)")
+                self.assertNotIn("map-", " ".join(regel.values()))
+        hint = deklarasjoner_for(self.css, ".kart-hint")
+        self.assertEqual(hint["background"], "var(--map-overlay-surface)")
+        self.assertEqual(hint["color"], "var(--map-overlay-text)")
+
+    def test_ingen_dark_tokens_i_komponentene(self):  # NFR-9: bare tokens.css kobler -dark
+        self.assertNotIn("-dark)", uten_kommentarer(self.css))
 
     def test_kartet_uten_js_og_ved_feil(self):  # UX-DR13, AR-18
         for selektor, visning in (

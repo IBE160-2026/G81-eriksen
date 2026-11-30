@@ -682,6 +682,13 @@ main:has(> .forslag) {
   color: var(--level-svart-on);
 }
 
+/* Mørk modus: svart på mørk bakgrunn trenger en innkant (text-muted følger mørk modus). */
+@media (prefers-color-scheme: dark) {
+  .nivamerke-svart {
+    box-shadow: inset 0 0 0 1.5px var(--text-muted);
+  }
+}
+
 .nivaforklaring {
   margin: 0;
   color: var(--text-muted);
@@ -889,12 +896,18 @@ main:has(> .forslag) {
 }
 
 .kart .kartlag:focus-visible,
-.kart .kreditering a:focus-visible,
-.kart-melding a:focus-visible,
-.kart-melding button:focus-visible {
+.kart .kreditering a:focus-visible {
   outline: 3px solid var(--map-focus-ring);
   outline-offset: 0;
   box-shadow: 0 0 0 6px var(--map-overlay-surface);
+}
+
+/* Meldingen ligger ikke oppå fliser: vanlige tokens, så den følger mørk modus. */
+.kart-melding a:focus-visible,
+.kart-melding button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--surface);
 }
 
 /* Kartlag: kontrollene og lenken ligger flatt på map-overlay-surface. */
@@ -1056,12 +1069,12 @@ main:has(> .forslag) {
   right: var(--spacing-3);
   z-index: 3;
   display: none;
-  background: var(--map-overlay-surface);
-  color: var(--map-overlay-text);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .kart-melding .melding-tittel a {
-  color: var(--map-overlay-link);
+  color: var(--primary);
 }
 
 .kart-melding .melding-tekst {
@@ -1101,8 +1114,8 @@ main:has(> .forslag) {
   z-index: 2;
   margin: 0;
   padding: var(--spacing-2) var(--spacing-4);
-  background: var(--map-overlay-surface);
-  color: var(--map-overlay-text);
+  background: var(--surface);
+  color: var(--text);
   border-radius: var(--rounded-md);
   transform: translate(-50%, -50%);
   pointer-events: none;
