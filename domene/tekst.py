@@ -652,21 +652,6 @@ def illustrasjonsfelt(tur: Tur) -> dict[str, Any]:  # FR-6, NFR-7
     return {"illustrasjon": illustrasjon, "kreditering": tekst, "kreditering_url": url}
 
 
-@dataclass(frozen=True)
-class Pynt:  # FR-6, UX-DR10
-    """Pyntvarianten av Turillustrasjon på Søk, med krediteringen under."""
-
-    illustrasjon: Illustrasjon
-    kreditering: str
-    kreditering_url: str
-
-
-def pynt(tur: Tur | None) -> Pynt | None:  # FR-6, UX-DR10
-    """Pynten for turen, eller `None` uten tur eller uten nok punkter."""
-    felt = illustrasjonsfelt(tur) if tur else {}
-    return Pynt(**felt) if felt else None
-
-
 def turoppsummering(tur: Tur) -> Turoppsummering:  # FR-16, UX-DR27
     """Navn, nivå, form, lengde og estimert tid. Nivå og tid kommer fra turdatabasen."""
     return Turoppsummering(

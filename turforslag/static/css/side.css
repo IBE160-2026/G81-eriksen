@@ -381,6 +381,7 @@ h2,
 /* --- Søk (Turkort), FR-4, UX-DR6/7/10/11. DESIGN.md › Layout & Spacing › Søk --- */
 
 .sok {
+  position: relative;
   max-width: var(--form-max-width);
 }
 
@@ -1558,13 +1559,13 @@ fieldset.skjemafelt legend {
   text-underline-offset: 0.15em;
 }
 
-/* Pyntvarianten på Søk: skjult under 720 px og tar ingen plass. */
-.sok-pynt {
+/* Kart over Oslomarka på Søk (FR-4, FR-6, UX-DR10): skjult under 1100 px (bare PC) og tar ingen plass. */
+.sok-kart {
   display: none;
 }
 
-@media (min-width: 720px) {
-  .sok:has(> .sok-pynt) {
+@media (min-width: 1100px) {
+  .sok:has(> .sok-kart) {
     display: grid;
     grid-template-columns: minmax(0, var(--form-max-width)) minmax(0, var(--side-illustration-max-width));
     gap: 0 var(--spacing-7);
@@ -1572,24 +1573,66 @@ fieldset.skjemafelt legend {
     max-width: none;
   }
 
-  .sok-pynt {
+  .sok-kart {
     display: block;
+    align-self: start;
     min-width: 0;
-    padding-top: var(--spacing-4);
-  }
-
-  .turillustrasjon-pynt {
-    padding: var(--spacing-5) var(--spacing-5) var(--spacing-4);
+    border: 1px solid var(--border);
     border-radius: var(--rounded-xl);
+    background: var(--surface-alt);
   }
 
-  .turillustrasjon-pynt .turillustrasjon-tegning {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-4);
+  .sok-kart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--rounded-xl) var(--rounded-xl) 0 0;
   }
 
-  .turillustrasjon-pynt .illu-rute {
-    width: 55%;
-    margin-inline: auto;
+  .sok-kart-kreditering {
+    margin: 0;
+    padding: var(--spacing-2) var(--spacing-3);
   }
+}
+
+.sok-kart-hav,
+.sok-kart-vann {
+  fill: var(--profile-fill);
+  stroke: none;
+}
+
+.sok-kart-vei {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-opacity: 0.45;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sok-kart-sentrum {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.sok-kart-prikk {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.sok-kart-navn {
+  fill: var(--text);
+  font-family: var(--caption-font-family);
+  font-size: 12px;
+  font-weight: var(--caption-font-weight);
+  paint-order: stroke;
+  stroke: var(--surface-alt);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.sok-kart-sentrumnavn {
+  font-style: italic;
 }

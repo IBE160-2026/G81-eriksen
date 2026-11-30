@@ -154,7 +154,9 @@ class PaTest(FritekstBase):
         svar = self.client.post("/", data(onske="x" * 100_000))
         side = svar.content.decode()
         self.assertIn("Nå har det 100000.", side)
-        self.assertLess(len(side), 60_000)
+        # Kartet på Søk (ca. 100 kB) er med i begge sidene; ønsket på 100 000 tegn ekkoes ikke.
+        vanlig = self.client.post("/", data(onske="x" * 201)).content.decode()
+        self.assertLess(len(side), len(vanlig) + 10_000)
 
     def test_feil_rekkefolge_felt_for_onske_far_fokus(self):  # UX-DR6
         side = self.client.post("/", data(varighet="", onske="x" * 201)).content.decode()

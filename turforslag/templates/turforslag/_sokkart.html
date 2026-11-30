@@ -1,0 +1,23 @@
+{% comment %}
+Kart over Oslomarka på Søk (FR-4, FR-6, UX-DR10), bare pynt: skjult under 1100 px (bare PC). Tegnes fra `sokkart`
+(domene/illustrasjon.py) og den forhåndsbygde kartfila data/sokkart.json: hav, vann, hovedveier og
+Oslo sentrum, med startpunktene som prikker. Uten `sokkart` står det ingenting. Ingen fargeverdier,
+style-attributter, <title>, skript eller eksterne ressurser: fargene kommer fra `sok-kart-*` i side.css.
+{% endcomment %}
+{% if sokkart %}
+  <div class="sok-kart">
+    <svg viewBox="0 0 {{ sokkart.bredde }} {{ sokkart.hoyde }}" aria-hidden="true" focusable="false">
+      {% for d in sokkart.hav %}<path class="sok-kart-hav" d="{{ d }}"/>{% endfor %}
+      {% for d in sokkart.vann %}<path class="sok-kart-vann" d="{{ d }}"/>{% endfor %}
+      {% for d in sokkart.veier %}<path class="sok-kart-vei" d="{{ d }}"/>{% endfor %}
+      <rect class="sok-kart-sentrum" x="{{ sokkart.rect_x|stringformat:'g' }}" y="{{ sokkart.rect_y|stringformat:'g' }}" width="10" height="10"/>
+      <text class="sok-kart-navn sok-kart-sentrumnavn" x="{{ sokkart.sentrum.tekst_x|stringformat:'g' }}" y="{{ sokkart.sentrum.tekst_y|stringformat:'g' }}" text-anchor="{{ sokkart.sentrum.anker }}">{{ sokkart.sentrum.navn }}</text>
+      {% for p in sokkart.prikker %}
+        <circle class="sok-kart-prikk" cx="{{ p.x|stringformat:'g' }}" cy="{{ p.y|stringformat:'g' }}" r="6"/>
+        <text class="sok-kart-navn" x="{{ p.tekst_x|stringformat:'g' }}" y="{{ p.tekst_y|stringformat:'g' }}" text-anchor="{{ p.anker }}">{{ p.navn }}</text>
+      {% endfor %}
+    </svg>
+    {# NFR-7: kreditering under kartet, [ASSUMPTION] i Mikrotekst. ODbL krever den. #}
+    <p class="illustrasjon-kreditering sok-kart-kreditering caption">Kart: © <a href="https://www.openstreetmap.org/copyright" lang="en">OpenStreetMap contributors</a></p>
+  </div>
+{% endif %}

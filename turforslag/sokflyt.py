@@ -4,13 +4,16 @@ Views kaller bare funksjonene her og regner, filtrerer og formaterer ingenting s
 hentes turene fra databasen, og så gjør `domene/` utvalget, begrunnelsen og formateringen.
 """
 
+import json
 import logging
 from collections.abc import Callable
 from dataclasses import replace
+from pathlib import Path
+from typing import Any
 
 from django.conf import settings
 
-from domene import tekst
+from domene import illustrasjon, tekst
 from domene.begrunnelse import personaliseringssetning, preferansesetning, reservebegrunnelse
 from domene.ki import KALLTYPE_BEGRUNNELSE, KALLTYPE_TOLKING, KiSok, KiTur
 from domene.ki_validering import valider_begrunnelse, valider_tolking
@@ -43,14 +46,39 @@ from turforslag.registrering import avgjor_nivaheving, vurder_bruker
 logger = logging.getLogger(__name__)
 
 
-# Turen som pyntvarianten av Turillustrasjon på Søk tegner (FR-6, UX-DR10). Finnes den ikke,
-# vises ingen pynt.
-PYNT_TUR_ID = "noklevann-rundt"
+KARTFIL = Path(__file__).resolve().parents[1] / "data" / "sokkart.json"
 
 
-def sokpynt() -> tekst.Pynt | None:  # FR-6, UX-DR10
-    """Pynten på Søk, eller `None` når turen mangler eller har for få punkter."""
-    return tekst.pynt(turdata.hent_tur(PYNT_TUR_ID))
+_kart_cache: list[Any] = []
+
+
+def _kartdata() -> Any:  # FR-4, FR-6
+    """Den forhåndsbygde kartfila, eller `None` når den mangler eller ikke er gyldig JSON.
+
+    Bare en vellykket innlesing lagres i prosessen, så en forbigående lesefeil ikke fjerner
+    kartet resten av levetiden. Feilen logges som advarsel og kastes ikke.
+    """
+    if _kart_cache:
+        return _kart_cache[0]
+    try:
+        kart = json.loads(KARTFIL.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as feil:
+        logger.warning("Kartfila %s kunne ikke leses: %s", KARTFIL.name, feil)
+        return None
+    _kart_cache.append(kart)
+    return kart
+
+
+def _tom_kartcache() -> None:
+    _kart_cache.clear()
+
+
+def sokkart() -> illustrasjon.Sokkart | None:  # FR-4, FR-6
+    """Kartet på Søk med startpunktene som prikker, eller `None` uten gyldig kartfil."""
+    kart = _kartdata()
+    if kart is None:
+        return None
+    return illustrasjon.lag_sokkart(kart, turdata.startpunkter_med_posisjon())
 
 
 def startpunktvalg() -> tuple[tuple[str, str], ...]:  # FR-4
