@@ -140,6 +140,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Alle forslag er vist | «Du har sett alle turene som passer søket» | PRD-budskap (FR-7) |
 | Alle forslag er vist, ingress | «Det var fire turer med utsikt som passer 2 timer.» / «Vil du prøve noe annet?» | Første: Godkjent (mock, Turkort). Andre: [ASSUMPTION] |
 | Endringsforslag | «Prøv 3 timer», «Velg startpunkt», «Prøv marka», «Start fra første forslag igjen» | Godkjent (mock, Turkort) |
+| Endringsforslag, konkrete (F1) | «Prøv fra Vettakollen stasjon», «Prøv uten startpunkt», «Prøv marka (1 t 20 min)» | [ASSUMPTION] til Hannah godkjenner |
 | Endringsforslag, halvtimer og alle turtyper | «Prøv 2,5 timer» (halvtimer med komma), «Prøv alle turtyper» | [ASSUMPTION] |
 | Bekledningstips | De seks tipsene i FR-9, ordrett, for eksempel «Gode sko og litt mat og drikke» | PRD |
 | Grunnlag for tips | «Etter værvarselet for startpunktet kl. 10–16.» | Godkjent (mock) |
