@@ -44,7 +44,8 @@ Tall (git, 01.12.2026): 477 commits mellom 07.09 og 01.12.2026, 119 PR-er, 339 a
 - **KI-verktøy i utviklingen:** Claude Code med BMAD-skills (bmad-prd, bmad-ux, bmad-architecture, bmad-create-epics-and-stories, bmad-build, bmad-correct-course m.fl.) og subagenter. Claude in Chrome ble brukt til å sjekke ferdig bygget UI.
 - **KI i selve appen:** Anthropic `claude-haiku-5-5` som skriver begrunnelsen og tolker fritekstønsket. Alt KI sier valideres, og en reservemal brukes ved feil.
 - **Data og eksterne tjenester:** Kartverkets Turrutebasen og høyde-API (turdatabasen bygges av et skript), MET (via et mellomlager), OpenStreetMap til bakgrunnskartet på Søk.
-- **Andre verktøy:** Git og GitHub, Vercel, Neon, Ruff (linter og formatter), axe-core og Puppeteer for UU-testing, VS Code `[DIN INFO: stemmer dette?]`.
+- **Utviklingsmiljø:** Claude i VS Code (utvidelsen/terminalen), sammen med verktøyene som ble brukt til å bygge prosjektet.
+- **Andre verktøy:** Git og GitHub, Vercel, Neon, Ruff (linter og formatter), axe-core og Puppeteer for UU-testing.
 
 ### 2.4 Utviklingsfaser
 
