@@ -36,6 +36,12 @@ Høydene er fra `hoydeprofil` (25 m punktavstand). «To ganger» er andelen av l
 | `lutvann-rundt` | 2026-11-30 | ok | 49 m | rundtur i ring, 0 % to ganger | 203,0 / 308,6 | Lavest ved Lutvann, høyest på åsen sør for vannet. 216/216 hm. | Claude | ingen |
 | `lutvann-fottur` | 2026-11-30 | ok | 455 m | tur-retur, 0 % | 203,0 / 224,7 | Lavest ved Lutvann, stigning 25 m opp og 17 m ned én vei. | Claude | ingen |
 | `sognsvann-midtpunkt` | 2026-11-30 | ok | 259 m | tur-retur, 0 % | 186,3 / 224,5 | Fra Sognsvann nordover mot Oslos geografiske midtpunkt. 42 m opp og 11 m ned én vei. | Claude | ingen |
+| `lauvtjern` | 2026-12-01 | ok | 455 m | tur-retur, 0 % | 203,0 / 339,4 | Fra Lutvann til Lauvtjern. 150 m opp og 24 m ned én vei. | Claude | ingen |
+| `furuholmen-gupu` | 2026-12-01 | ok | 454 m | rundtur i ring, 3 % to ganger | 182,6 / 297,3 | Runde over Furuholmen og Gupu vest for Vestmarksetra. | Claude | ingen |
+| `vestmarksetra-skaugumsasen` | 2026-12-01 | ok | 422 m | tur-retur, 0 % | 181,2 / 347,8 | Fra Vestmarksetra sørover til Skaugumsåsen. | Claude | ingen |
+| `kattas-haugsvollen` | 2026-12-01 | ok | 433 m | rundtur i ring, 5 % to ganger | 168,1 / 426,4 | Runde via Kattås og Haugsvollen. | Claude | ingen |
+| `ellingsrud-mariholtet` | 2026-12-01 | ok | 188 m | tur-retur, 0 % | 162,5 / 212,3 | Fra Ellingsrud sørover til Mariholtet. | Claude | ingen |
+| `ellingsrud-prekestol` | 2026-12-01 | ok | 189 m | tur-retur, 0 % | 162,5 / 363,0 | Fra Ellingsrud til Djevelens prekestol. | Claude | ingen |
 
 Startpunktene ligger alle under 500 m fra rutens første punkt. `gjettum` er koordinaten til Gjettum (gard) fra Kartverkets stedsnavn-API, ca. 150 m fra rutens første punkt. Stedsnavn-API-et gir tre treff for Gjettum; punktet for «Gjettum stasjon» ligger ca. 640 m fra ruten og ca. 550 m fra der Kolsåsbanen stopper i dag, så det ble ikke brukt.
 
@@ -95,6 +101,21 @@ Hver ny tur MÅ stemme med et ut.no-turforslag og ha `ut_no_url`. Målt 2026-11-
 | `sognsvann-midtpunkt` | [1112172880](https://ut.no/turforslag/1112172880) | 93 / 100 % | 1,55 / 1,44 km (+7 %) | 42/11 | Oslos geografiske midtpunkt fra Sognsvann. |
 
 Ikke tatt med: Haukåsen (117052387, Turrutebasen har 36 m hull midt mellom segmenter), Sognsvann rundt (115076), Vettakollen-turene (1112212346, 118737) og Sæteren Gård (1112157278). Lutvann-startpunktet `{ lat = 59.9207, lon = 10.8750 }` ligger innenfor kartutsnittet på Søk (`BBOX` i `skript/bygg_sokkart.py`), så `sokkart.json` er ikke regenerert. Hannah bekrefter koordinaten og rutene mot Kartverkets kart og ut.no i PR-en.
+
+## Nye turer i story 6.2 (del 2)
+
+Målt 2026-11-30 (ut.no-linja lest fra kartet, andel av linja innen 30 m av den andre). Lengdene er én vei mot ut.no-linja, som er enveis for tur-retur.
+
+| Tur | ut.no (side) | Overlapp vår / ut.no | Lengde vår / ut.no | Høydemeter vår |
+|---|---|---|---|---|
+| `furuholmen-gupu` | [1112322](https://ut.no/turforslag/1112322) | 100 / 99,8 % | 7,14 / 7,19 km | 180/180 |
+| `vestmarksetra-skaugumsasen` | [1112202090](https://ut.no/turforslag/1112202090) | 99,5 / 99,4 % | 3,36 / 3,30 km | 165/43 |
+| `kattas-haugsvollen` | [115217](https://ut.no/turforslag/115217) | 99,2 / 100 % | 8,20 / 7,72 km | 288/288 |
+| `lauvtjern` | [115856](https://ut.no/turforslag/115856) | 100 / 100 % | 2,53 / 2,51 km | 150/24 |
+| `ellingsrud-mariholtet` | [116809](https://ut.no/turforslag/116809) | 100 / 100 % | 4,76 / 4,73 km | 90/56 |
+| `ellingsrud-prekestol` | [1112261690](https://ut.no/turforslag/1112261690) | 100 / 100 % | 7,39 / 7,32 km | 233/254 |
+
+Ikke tatt med: Sæteren Gård (1112157278 og 115932, nesten samme rute), Skar (bare én bygbar tur: Tømtehyttene har 120 m hull), Alna (115571, start 1,07 km fra Grorud stasjon) og Haukåsen (117052387, 36 m hull). Startpunktene `vestmarksetra` og `ellingsrud` er valgt fra rutenoder og ikke sjekket mot Kartverkets kart; Hannah bekrefter dem og rutene mot kart og ut.no i PR-en. Vestmarksetra ligger ca. 220 m innenfor vestkanten av kartutsnittet på Søk (`BBOX`), så `sokkart.json` er ikke regenerert; de to rundturene går delvis utenfor utsnittet, men bare startpunktene tegnes.
 
 ## Kilder
 

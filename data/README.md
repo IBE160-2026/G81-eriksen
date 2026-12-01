@@ -5,7 +5,7 @@ Mappa har kurateringslista og turdatabasen som bygges fra den (AD-3).
 - `kurateringsliste.toml`: turene vi har valgt, skrevet for hånd.
 - `turer.geojson`: turdatabasen. Den bygges av skriptet og committes. Appen henter aldri turdata mens den kjører.
 - `sokkart.json`: kartet på Søk (hav, vann og hovedveier i et fast utsnitt rundt Oslomarka). Bygges av `skript/bygg_sokkart.py` og committes. Appen henter aldri kartdata mens den kjører.
-- `osm-uttrekk.geojson` (finnes ikke ennå): et engangsuttrekk fra OpenStreetMap. Skriptet leser fila bare hvis den finnes, og stopper hvis den har 100 objekter eller flere (AD-3 punkt 3). Det finnes ikke noe OSM-uttrekk (0 objekter), og alle de 18 turene er fra Turrutebasen.
+- `osm-uttrekk.geojson` (finnes ikke ennå): et engangsuttrekk fra OpenStreetMap. Skriptet leser fila bare hvis den finnes, og stopper hvis den har 100 objekter eller flere (AD-3 punkt 3). Det finnes ikke noe OSM-uttrekk (0 objekter), og alle de 24 turene er fra Turrutebasen.
 
 ## Bygge turdatabasen
 
@@ -133,7 +133,7 @@ Rutepunktene kan fortsatt bare festes til segmentender. Det holdt for alle de 15
 
 ## Turene
 
-De 18 turene i `kurateringsliste.toml` (15 fra story 1.7, bygget 2026-11-25, og 3 fra story 6.2, bygget 2026-11-30). Listen har høyst 30 turer (`MAKS_TURER`); byggeskriptet stopper ved flere. Lengde og høydemeter gjelder én vei ved tur-retur og hele runden ved rundtur. Tiden er estimert tid for hele turen (FR-3), uten pauser. Kontrollen av hver rutelinje står i `docs/kontroll-turdatabasen.md`.
+De 24 turene i `kurateringsliste.toml` (15 fra story 1.7, bygget 2026-11-25, 3 fra story 6.2 del 1 og 6 fra del 2, bygget 2026-11-30). Listen har høyst 30 turer (`MAKS_TURER`); byggeskriptet stopper ved flere. Lengde og høydemeter gjelder én vei ved tur-retur og hele runden ved rundtur. Tiden er estimert tid for hele turen (FR-3), uten pauser. Kontrollen av hver rutelinje står i `docs/kontroll-turdatabasen.md`.
 
 | ID | Navn | Startpunkt | Form | km | Høydemeter opp/ned | Nivå | Tid | Turtyper | ut.no |
 |---|---|---|---|---|---|---|---|---|---|
@@ -155,8 +155,14 @@ De 18 turene i `kurateringsliste.toml` (15 fra story 1.7, bygget 2026-11-25, og 
 | `grorud-grefsenkollen` | Grorud–Grefsenkollen gjennom Lillomarka | Grorud stasjon | tur-retur | 11,81 | 423/232 | rød | 9 t 35 min | utsikt | – |
 | `lutvann-rundt` | Rundt Lutvann | Lutvann | rundtur | 4,97 | 216/216 | grønn | 2 t 20 min | marka | [115659](https://ut.no/turforslag/115659) |
 | `lutvann-fottur` | Til Lutvann | Lutvann | tur-retur | 1,08 | 25/17 | grønn | 50 min | marka | [115716](https://ut.no/turforslag/115716) |
+| `lauvtjern` | Lauvtjern | Lutvann | tur-retur | 2,53 | 150/24 | grønn | 2 t 10 min | marka | [115856](https://ut.no/turforslag/115856) |
+| `furuholmen-gupu` | Furuholmen og Gupu | Vestmarksetra | rundtur | 7,14 | 180/180 | blå | 2 t 50 min | marka | [1112322](https://ut.no/turforslag/1112322) |
+| `vestmarksetra-skaugumsasen` | Vestmarksetra–Skaugumsåsen | Vestmarksetra | tur-retur | 3,36 | 165/43 | grønn | 2 t 50 min | marka | [1112202090](https://ut.no/turforslag/1112202090) |
+| `kattas-haugsvollen` | Kattås og Haugsvollen | Vestmarksetra | rundtur | 8,20 | 288/288 | blå | 3 t 35 min | marka | [115217](https://ut.no/turforslag/115217) |
+| `ellingsrud-mariholtet` | Mariholtet fra Ellingsrud | Ellingsrud | tur-retur | 4,76 | 90/56 | grønn | 3 t 20 min | marka | [116809](https://ut.no/turforslag/116809) |
+| `ellingsrud-prekestol` | Djevelens prekestol fra Ellingsrud | Ellingsrud | tur-retur | 7,39 | 233/254 | blå | 6 t 20 min | marka | [1112261690](https://ut.no/turforslag/1112261690) |
 
-Startpunktene er holdeplasser eller kjente steder: `sognsvann` og `ostmarksetra` er uendret fra story 1.5, `frognerseteren`, `vettakollen` og `grorud` er tatt fra kandidatlista (holdeplassene i Kartverkets stedsnavn-API), `lutvann` er Lutvann ved rutenodene i Turrutebasen (koordinaten er gjettet fra rutenoder, 49 m til første punkt på rundturen og 455 m til fotturen, og er ikke sjekket mot kartet ennå; Hannah bekrefter den i PR-en for story 6.2), og `gjettum` er Gjettum (gard) fra stedsnavn-API-et. API-et gir tre treff for Gjettum; punktet for «Gjettum stasjon» ligger ca. 640 m fra ruten og ca. 550 m fra der Kolsåsbanen stopper i dag, så gården ble brukt. Holdeplassen Gjettum ligger ca. 300 m sørøst for gården.
+Startpunktene er holdeplasser eller kjente steder: `sognsvann` og `ostmarksetra` er uendret fra story 1.5, `frognerseteren`, `vettakollen` og `grorud` er tatt fra kandidatlista (holdeplassene i Kartverkets stedsnavn-API), `vestmarksetra` (59.8884, 10.4340, et punkt midt mellom de tre startene) og `ellingsrud` (59.9327, 10.9115) er valgt fra rutenodene og ikke sjekket mot kartet ennå (Hannah bekrefter i PR-en for story 6.2 del 2), `lutvann` er Lutvann ved rutenodene i Turrutebasen (koordinaten er gjettet fra rutenoder, 49 m til første punkt på rundturen og 455 m til fotturen, og er ikke sjekket mot kartet ennå; Hannah bekrefter den i PR-en for story 6.2), og `gjettum` er Gjettum (gard) fra stedsnavn-API-et. API-et gir tre treff for Gjettum; punktet for «Gjettum stasjon» ligger ca. 640 m fra ruten og ca. 550 m fra der Kolsåsbanen stopper i dag, så gården ble brukt. Holdeplassen Gjettum ligger ca. 300 m sørøst for gården.
 
 `ut_no_url` står der turforslaget på ut.no dekker i hovedsak samme rute, med små forskjeller i start eller mål (for eksempel starter ut.no-turen rundt Nøklevann ved Ulsrud stasjon, og turen til Kobberhaughytta fortsetter opp på Kobberhaugene). Forskjellene står i `docs/kontroll-turdatabasen.md`. Lenken til `rundtur-ulsrudvann` er lagt til 2026-11-30 etter kontroll; `dalivann-rundt` er ikke lagt inn (høydeforskjell uavklart) (se kontrolldokumentet); turene uten ut.no-lenke viser en kildelenke til Turrutebasen (`https://kartkatalog.geonorge.no/metadata/d1422d17-6d95-4ef1-96ab-8af31744dd63`). Kandidatene hadde flere lenker til turer med annen rute (eller som ikke finnes lenger); de er tatt bort.
 
@@ -166,12 +172,12 @@ Startpunktene er holdeplasser eller kjente steder: `sognsvann` og `ostmarksetra`
 
 | Regel | Krav | Nå |
 |---|---|---|
-| Grønne eller blå | flertallet | 16 av 18 (12 grønne, 4 blå, 1 rød, 1 svart) |
+| Grønne eller blå | flertallet | 22 av 24 (15 grønne, 7 blå, 1 rød, 1 svart) |
 | Svarte turer | minst 1 | 1 (`nordmarksrunden`) |
 | Toppturer | minst 3 | 3 (`vettakollen-topp`, `vettakollen-rundtur`, `kolsastoppen`) |
 | Utsiktsturer | minst 5 | 5 (de tre toppturene, `vettakollen-fuglemyrhytta` og `grorud-grefsenkollen`) |
-| Turer per startpunkt | minst 2 | Sognsvann 3, Frognerseteren 3, Vettakollen 3, Østmarksetra 3, Gjettum 2, Grorud 2, Lutvann 2 |
-| Grønn tur under 2 t per turtype | hver turtype, unntatt begrunnede unntak | `marka`: 8 (korteste `rundtur-ulsrudvann`, 30 min). `topptur` og `utsikt`: unntak, se under |
+| Turer per startpunkt | minst 2 | Sognsvann 3, Frognerseteren 3, Vettakollen 3, Østmarksetra 3, Gjettum 2, Grorud 2, Lutvann 3, Vestmarksetra 3, Ellingsrud 2 |
+| Grønn tur under 2 t per turtype | hver turtype, unntatt begrunnede unntak | `marka`: 7 (korteste `rundtur-ulsrudvann`, 30 min). `topptur` og `utsikt`: unntak, se under |
 | Kilde og lisens | på hver tur | `turrutebasen`, `CC BY 4.0` på alle |
 
 `grorud-grefsenkollen` er ikke merket `topptur`: ruten slutter ved serveringsstedet på Grefsenkollen, ca. 20 m under toppen, og ingen rute i Turrutebasen går helt opp. Det følger regelen om at turtypen skal stemme med ruten (som for Tryvann).
