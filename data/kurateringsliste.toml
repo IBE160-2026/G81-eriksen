@@ -1,7 +1,7 @@
 # Kurateringslista for turdatabasen (AD-3 punkt 2, FR-1). Formatet står i data/README.md.
 # Bygg data/turer.geojson med: python -m skript.bygg_turdatabase
 #
-# De 15 første kontrollerte turene fra story 1.7, valgt fra
+# De 15 kontrollerte turene fra story 1.7 (og 9 til fra story 6.2, alle med ut_no_url), valgt fra
 # _bmad-output/implementation-artifacts/research-1-7/kandidater.md. De tre testturene fra
 # story 1.5 er med uendret. Tur-ID-ene er permanente og endres eller slettes aldri.
 # Rutepunktene er [lat, lon] og ligger på noder (segmentender) i Turrutebasen.
@@ -271,3 +271,90 @@ startpunkt = { id = "lutvann", navn = "Lutvann", lat = 59.9207, lon = 10.8750 }
 [tur.rutepunkter]
 fra = [59.92438, 10.87143]
 til = [59.91815, 10.88247]
+
+[[tur]]
+id = "lauvtjern"
+navn = "Lauvtjern"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["F_20170614_01"]
+ut_no_url = "https://ut.no/turforslag/115856"
+startpunkt = { id = "lutvann", navn = "Lutvann", lat = 59.9207, lon = 10.8750 }
+
+[tur.rutepunkter]
+fra = [59.92438, 10.87143]
+via = [[59.91321, 10.89194]]
+til = [59.91232, 10.89722]
+
+# --- Vestmarksetra ------------------------------------------------------------------
+# Startpunktet er et punkt midt mellom de tre startene, gjettet fra rutenoder.
+
+[[tur]]
+id = "furuholmen-gupu"
+navn = "Furuholmen og Gupu"
+form = "rundtur"
+turtyper = ["marka"]
+rutenummer = ["osl", "30251701", "30251702", "F_20170323_01", "F_20190823_01"]
+ut_no_url = "https://ut.no/turforslag/1112322"
+startpunkt = { id = "vestmarksetra", navn = "Vestmarksetra", lat = 59.8884, lon = 10.4340 }
+
+[tur.rutepunkter]
+fra = [59.88582, 10.42770]
+via = [[59.880275, 10.437316], [59.878324, 10.426738], [59.868427, 10.410423], [59.880168, 10.40381], [59.883094, 10.410466], [59.882033, 10.421383]]
+
+[[tur]]
+id = "vestmarksetra-skaugumsasen"
+navn = "Vestmarksetra–Skaugumsåsen"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["osl"]
+ut_no_url = "https://ut.no/turforslag/1112202090"
+startpunkt = { id = "vestmarksetra", navn = "Vestmarksetra", lat = 59.8884, lon = 10.4340 }
+
+[tur.rutepunkter]
+fra = [59.88621, 10.42782]
+via = [[59.87173, 10.44488]]
+til = [59.86146, 10.44404]
+
+[[tur]]
+id = "kattas-haugsvollen"
+navn = "Kattås og Haugsvollen"
+form = "rundtur"
+turtyper = ["marka"]
+rutenummer = ["osl", "os1", "F_20180828_01", "F_20230926_03"]
+ut_no_url = "https://ut.no/turforslag/115217"
+startpunkt = { id = "vestmarksetra", navn = "Vestmarksetra", lat = 59.8884, lon = 10.4340 }
+
+[tur.rutepunkter]
+fra = [59.89065, 10.44035]
+via = [[59.894708, 10.427649], [59.894106, 10.41905], [59.90111, 10.41661], [59.90134, 10.39897], [59.89060, 10.41946]]
+
+# --- Ellingsrud ---------------------------------------------------------------------
+
+[[tur]]
+id = "ellingsrud-mariholtet"
+navn = "Mariholtet fra Ellingsrud"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["F_20170614_01"]
+ut_no_url = "https://ut.no/turforslag/116809"
+startpunkt = { id = "ellingsrud", navn = "Ellingsrud", lat = 59.9327, lon = 10.9115 }
+
+[tur.rutepunkter]
+fra = [59.93106, 10.91075]
+via = [[59.90889, 10.91392]]
+til = [59.89146, 10.90777]
+
+[[tur]]
+id = "ellingsrud-prekestol"
+navn = "Djevelens prekestol fra Ellingsrud"
+form = "tur-retur"
+turtyper = ["marka"]
+rutenummer = ["F_20170614_01", "F_20210730_01", "F_20170717_01", "osl"]
+ut_no_url = "https://ut.no/turforslag/1112261690"
+startpunkt = { id = "ellingsrud", navn = "Ellingsrud", lat = 59.9327, lon = 10.9115 }
+
+[tur.rutepunkter]
+fra = [59.93438, 10.91209]
+via = [[59.91937, 10.91731], [59.91218, 10.89753], [59.92627, 10.89293]]
+til = [59.93274, 10.88252]

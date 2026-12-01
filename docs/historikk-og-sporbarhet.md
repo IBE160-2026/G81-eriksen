@@ -77,7 +77,7 @@ Hentet fra akseptansekriteriene i `epics.md` (31 stories i listen under; 3.5 er 
 | 1.4 Turnivå og estimert tid | 2, 3 | 6 |
 | 1.5 Byggeskriptet (AR-4) | | (ingen FR/NFR i kriteriene, gjelder AR-4) |
 | 1.6 Turene lastes inn med én kommando | | (ingen FR/NFR i kriteriene) |
-| 1.7 Turdatabasen har 15 turer (18 etter story 6.2, del 1) | 1 | |
+| 1.7 Turdatabasen har 15 turer (24 etter story 6.2, del 2) | 1 | |
 | 1.8 Systemet velger og rangerer turer | 5, 8, 18 | |
 | 1.9 Ola søker og får ett turforslag | 4, 6, 7, 12, 13 | 2, 3, 8 |
 | 1.10 Rute på kart og i tekst | 6 | 4, 7 |
