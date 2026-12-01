@@ -55,6 +55,7 @@ Forventet i alle: axe 0 brudd. Funn får skjerm, WCAG-kriterium eller NFR-ID, al
 | 10 | Meldinger etter navigering får fokus | registrer, logg ut: sjekk `activeElement` | 1 |
 | 11 | `prefers-reduced-motion`, også i kartet | emulert i DevTools; sjekk CSS og kartinnstillinger | 1 |
 | 12 | Landemerker og overskrifter | les tilgjengelighetstreet: `header`, `nav`, én `main`, kart som `region`, h1/h2 per IA-tabellen | 1 |
+| 13 | Kartlenkene på Søk (≥ 1100 px) | bare tastatur: hver prikk nås med Tab, synlig fokusring, Enter setter «Startpunkt» og flytter fokus til nedtrekket; klikk på valgt prikk nullstiller; uten JS laster `?startpunkt=` Søk med valget; mål klikkflate ≥ 24 × 24 px; skjermleser leser «Velg startpunkt <navn>» og kartet som gruppe «Kart over startpunkter» | 1 (tastatur, mål), 2 (skjermleser) |
 
 Andre gamle UU-punkter fra `.logs/hannah-eriksen/issues.md` (Avbryt og feil i sletting, nivåtekster) testes sammen med punktene over.
 
