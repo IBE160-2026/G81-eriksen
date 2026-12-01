@@ -25,7 +25,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 UTDATA = "sokkart.json"
 
 # Fast utsnitt (vest, sør, øst, nord). Sideforholdet er ca. 4:5 etter cos(breddegrad).
-BBOX = (10.43, 59.78, 10.95, 60.10)
+BBOX = (10.41, 59.78, 10.95, 60.115)
 SENTRUM = (10.7502, 59.9115)  # Jernbanetorget
 FORENKLING_VEI = 0.0004  # grader, ca. 40 m
 FORENKLING_VANN = 0.00030
