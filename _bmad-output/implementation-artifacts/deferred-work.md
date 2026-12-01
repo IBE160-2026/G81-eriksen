@@ -1,3 +1,13 @@
+# Utsatt arbeid og åpne punkter
+
+Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; denne oversikten sier hva som er løst, bevisst utsatt og fortsatt åpent.
+
+**Løst:** migreringer er bakoverkompatible (AD-15 punkt 4), `andel_gatt_to_ganger` og festing i segmentender (story 1.7), `startpunktvalg()` bygger fra turene (1.9), dato i endret søk velges fra i dag (`forms.py`), ut.no- og kildelenke på alle turer (PR #108) og at alle nye turer har ut.no-treff (24 turer, PR #110 og #111, `docs/kontroll-turdatabasen.md`), README med installasjon og mappestruktur, ekte MET-kall i produksjon (5.2 og 5.3).
+
+**Bevisst utsatt (se «Bevisst utsatt» i README):** JavaScript-tester (ingen JS-runner; kjerneflyten er kjørt i Chrome, Edge og Firefox), ytelse med mange turer (målt bare for 24), sjeldne grensetilfeller i innlogging, sletting og registrering (2.2 til 2.6), atomisitet i nivåheving og markering av testbrukeren, WFS-sårbarhet i manuell bygging, og produkteieravgjørelser om delt KI-grense og personopplysninger i fritekstfeltet.
+
+**Fortsatt åpent (krever ekte utstyr eller Hannah):** ekte mobil, NVDA, VoiceOver og TalkBack (6.6 del 2), Safari, Chrome på Android og forrige nettleserversjoner (6.8 del 4), README på macOS eller Linux uten utviklingsmiljø, og den manuelle KI-testen med nøkkel (`docs/ki-testplan.md`).
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-appen-er-publisert-pa-vercel.md`
   summary: AD-15 punkt 4 i spinen lover at «forrige publisering blir stående» når byggingen feiler, men `migrate` har da alt endret databasen. Teksten bør si at migreringer må være bakoverkompatible.
   evidence: Byggesteget kjører `migrate` før Vercels `collectstatic`, og `lastinn` kommer etter fra story 1.6. Feiler et senere steg, kjører den gamle koden mot det nye skjemaet. Teksten fantes før story 1.2.

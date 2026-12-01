@@ -15,17 +15,17 @@
 - [x] 2026-11-06 [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md) — bruk egen kontakt-e-post fra .env i User-Agent mot MET (løst 2026-11-15 — forkastet: AD-12 punkt 3 har appnavn og repo-URL uten personlig e-post, som MET-vilkårene godtar; se story 5.2 i epics.md)
 - [x] 2026-11-06 [bmad-ux](995-2026-11-06-17-42-55-bmad-ux.md) — oppdater PRD med «Avvik fra PRD» fra EXPERIENCE.md (mobil i v1, UJ-1 7,2 km vs FR-2, UJ-3, jeg-form, «Logg inn / Lag konto», Historikk-visning, wireframe-referanse §6 m.m.) (løst 2026-11-07 — PRD v1.1, se [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md))
 - [x] 2026-11-06 [bmad-ux](995-2026-11-06-17-42-55-bmad-ux.md) — neste BMAD-steg: bmad-architecture (kartfliser/bibliotek, økt og levetid for turforslag, beregning av høydeprofil, nettleserstøtte) (løst 2026-11-08 — se [bmad-architecture](993-2026-11-08-11-00-48-bmad-architecture.md))
-- [ ] 2026-11-06 [bmad-ux](995-2026-11-06-17-42-55-bmad-ux.md) — mål kontrast for rutelinje, startmarkør og kartfokus mot ekte kartfliser når kartkilde er valgt
+- [x] 2026-11-06 [bmad-ux](995-2026-11-06-17-42-55-bmad-ux.md) — mål kontrast for rutelinje, startmarkør og kartfokus mot ekte kartfliser når kartkilde er valgt (løst 2026-11-26: story 6.5, PR #36, se docs/kartfarger.md)
 - [ ] 2026-11-06 [bmad-ux](995-2026-11-06-17-42-55-bmad-ux.md) — avklar de 42 [ASSUMPTION] i EXPERIENCE.md (plassholdertekster og kontrollvalg) før/under implementering
 - [x] 2026-11-06 [bmad-ux](995-2026-11-06-17-42-55-bmad-ux.md) — rett bmad-ux-instruksen for Excalidraw (index på to tegn gir ugyldige filer over 62 elementer) (løst 2026-11-07 — se [issues-opprydding](994-2026-11-07-15-14-03-issues-opprydding.md))
-- [ ] 2026-11-07 [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md) — bekreft endelig ordlyd for nivåtaktekster (FR-8) og personverntekst (NFR-5) i EXPERIENCE.md › Mikrotekst under implementering
-- [ ] 2026-11-07 [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md) — lag tekster for sperre og turtypepreferanse (FR-19, FR-20)
+- [x] 2026-11-07 [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md) — bekreft endelig ordlyd for nivåtaktekster (FR-8) og personverntekst (NFR-5) i EXPERIENCE.md › Mikrotekst under implementering (løst 2026-11-28: godkjent av Hannah ved 3.3, se story-3-3)
+- [x] 2026-11-07 [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md) — lag tekster for sperre og turtypepreferanse (FR-19, FR-20) (løst 2026-11-28: story 3.3 og 3.5)
 - [x] 2026-11-07 [bmad-prd](996-2026-10-29-19-53-42-bmad-prd.md) — vurder FR-8-ordlyden «låse opp lengre turer» mot SM-C1 og nivåheving på høydemeter (løst 2026-11-07 — valg C, se [issues-opprydding](994-2026-11-07-15-14-03-issues-opprydding.md))
 - [ ] 2026-11-07 [issues-opprydding](994-2026-11-07-15-14-03-issues-opprydding.md) — Excalidraw-rettelsen i `.claude/skills/bmad-ux/` kan overskrives ved BMAD-reinstallasjon/-oppdatering
-- [ ] 2026-11-08 [bmad-architecture](993-2026-11-08-11-00-48-bmad-architecture.md) — registrer Anthropic-konto og sjekk startkreditten; mangler den, bytt til Gemini Flash-Lite via ny KI-variant
+- [x] 2026-11-08 [bmad-architecture](993-2026-11-08-11-00-48-bmad-architecture.md) — registrer Anthropic-konto og sjekk startkreditten; mangler den, bytt til Gemini Flash-Lite via ny KI-variant (løst 2026-11-27: Anthropic-konto og nøkkel finnes; Gemini ikke nødvendig)
 - [x] 2026-11-08 [bmad-architecture](993-2026-11-08-11-00-48-bmad-architecture.md) — neste BMAD-steg: bmad-spec eller bmad-create-epics-and-stories (løst 2026-11-15 — bmad-create-epics-and-stories startet, se [vercel-publisering](988-2026-11-15-13-47-22-vercel-publisering.md))
 - [x] 2026-11-08 [bmad-architecture](993-2026-11-08-11-00-48-bmad-architecture.md) — avgjør format på kurateringslista og testbrukerfila i første turdatabase-story (testbrukerfila: TOML, story 3.4; kurateringslista avgjøres i story 1.5) (løst 2026-11-22: begge i TOML)
-- [ ] 2026-11-08 [readme-forste-del](992-2026-11-08-11-15-46-readme-forste-del.md) — fyll ut «Installasjon og kjøring» i README når koden finnes (AD-12 punkt 6), og oppdater status og mappestruktur
+- [x] 2026-11-08 [readme-forste-del](992-2026-11-08-11-15-46-readme-forste-del.md) — fyll ut «Installasjon og kjøring» i README når koden finnes (AD-12 punkt 6), og oppdater status og mappestruktur (løst 2026-11-28: README, PR #81 og #115)
 - [ ] 2026-11-08 [readme-forste-del](992-2026-11-08-11-15-46-readme-forste-del.md) — test README i et rent miljø før innlevering (under 20 minutter, NFR-1)
 - [x] 2026-11-12 [tilbakemelding-prd](991-2026-11-12-19-49-28-tilbakemelding-prd.md) — oppdater AD-10 i arkitekturen med grense for KI-kall (NFR-8) og sletting av KI-loggen etter 30 dager (NFR-5) (løst 2026-11-12)
 - [x] 2026-11-12 [tilbakemelding-prd](991-2026-11-12-19-49-28-tilbakemelding-prd.md) — avklar opphav til `architecture/technology.md` (beskriver en annen stack enn arkitekturen) og om den skal fjernes (løst 2026-11-12 — referanse fra faglærer, merket i architecture/README.md)
@@ -37,7 +37,7 @@
 - [x] 2026-11-15 [verifiser-technology](989-2026-11-15-13-18-36-verifiser-technology.md) — avgjør om appen skal ha en CSP (H-3) (løst 2026-11-15)
 - [x] 2026-11-15 [verifiser-technology](989-2026-11-15-13-18-36-verifiser-technology.md) — presiser opprettelsen av døgnets `KiForbruk`-rad i storyen for KI-grensen (H-4) (løst 2026-11-15)
 - [x] 2026-11-15 [verifiser-technology](989-2026-11-15-13-18-36-verifiser-technology.md) — avgjør oppførsel når `.env` mangler, i storyen for oppsett (H-5) (løst 2026-11-15)
-- [ ] 2026-11-15 [verifiser-technology](989-2026-11-15-13-18-36-verifiser-technology.md) — sjekk i kartstoryen at Leaflet virker med CSP-en fra spinen, og utvid den med begrunnelse hvis det trengs
+- [x] 2026-11-15 [verifiser-technology](989-2026-11-15-13-18-36-verifiser-technology.md) — sjekk i kartstoryen at Leaflet virker med CSP-en fra spinen, og utvid den med begrunnelse hvis det trengs (løst 2026-11-26: story 1.10, PR #35; CSP i settings.py l.99–104)
 - [x] 2026-11-15 [vercel-publisering](988-2026-11-15-13-47-22-vercel-publisering.md) — opprett Vercel-prosjektet (Hobby) og koble til Neon fra Vercel Marketplace i Frankfurt, med forhåndsvisningsgrener (AD-15) (løst 2026-11-22)
 - [x] 2026-11-15 [vercel-publisering](988-2026-11-15-13-47-22-vercel-publisering.md) — sjekk at forhåndsvisningene på Vercel har innloggingsvern, fordi Neon-grenene er kopier av produksjonsdataene (AD-15 punkt 3) (løst 2026-11-22)
 - [x] 2026-11-15 [vercel-publisering](988-2026-11-15-13-47-22-vercel-publisering.md) — fortsett bmad-create-epics-and-stories fra steg 1 ([C]) på planlegging/epics-og-stories etter at publiseringsendringene er merget (løst 2026-11-15 — steg 1 og 2 godkjent, se [epics-og-stories](987-2026-11-15-14-08-10-epics-og-stories.md))
@@ -49,7 +49,7 @@
 - [x] 2026-11-22 [story-1-1](985-2026-11-22-19-56-19-story-1-1.md) — sett Story 1.1 til `done` i sprint-status når PR-en er merget; neste er Story 1.2 (Vercel og Neon må opprettes i nettleseren) (løst 2026-11-22 — Story 1.1 er done i sprint-status)
 - [ ] 2026-11-22 [story-1-1](985-2026-11-22-19-56-19-story-1-1.md) — med `DEBUG=True` lokalt viser Django engelske feilsider; avklar om README skal forklare det for sensor
 - [x] 2026-11-22 [story-1-2](984-2026-11-22-21-00-56-story-1-2.md) — sett Story 1.2 til `done` når PR #25 er merget, og sjekk produksjonen etter bygging av `main`; neste er Story 1.3 (løst 2026-11-23)
-- [ ] 2026-11-22 [story-1-2](984-2026-11-22-21-00-56-story-1-2.md) — legg inn `ANTHROPIC_API_KEY` hos Vercel (bare produksjon) når nøkkelen finnes
+- [x] 2026-11-22 [story-1-2](984-2026-11-22-21-00-56-story-1-2.md) — legg inn `ANTHROPIC_API_KEY` hos Vercel (bare produksjon) når nøkkelen finnes (løst 2026-11-27: nøkkel satt bare i Production)
 - [x] 2026-11-22 [story-1-2](984-2026-11-22-21-00-56-story-1-2.md) — Neon-grener for forhåndsvisninger blir liggende til forhåndsvisningene slettes (opptil ca. 6 mnd); rydd opp eller kort ned hvor lenge de beholdes hvis gratisplanen blir full (løst 2026-11-26 — grensen på 10 grener ble nådd; 9 preview-grener slettet, se [story-1-9](975-2026-11-26-10-47-55-story-1-9.md))
 - [x] 2026-11-23 [story-1-3](983-2026-11-23-12-49-35-story-1-3.md) — sett Story 1.3 til `done` når PR #26 er merget; neste er Story 1.4 (løst 2026-11-23)
 - [x] 2026-11-23 [story-1-3](983-2026-11-23-12-49-35-story-1-3.md) — sjekk på forhåndsvisningen at `/static/css/tokens.css` og `forbedring.js` gir 200, og les `Cache-Control` (ingen cache-busting) (løst 2026-11-23 — 200 og `max-age=0, must-revalidate`)
@@ -59,8 +59,8 @@
 - [ ] 2026-11-23 [story-1-3](983-2026-11-23-12-49-35-story-1-3.md) — presiser bisetningen om `psycopg[binary]` i spinen AD-15 punkt 1 (kan leses som at `pyproject.toml` mangler den)
 - [x] 2026-11-23 [story-1-4](982-2026-11-23-13-24-33-story-1-4.md) — sett Story 1.4 til `done` når PR #27 er merget; neste er Story 1.5 (løst 2026-11-23 — PR #27 merget)
 - [x] 2026-11-23 [story-1-4](982-2026-11-23-13-24-33-story-1-4.md) — Story 1.5: byggeskriptet lager `Tur` med tuples og `Form(...)`; `Tur.geometry` er bare koordinatene (lon, lat); haversine i `domene.tur` (løst 2026-11-23 — gjort i Story 1.5)
-- [ ] 2026-11-23 [story-1-4](982-2026-11-23-13-24-33-story-1-4.md) — Story 1.6: `lastinn` må fange `KeyError`/`TypeError` i tillegg til `ValueError` fra `fra_geojson_feature` for å stoppe ryddig og atomisk
-- [ ] 2026-11-23 [story-1-4](982-2026-11-23-13-24-33-story-1-4.md) — Story 1.10: `formater_lengde_totalt` tar totallengden; kall `total_lengde_m` først
+- [x] 2026-11-23 [story-1-4](982-2026-11-23-13-24-33-story-1-4.md) — Story 1.6: `lastinn` må fange `KeyError`/`TypeError` i tillegg til `ValueError` fra `fra_geojson_feature` for å stoppe ryddig og atomisk (løst: lastinn.py l.63–69)
+- [x] 2026-11-23 [story-1-4](982-2026-11-23-13-24-33-story-1-4.md) — Story 1.10: `formater_lengde_totalt` tar totallengden; kall `total_lengde_m` først (løst: tekst.py l.342)
 - [x] 2026-11-23 [story-1-5](981-2026-11-23-14-25-38-story-1-5.md) — sett Story 1.5 til `done` når PR #28 er merget; neste er Story 1.6 (`lastinn`) (løst 2026-11-23 — PR #28 merget)
 - [x] 2026-11-23 [story-1-5](981-2026-11-23-14-25-38-story-1-5.md) — Story 1.7: sjekk 25 m / 5 m mot publiserte høydeprofiler (åpen Deferred-rad i spinen), at rundturer går i ring, og om noen tur trenger festing midt på segment / ringsegment / T-kryss (løst 2026-11-25 — 25/5 beholdes, rundturer sjekkes i byggingen, festing i segmentender holdt)
 - [ ] 2026-11-23 [story-1-5](981-2026-11-23-14-25-38-story-1-5.md) — fixturen `hoyder_testturer.json` er knyttet til de omsamplede koordinatene; endres omsampling eller rutepunkter, må den tas opp på nytt og `turer.geojson` bygges på nytt
@@ -68,7 +68,7 @@
 - [x] 2026-11-24 [story-1-6](980-2026-11-24-21-09-41-story-1-6.md) — sjekk byggeloggen til forhåndsvisningen for PR #29: `migrate` og `lastinn` mot Neon Postgres (løst 2026-11-24 — bygget grønt, `lastinn` lastet 3 turer og 2 startpunkter)
 - [x] 2026-11-24 [story-1-6](980-2026-11-24-21-09-41-story-1-6.md) — sett Story 1.6 til `done` når PR #29 er merget, og sjekk produksjonen; neste er Story 1.7 (løst 2026-11-24 — PR #29 merget, 1.6 er `done`, produksjonen er sjekket)
 - [x] 2026-11-24 [story-1-6](980-2026-11-24-21-09-41-story-1-6.md) — Story 1.7: testturene fra 1.5 blir liggende i databasen hvis 1.7 bruker andre ID-er (`lastinn` sletter aldri); behold ID-ene eller velg bevisst hva som skal skje med dem (løst 2026-11-25 — alle tre er med uendret)
-- [ ] 2026-11-24 [story-1-6](980-2026-11-24-21-09-41-story-1-6.md) — Story 1.9: lag startpunktvalget ut fra turene, ikke fra `Startpunkt`-tabellen (deferred-work.md)
+- [x] 2026-11-24 [story-1-6](980-2026-11-24-21-09-41-story-1-6.md) — Story 1.9: lag startpunktvalget ut fra turene, ikke fra `Startpunkt`-tabellen (deferred-work.md) (løst 2026-11-26: story 1.9)
 - [x] 2026-11-24 [story-1-7](979-2026-11-24-21-49-45-story-1-7.md) — fortsett Story 1.7 på `implementering/story-1-7`: svar på de fem åpne spørsmålene i spec-en (testturene, svart tur, unntak for grønn under 2 t, rundturer med stilk, hvem kontrollerer rutelinjene) og lengden; kjør så `bmad-build` med spec-fila (løst 2026-11-25 — 1A 2B 3A 4A 5A, implementert i PR #30)
 - [x] 2026-11-25 [story-1-7](979-2026-11-24-21-49-45-story-1-7.md) — bekreft kontrollen av rutelinjene og avvikene fra kandidatlista (Vettakollen-rundtur, Nøklevann, Grefsenkollen) i PR #30 (løst 2026-11-25 — PR #30 merget)
 - [x] 2026-11-25 [story-1-7](979-2026-11-24-21-49-45-story-1-7.md) — sjekk byggeloggen til forhåndsvisningen for PR #30: `lastinn` skal laste 15 turer mot Neon (løst 2026-11-25 — 15 turer, 6 startpunkter, ingen advarsel)
@@ -80,7 +80,7 @@
 - [x] 2026-11-26 [story-1-8](978-2026-11-26-09-14-18-story-1-8.md) — sett Story 1.8 til `done` når PR #31 er merget, og sjekk produksjonen (forhåndsvisningen er sjekket 2026-11-26: grønn) (løst 2026-11-26 — PR #31 merget, produksjonen er sjekket)
 - [x] 2026-11-26 [correct-course-varighet](977-2026-11-26-09-30-23-correct-course-varighet.md) — merge PR #32 før Story 1.9; neste er `bmad-build` for Story 1.9 (valglista 60–720 min fra `domene/sok.py`) (løst 2026-11-26 — PR #32 merget) (løst 2026-11-26 — PR #34, se [story-1-9](975-2026-11-26-10-47-55-story-1-9.md))
 - [ ] 2026-11-26 [psycopg-smart-app-control](976-2026-11-26-09-36-49-psycopg-smart-app-control.md) — Postgres-sjekken i `tests.web.test_vercel` hoppes over lokalt så lenge Smart App Control er på; byggeloggen på Vercel er kontrollen
-- [ ] 2026-11-26 [psycopg-smart-app-control](976-2026-11-26-09-36-49-psycopg-smart-app-control.md) — neste er `bmad-build` for Story 1.9 (Ola søker og får ett turforslag) på en ny branch fra `main`
+- [x] 2026-11-26 [psycopg-smart-app-control](976-2026-11-26-09-36-49-psycopg-smart-app-control.md) — neste er `bmad-build` for Story 1.9 (Ola søker og får ett turforslag) på en ny branch fra `main` (løst 2026-11-26: story 1.9 done, PR #34)
 - [x] 2026-11-26 [story-1-9](975-2026-11-26-10-47-55-story-1-9.md) — merge PR #34, sett Story 1.9 til `done` og sjekk produksjonen; neste er Story 1.10 (kartet) (løst 2026-11-26 — PR #34 merget, produksjonen er sjekket; 1.10 startet)
 - [x] 2026-11-26 [story-1-9](975-2026-11-26-10-47-55-story-1-9.md) — produkteier godkjenner de foreløpige tekstene merket [ASSUMPTION] fra 1.9 (listet i PR #34) (løst 2026-11-28: godkjent av Hannah)
 - [ ] 2026-11-26 [story-1-9](975-2026-11-26-10-47-55-story-1-9.md) — rydd Neon-preview-grenen etter hver merge (Neon › Branches › «Clean up branches», eller slett gamle forhåndsvisninger i Vercel); Neon Free tillater bare 10 grener
@@ -95,17 +95,17 @@
 - [x] 2026-11-26 [story-1-11](971-2026-11-26-21-12-28-story-1-11.md) — merge PR-en for 1.11, sett 1.11 til `done` og sjekk produksjonen; neste er `bmad-build` for 1.12 (løst 2026-11-26 — PR #37 og #38 merget; 1.12 implementert, se [story-1-12](970-2026-11-26-22-30-00-story-1-12.md))
 - [ ] 2026-11-26 [story-1-11](971-2026-11-26-21-12-28-story-1-11.md) — fragmentbyttet i `forbedring.js` har bare tekstsjekker og Chrome-sjekk (deferred-work.md); vurder Playwright i 6.6
 - [x] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — merge PR #40 (1.12 `done`) og PR #41 (README) (løst 2026-11-27 — begge merget)
-- [ ] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — h1 får ikke fokus ved full sideinnlasting i Tilstandspanelet (UX-DR25), også 1.9 og 1.11; rett for alle paneler samtidig
+- [x] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — h1 får ikke fokus ved full sideinnlasting i Tilstandspanelet (UX-DR25), også 1.9 og 1.11; rett for alle paneler samtidig (løst 2026-11-28: forbedring.js l.141–144, 1eb6a36, bekreftet live)
 - [ ] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — utsatt: dato i endret søk sjekkes ikke mot dagens dato; `foresla_endringer` kjører mange `velg_turer` per visning
 - [x] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — produkteier godkjenner [ASSUMPTION]-tekstene «Prøv 2,5 timer» og «Prøv alle turtyper» (løst 2026-11-28: godkjent av Hannah)
-- [ ] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — Neon har 10 grener; rydd preview-grener (spør Hannah først) før neste PR
+- [x] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — Neon har 10 grener; rydd preview-grener (spør Hannah først) før neste PR (slått sammen med l.86)
 - [x] 2026-11-26 [story-1-12](970-2026-11-26-22-30-00-story-1-12.md) — neste økt starter med story 2.1 (løst 2026-11-27 — se [story-2-1](969-2026-11-27-08-30-00-story-2-1.md))
 - [x] 2026-11-27 [story-2-1](969-2026-11-27-08-30-00-story-2-1.md) — produkteier godkjenner [ASSUMPTION]-tekstene «Jeg foreslår bare grønne turer foreløpig.», «Passordet kan ha høyst 128 tegn» og «Har du allerede konto? Logg inn» (løst 2026-11-28: godkjent av Hannah)
 - [ ] 2026-11-27 [story-2-1](969-2026-11-27-08-30-00-story-2-1.md) — finpuss «Vis passord»-avkrysningsboksen (24 px, står skjevt ved teksten); axe-sjekk ikke kjørt
 - [ ] 2026-11-27 [story-2-1](969-2026-11-27-08-30-00-story-2-1.md) — utsatt: tester for IntegrityError-race og meldingsfokus; meny for innlogget på 500/403-sider (deferred-work.md)
 - [x] 2026-11-27 [story-2-1](969-2026-11-27-08-30-00-story-2-1.md) — merge PR for 2.1, sett 2.1 `done`, sjekk prod; rydd Neon-grener først (spør Hannah) (løst 2026-11-27 — PR #42 merget, prod OK, Neon ryddet; `done` ligger i PR #43, se [story-2-2](968-2026-11-27-08-44-00-story-2-2.md))
 - [x] 2026-11-27 [story-2-2](968-2026-11-27-08-44-00-story-2-2.md) — merge PR for 2.2 og PR #43; sett 2.2 `done`, sjekk prod (migrering `0003` mot Neon) (løst 2026-11-27 — PR #44 merget, prod OK med `0003`; `done` ligger i PR #45, se [story-2-3](967-2026-11-27-09-04-00-story-2-3.md))
-- [ ] 2026-11-27 [story-2-2](968-2026-11-27-08-44-00-story-2-2.md) — rydd Neon-grener igjen når nær 10 (spør først)
+- [x] 2026-11-27 [story-2-2](968-2026-11-27-08-44-00-story-2-2.md) — rydd Neon-grener igjen når nær 10 (spør først) (slått sammen med l.86)
 - [ ] 2026-11-27 [story-2-2](968-2026-11-27-08-44-00-story-2-2.md) — utsatt: admin-innlogging uten forsøksgrense; vekst i `Innloggingsforsok` ved flom; Lag konto uten sperre (deferred-work.md)
 - [x] 2026-11-27 [story-2-3](967-2026-11-27-09-04-00-story-2-3.md) — merge PR for 2.3 og PR #45; sett 2.3 `done`, sjekk prod (migrering `0004` mot Neon) (løst 2026-11-27 — PR #45/#46 merget, prod OK med `0004`; `done` ligger i PR #47, se [story-2-4](966-2026-11-27-09-20-00-story-2-4.md))
 - [x] 2026-11-27 [story-2-3](967-2026-11-27-09-04-00-story-2-3.md) — produkteier godkjenner [ASSUMPTION]-tekstene i registreringsskjemaet (datoer, brukt tid, vanskelighet, fornøydhet, «I dag eller tidligere») (løst 2026-11-28: godkjent av Hannah)
@@ -118,45 +118,46 @@
 - [ ] 2026-11-27 [story-2-5](965-2026-11-27-09-35-00-story-2-5.md) — «Tilbake til turforslaget» etter klikk, utløpt innlogging og ekstern `next` er bare testet i kode, ikke i nettleser
 - [x] 2026-11-27 [story-2-6](964-2026-11-27-09-50-00-story-2-6.md) — merge PR for 2.6 og PR #51; sett 2.6 `done`, sjekk prod; deretter Epic 2-retrospektiv (valgfritt) og story 3.1 (løst 2026-11-27 — PR #51/#53 merget; story 3.1 påbegynt, se [story-3-1](963-2026-11-27-10-08-00-story-3-1.md))
 - [x] 2026-11-27 [story-2-6](964-2026-11-27-09-50-00-story-2-6.md) — produkteier godkjenner [ASSUMPTION]-tekstene «Kontoen din er slettet.», «Slett kontoen», «Avbryt» og «Kontoen ble ikke slettet. Prøv igjen.» (løst 2026-11-28: godkjent av Hannah)
-- [ ] 2026-11-27 [story-2-6](964-2026-11-27-09-50-00-story-2-6.md) — «Avbryt», feil i sletting, axe og 44 px ikke sett i nettleser
+- [x] 2026-11-27 [story-2-6](964-2026-11-27-09-50-00-story-2-6.md) — «Avbryt», feil i sletting, axe og 44 px ikke sett i nettleser (løst 2026-11-28: axe 0 brudd, F1 rettet, F2 bevisst)
 - [x] 2026-11-27 [story-3-1](963-2026-11-27-10-08-00-story-3-1.md) — merge PR for 3.1; sett 3.1 `done`, sjekk prod; deretter story 3.2 (bytt til `vurder_historikk`, mapper fra `turforslag.Registrering`) (løst 2026-11-27 — PR #54 merget; `done` ligger i PR #55, se [story-3-2](962-2026-11-27-11-05-00-story-3-2.md))
-- [ ] 2026-11-27 [story-3-1](963-2026-11-27-10-08-00-story-3-1.md) — valgfritt: Epic 2-retrospektiv før eller under Epic 3
+- [x] 2026-11-27 [story-3-1](963-2026-11-27-10-08-00-story-3-1.md) — valgfritt: Epic 2-retrospektiv før eller under Epic 3 (besluttet 2026-12-01: retrospektiv er valgfritt og gjøres ikke, se sprint-status.yaml)
 - [x] 2026-11-27 [story-3-2](962-2026-11-27-11-05-00-story-3-2.md) — merge PR for 3.2 og PR #55; sett 3.2 `done`, sjekk prod; deretter story 3.3 (løst 2026-11-27 — PR #56 merget; `done` ligger i PR #57, se [story-3-3](961-2026-11-27-12-00-00-story-3-3.md))
-- [ ] 2026-11-27 [story-3-2](962-2026-11-27-11-05-00-story-3-2.md) — søk som innlogget bruker med historikk er bare testet i kode, ikke sett i nettleser
+- [x] 2026-11-27 [story-3-2](962-2026-11-27-11-05-00-story-3-2.md) — søk som innlogget bruker med historikk er bare testet i kode, ikke sett i nettleser (løst 2026-11-28: brukertest)
 - [ ] 2026-11-27 [story-3-2](962-2026-11-27-11-05-00-story-3-2.md) — utsatt: `avgjor_nivaheving` ikke atomisk ved samtidige søk (deferred-work.md)
 - [x] 2026-11-27 [story-3-3](961-2026-11-27-12-00-00-story-3-3.md) — merge PR for 3.3 og PR #57; sett 3.3 `done`, sjekk prod; deretter story 3.4 (løst 2026-11-27 — PR #58 merget; `done` ligger i PR #59, se [story-3-4](960-2026-11-27-13-00-00-story-3-4.md))
 - [x] 2026-11-27 [story-3-3](961-2026-11-27-12-00-00-story-3-3.md) — produkteier godkjenner [ASSUMPTION]-tekstene: nådd nivå, sperre, innlogget uten/med historikk, tittel ved høyere tak (løst 2026-11-28: godkjent av Hannah)
-- [ ] 2026-11-27 [story-3-3](961-2026-11-27-12-00-00-story-3-3.md) — se nivåtekstene og fokus på h1 i nettleser (bare testet i kode)
+- [x] 2026-11-27 [story-3-3](961-2026-11-27-12-00-00-story-3-3.md) — se nivåtekstene og fokus på h1 i nettleser (bare testet i kode) (løst 2026-11-28)
 - [x] 2026-11-27 [story-3-4](960-2026-11-27-13-00-00-story-3-4.md) — merge PR for 3.4 og PR #59; sett 3.4 `done`, sjekk prod (logg inn som testbruker og gjør README-søket); deretter story 3.5 (P2) (løst 2026-11-27 — PR #60 merget; `done` ligger i PR #61, se [story-3-5](959-2026-11-27-14-00-00-story-3-5.md))
 - [ ] 2026-11-27 [story-3-4](960-2026-11-27-13-00-00-story-3-4.md) — utsatt: `lastinn` kan slette en ekte konto med e-posten `testbruker@example.com` (deferred-work.md)
 - [x] 2026-11-27 [anthropic-nokkel](959-2026-11-27-15-47-52-anthropic-nokkel-og-fremdriftsplan.md) — bekreft i Anthropic-konsollen at auto-reload er av (eventuelt utgiftsgrense på workspacet) (løst 2026-11-27 — Hannah bekreftet at auto-reload er av)
-- [ ] 2026-11-27 [anthropic-nokkel](959-2026-11-27-15-47-52-anthropic-nokkel-og-fremdriftsplan.md) — etter merge av 4.5: sjekk KI-begrunnelse i produksjonen og reservemal i forhåndsvisningene
-- [ ] 2026-11-27 [anthropic-nokkel](959-2026-11-27-15-47-52-anthropic-nokkel-og-fremdriftsplan.md) — avtal med 3–5 nybegynnere til brukertesten i 6.7 (ca. 7.–9. des)
-- [ ] 2026-11-27 [story-3-5](959-2026-11-27-14-00-00-story-3-5.md) — merge PR for 3.5 og PR #61; sett 3.5 og epic-3 `done`, sjekk prod (logg inn som testbruker, kjør README-søkene); deretter valgfritt Epic 3-retrospektiv
+- [x] 2026-11-27 [anthropic-nokkel](959-2026-11-27-15-47-52-anthropic-nokkel-og-fremdriftsplan.md) — etter merge av 4.5: sjekk KI-begrunnelse i produksjonen og reservemal i forhåndsvisningene (løst 2026-11-28: brukertest T1, README «Miljøvariablene»)
+- [x] 2026-11-27 [anthropic-nokkel](959-2026-11-27-15-47-52-anthropic-nokkel-og-fremdriftsplan.md) — avtal med 3–5 nybegynnere til brukertesten i 6.7 (ca. 7.–9. des) (løst 2026-11-28)
+- [x] 2026-11-27 [story-3-5](959-2026-11-27-14-00-00-story-3-5.md) — merge PR for 3.5 og PR #61; sett 3.5 og epic-3 `done`, sjekk prod (logg inn som testbruker, kjør README-søkene); deretter valgfritt Epic 3-retrospektiv (løst 2026-11-27: 3.5 og epic 3 done)
 - [x] 2026-11-27 [story-3-5](959-2026-11-27-14-00-00-story-3-5.md) — produkteier godkjenner [ASSUMPTION]-teksten for preferansesetningen (løst 2026-11-28: godkjent av Hannah)
-- [ ] 2026-11-27 [story-3-5](959-2026-11-27-14-00-00-story-3-5.md) — preferansesetningen og README-søket er bare testet i kode, ikke sett i nettleser
+- [x] 2026-11-27 [story-3-5](959-2026-11-27-14-00-00-story-3-5.md) — preferansesetningen og README-søket er bare testet i kode, ikke sett i nettleser (løst 2026-11-28)
 - [x] 2026-11-27 [story-4-1](958-2026-11-27-15-00-00-story-4-1.md) — merge PR for 4.1; sett 4.1 `done`; deretter story 4.2 (løst 2026-11-27 — PR #66 merget; `done` ligger i PR #67, se [story-4-2](957-2026-11-27-16-00-00-story-4-2.md))
-- [ ] 2026-11-27 [story-4-1](958-2026-11-27-15-00-00-story-4-1.md) — før 4.5: sett `ANTHROPIC_API_KEY` i Vercel (bare produksjon) når 4.2–4.4 er på plass; ekte variant aldri prøvd mot ekte API
+- [x] 2026-11-27 [story-4-1](958-2026-11-27-15-00-00-story-4-1.md) — før 4.5: sett `ANTHROPIC_API_KEY` i Vercel (bare produksjon) når 4.2–4.4 er på plass; ekte variant aldri prøvd mot ekte API (løst 2026-11-28)
 - [x] 2026-11-27 [story-4-2](957-2026-11-27-16-00-00-story-4-2.md) — merge PR for 4.2 og PR #67; sett 4.2 `done`; deretter story 4.3 (løst 2026-11-27)
-- [ ] 2026-11-27 [story-4-2](957-2026-11-27-16-00-00-story-4-2.md) — vurder å fange sammensatte tallord («tjueto», «tretimers») i validatoren (4.5 eller senere)
-- [x]- [ ] 2026-11-27 [story-4-3](956-2026-11-27-21-00-00-story-4-3.md) — merge PR for 4.3; sett 4.3 `done`; deretter story 4.4 (løst 2026-11-27)
-- [ ] 2026-11-27 [story-4-4-spec](955-2026-11-27-22-00-00-story-4-4-spec.md) — merge PR #71; implementer 4.4 fra godkjent spec (ready-for-dev)
-- [ ] 2026-11-28 [story-4-4](954-2026-11-28-story-4-4.md) — merge PR for 4.4; sett 4.4 `done`; sjekk at `migrate` kjøres på Vercel/Neon; deretter 4.5 (send request.session til hent_ki)
-- [ ] 2026-11-28 [story-4-5](953-2026-11-28-story-4-5.md) — merge PR for 4.5; kjør docs/ki-testplan.md med nøkkel; produkteier godkjenner setning 3 [ASSUMPTION]; sett 4.5 done (setning 3 godkjent 2026-11-28; resten gjenstår)
+- [x] 2026-11-27 [story-4-2](957-2026-11-27-16-00-00-story-4-2.md) — vurder å fange sammensatte tallord («tjueto», «tretimers») i validatoren (4.5 eller senere) (løst 2026-11-28: ki_validering.py l.52–70, 4.5)
+- [x] 2026-11-27 [story-4-3](956-2026-11-27-21-00-00-story-4-3.md) — merge PR for 4.3; sett 4.3 `done`; deretter story 4.4 (løst 2026-11-27)
+- [x] 2026-11-27 [story-4-4-spec](955-2026-11-27-22-00-00-story-4-4-spec.md) — merge PR #71; implementer 4.4 fra godkjent spec (ready-for-dev) (løst 2026-11-28: PR #72)
+- [x] 2026-11-28 [story-4-4](954-2026-11-28-story-4-4.md) — merge PR for 4.4; sett 4.4 `done`; sjekk at `migrate` kjøres på Vercel/Neon; deretter 4.5 (send request.session til hent_ki) (løst 2026-11-28)
+- [x] 2026-11-28 [story-4-5](953-2026-11-28-story-4-5.md) — merge PR for 4.5; kjør docs/ki-testplan.md med nøkkel; produkteier godkjenner setning 3 [ASSUMPTION]; sett 4.5 done (setning 3 godkjent 2026-11-28; resten gjenstår) (løst: 4.5 er done og setning 3 godkjent; testplanen med nøkkel står i punktet under)
 - [ ] 2026-11-28 [ki-prompt-justering](952-2026-11-28-ki-prompt-justering.md) — kjør testplanen på nytt etter merge, fyll ut tabellene i docs/ki-testplan.md
-- [ ] 2026-11-28 [story-6-7-testplan](951-2026-11-28-story-6-7-testplan.md) — finn 3–5 testere og kjør testen; skriv docs/brukertest-resultat.md og lenke fra README
-- [ ] 2026-11-28 [story-6-8-del-1](950-2026-11-28-11-21-51-story-6-8-del-1.md) — 6.8 del 2–4 (rent miljø, historikk-/hemmelighetssjekk og commit-ID-kontroll, nettlesertest) gjenstår; deferred-work.md
+- [x] 2026-11-28 [story-6-7-testplan](951-2026-11-28-story-6-7-testplan.md) — finn 3–5 testere og kjør testen; skriv docs/brukertest-resultat.md og lenke fra README (løst 2026-11-28)
+- [x] 2026-11-28 [story-6-8-del-1](950-2026-11-28-11-21-51-story-6-8-del-1.md) — 6.8 del 2–4 (rent miljø, historikk-/hemmelighetssjekk og commit-ID-kontroll, nettlesertest) gjenstår; deferred-work.md (slått sammen med punktet for story-6-8-del-4-firefox)
 - [x] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — sjekk rettingene (h1-fokus, Konto 44 px, kartknapper) på publisert side (løst 2026-11-28: h1-fokus og CSS bekreftet live; Konto og kartknapper bare som CSS-regler i publisert fil)
 
-- [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — gjenstår: Lighthouse, topptur-erstattet, punkt 7 og 10; del 2 (ekte mobil, NVDA, VoiceOver/TalkBack, README-søk på mobil)- [ ] 2026-11-28 [story-6-8-del-2](948-2026-11-28-17-10-00-story-6-8-del-2.md) — kjør README på macOS/Linux (2. OS) i rent miljø; 6.8 del 3 og 4 gjenstår
+- [ ] 2026-11-28 [story-6-6](949-2026-11-28-16-30-00-story-6-6-del-1.md) — gjenstår: Lighthouse, topptur-erstattet, punkt 7 og 10; del 2 (ekte mobil, NVDA, VoiceOver/TalkBack, README-søk på mobil)
+- [ ] 2026-11-28 [story-6-8-del-2](948-2026-11-28-17-10-00-story-6-8-del-2.md) — kjør README på macOS/Linux (2. OS) i rent miljø; 6.8 del 3 og 4 gjenstår
 
-- [ ] 2026-11-29 [story-6-8-del-3](947-2026-11-29-story-6-8-del-3.md) — 6.8 del 4 (nettlesermatrise) og 2. OS for README gjenstår; NFR-6 bare indirekte oppfylt (se docs/historikk-og-sporbarhet.md)
+- [x] 2026-11-29 [story-6-8-del-3](947-2026-11-29-story-6-8-del-3.md) — 6.8 del 4 (nettlesermatrise) og 2. OS for README gjenstår; NFR-6 bare indirekte oppfylt (se docs/historikk-og-sporbarhet.md) (slått sammen med punktet for story-6-8-del-4-firefox)
 
-- [ ] 2026-11-29 [story-6-8-del-4](946-2026-11-29-story-6-8-del-4.md) — Firefox, Safari og mobil (docs/nettlesermatrise.md), favicon 404 (F1), siste test-/axe-runde; sjekk at testbrukerens heving er tilbake etter publisering
+- [x] 2026-11-29 [story-6-8-del-4](946-2026-11-29-story-6-8-del-4.md) — Firefox, Safari og mobil (docs/nettlesermatrise.md), favicon 404 (F1), siste test-/axe-runde; sjekk at testbrukerens heving er tilbake etter publisering (slått sammen med punktet for story-6-8-del-4-firefox)
 
-- [ ] 2026-11-29 [story-6-8-del-4-firefox](945-2026-11-29-story-6-8-del-4-firefox.md) — Safari (Mac, iOS) og Chrome Android, forrige nettleserversjoner, siste test-/axe-runde (docs/nettlesermatrise.md)
+- [ ] 2026-11-29 [story-6-8-del-4-firefox](945-2026-11-29-story-6-8-del-4-firefox.md) — Safari (Mac, iOS) og Chrome Android, forrige nettleserversjoner, siste test-/axe-runde (docs/nettlesermatrise.md) Samlet 6.8-rest: Safari (Mac, iOS), Chrome Android, forrige nettleserversjoner, README på macOS/Linux, siste test-/axe-runde på endelig commit; Chrome, Edge og Firefox er gjort (29.11).
 
-- [ ] 2026-11-29 [story-5-1](944-2026-11-29-story-5-1.md) — merge PR for 5.1; sett 5.1 done; 5.2 må avklare hele timer fra MET (deferred-work.md); deretter 5.2
+- [x] 2026-11-29 [story-5-1](944-2026-11-29-story-5-1.md) — merge PR for 5.1; sett 5.1 done; 5.2 må avklare hele timer fra MET (deferred-work.md); deretter 5.2 (løst 2026-11-29: 5.1 og 5.2 done)
 
 - [x] 2026-11-29 [story-5-2](943-2026-11-29-story-5-2.md) — merge status/story-5-1-done og PR for 5.2; sjekk preview-bygget (migrate på Postgres); ekte MET-kall ikke prøvd; sett 5.2 done; deretter 5.3 (løst 2026-11-29: migrasjon 0002 kjørt i produksjon, README-søket gir Nøklevann rundt først, 5.2 done; ekte MET-kall gjenstår i deferred-work.md; neste er 5.3)
 
@@ -177,8 +178,8 @@
 - [ ] 2026-11-30 [ut-no-lenker](936-2026-11-30-ut-no-lenker.md) — produkteier godkjenner teksten «Se rutedataene hos Kartverket» ([ASSUMPTION]); avgjør om Dælivann (ut.no 1111493523) skal legges inn; story 6.2: nye turer MÅ stemme med ut.no; sjekk produksjon etter merge
 
 - [ ] 2026-11-30 [sok-kart](935-2026-11-30-sok-kart.md) — produkteier godkjenner krediteringsteksten «Kart: © OpenStreetMap contributors» ([ASSUMPTION]); Søk-siden er ca. 100 kB (inline SVG, skjult under 1100 px); sjekk produksjon etter merge; ev. gjør kartet klikkbart senere
-- [ ] 2026-11-30 [story-6-2-del-1](934-2026-12-01-story-6-2-del-1.md) — Hannah sjekker Lutvann-koordinaten og rutene mot kart/ut.no i PR-en; push + PR (ikke pushet); README-søk sjekkes i prod etter publisering; tur 19–30 gjenstår (hver må ha ut.no-treff)
-- [ ] 2026-12-01 [story-6-2-del-2](933-2026-12-01-story-6-2-del-2.md) — Hannah sjekker koordinater (Vestmarksetra, Ellingsrud, Lutvann) og ruter mot kart/ut.no i PR; push + PR (ikke pushet); README-søk i prod; tur 25–30 gjenstår (få bygbare ut.no-turer)
+- [ ] 2026-11-30 [story-6-2-del-1](934-2026-12-01-story-6-2-del-1.md) — Hannah sjekker Lutvann-koordinaten og rutene mot kart/ut.no (PR #110 merget); README-søket ble sjekket i prod 2026-12-01 (første søk etter redeploy)
+- [ ] 2026-12-01 [story-6-2-del-2](933-2026-12-01-story-6-2-del-2.md) — Hannah sjekker koordinatene for Vestmarksetra og Ellingsrud og rutene mot kart/ut.no (PR #111 merget); tur 25–30 er bevisst ikke laget (6.2 stoppet på 24)
 - [ ] 2026-12-01 [sok-kartklikk](932-2026-12-01-sok-kartklikk.md) — Hannah ser kartet ≥ 1100 px (klikkflate, valgt-stil, fokusring, mulig dobbel ring) og godkjenner DESIGN/EXPERIENCE-endringen; push + PR (ikke pushet)
 - [ ] 2026-12-01 [registrer-frem-i-tid](931-2026-12-01-registrer-frem-i-tid.md) — Hannah godkjenner teksten «Du kan bare registrere turer du har gått…» og hintet ([ASSUMPTION]); push + PR (ikke pushet); alternativ B (planlagte turer) ikke gjort
 - [ ] 2026-12-01 [f1-ingen-tur-forslag](930-2026-12-01-f1-ingen-tur-forslag.md) — Hannah godkjenner tekstene «Prøv fra <sted>»/«Prøv <turtype> (<tid>)» og ser panelet for F1-søket; push + PR (ikke pushet); nivåtak-panelet viser fortsatt ingen forslag (utsatt)

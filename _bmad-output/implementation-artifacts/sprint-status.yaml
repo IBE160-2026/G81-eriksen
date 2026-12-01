@@ -29,13 +29,13 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-22-2026 19:23
-last_updated: 11-30-2026 23:00
+last_updated: 12-01-2026 14:00
 project: G81-eriksen
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
-  epic-1: in-progress
+  epic-1: done
   1-1-appen-starter-lokalt-etter-readme: done
   1-2-appen-er-publisert-på-vercel: done
   1-3-siden-har-et-rolig-og-tilgjengelig-grunnoppsett: done
@@ -85,7 +85,7 @@ development_status:
 
   epic-6: in-progress
   6-1-p2-turforslaget-viser-en-turillustrasjon: done
-  6-2-p2-turdatabasen-får-tur-16-30: in-progress
+  6-2-p2-turdatabasen-får-tur-16-30: done # stoppet på 24 av 30 turer (arbeidet kan stoppe ved et hvilket som helst antall); hver ny tur har ut.no-treff, se docs/kontroll-turdatabasen.md
   6-3-p2-siden-følger-mørk-modus-på-enheten: done
   6-4-p2-historikken-viser-fremgangen-mot-neste-nivå: done
   6-5-kartfargene-er-målt-mot-ekte-kartfliser: done
