@@ -115,7 +115,7 @@ Målt 2026-11-30 (ut.no-linja lest fra kartet, andel av linja innen 30 m av den 
 | `ellingsrud-mariholtet` | [116809](https://ut.no/turforslag/116809) | 100 / 100 % | 4,76 / 4,73 km | 90/56 |
 | `ellingsrud-prekestol` | [1112261690](https://ut.no/turforslag/1112261690) | 100 / 100 % | 7,39 / 7,32 km | 233/254 |
 
-Ikke tatt med: Sæteren Gård (1112157278 og 115932, nesten samme rute), Skar (bare én bygbar tur: Tømtehyttene har 120 m hull), Alna (115571, start 1,07 km fra Grorud stasjon) og Haukåsen (117052387, 36 m hull). Startpunktene `vestmarksetra` og `ellingsrud` er valgt fra rutenoder og ikke sjekket mot Kartverkets kart; Hannah bekrefter dem og rutene mot kart og ut.no i PR-en. Vestmarksetra ligger ca. 220 m innenfor vestkanten av kartutsnittet på Søk (`BBOX`), så `sokkart.json` er ikke regenerert; de to rundturene går delvis utenfor utsnittet, men bare startpunktene tegnes.
+Ikke tatt med: Sæteren Gård (1112157278 og 115932, nesten samme rute), Skar (bare én bygbar tur: Tømtehyttene har 120 m hull), Alna (115571, start 1,07 km fra Grorud stasjon) og Haukåsen (117052387, 36 m hull). Startpunktene `vestmarksetra` og `ellingsrud` er valgt fra rutenoder og ikke sjekket mot Kartverkets kart; Hannah bekrefter dem og rutene mot kart og ut.no i PR-en. Vestmarksetra lå først bare ca. 220 m innenfor vestkanten av kartutsnittet på Søk, så utsnittet (`BBOX` i `skript/bygg_sokkart.py`) er utvidet vestover (fra 10.43 til 10.41 °Ø) og nordover (til 60.115 °N, for å holde sideforholdet) og `sokkart.json` er bygd på nytt; de to rundturene går delvis utenfor utsnittet, men bare startpunktene tegnes.
 
 ## Kilder
 
