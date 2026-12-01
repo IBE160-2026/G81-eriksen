@@ -180,3 +180,4 @@
 - [ ] 2026-11-30 [story-6-2-del-1](934-2026-12-01-story-6-2-del-1.md) — Hannah sjekker Lutvann-koordinaten og rutene mot kart/ut.no i PR-en; push + PR (ikke pushet); README-søk sjekkes i prod etter publisering; tur 19–30 gjenstår (hver må ha ut.no-treff)
 - [ ] 2026-12-01 [story-6-2-del-2](933-2026-12-01-story-6-2-del-2.md) — Hannah sjekker koordinater (Vestmarksetra, Ellingsrud, Lutvann) og ruter mot kart/ut.no i PR; push + PR (ikke pushet); README-søk i prod; tur 25–30 gjenstår (få bygbare ut.no-turer)
 - [ ] 2026-12-01 [sok-kartklikk](932-2026-12-01-sok-kartklikk.md) — Hannah ser kartet ≥ 1100 px (klikkflate, valgt-stil, fokusring, mulig dobbel ring) og godkjenner DESIGN/EXPERIENCE-endringen; push + PR (ikke pushet)
+- [ ] 2026-12-01 [registrer-frem-i-tid](931-2026-12-01-registrer-frem-i-tid.md) — Hannah godkjenner teksten «Du kan bare registrere turer du har gått…» og hintet ([ASSUMPTION]); push + PR (ikke pushet); alternativ B (planlagte turer) ikke gjort

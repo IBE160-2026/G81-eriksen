@@ -16,8 +16,8 @@
       {% csrf_token %}
       <input type="hidden" name="token" value="{{ token }}">
 
-      {# Godkjent 2026-11-28, Mikrotekst («Registreringsskjema»): «I dag eller tidligere» er godkjent (wireframe) #}
-      {% include "turforslag/_tekstfelt.html" with felt=skjema.dato verdi=skjema.dato_verdi type="date" etikett="Dato" autocomplete="off" max=i_dag.isoformat hint="I dag eller tidligere" %}
+      {# Godkjent 2026-11-28, Mikrotekst («Registreringsskjema»): hintet «I dag eller tidligere» var godkjent (wireframe); utvidet 2026-12-01 etter brukertest F2 ([ASSUMPTION]) #}
+      {% include "turforslag/_tekstfelt.html" with felt=skjema.dato verdi=skjema.dato_verdi type="date" etikett="Dato" autocomplete="off" max=i_dag.isoformat hint="Bare turer du har gått: i dag eller tidligere" %}
 
       <fieldset class="skjemafelt{% if skjema.tid_feil %} skjemafelt-feil{% endif %}"{% if skjema.tid_feil %} aria-describedby="brukt-tid-feil brukt-tid-hint"{% else %} aria-describedby="brukt-tid-hint"{% endif %}>
         <legend class="label">Brukt tid</legend>

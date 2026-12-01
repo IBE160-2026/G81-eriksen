@@ -215,7 +215,10 @@ class LagKontoForm(forms.Form):  # FR-14, AR-9
 
 # Registrer gjennomført tur (FR-16). Tekstene er fra EXPERIENCE.md › Mikrotekst.
 FEIL_REG_DATO = "Velg datoen du gikk turen"  # godkjent 2026-11-28, Mikrotekst
-FEIL_REG_DATO_FREMTID = "Datoen kan ikke være frem i tid"  # godkjent 2026-11-28, Mikrotekst
+# [ASSUMPTION] 2026-12-01 (brukertest F2), Mikrotekst:
+FEIL_REG_DATO_FREMTID = (
+    "Du kan bare registrere turer du har gått. Velg i dag eller en tidligere dato."
+)
 FEIL_REG_TID = "Brukt tid må være mellom 10 minutter og 24 timer"  # godkjent 2026-11-28, Mikrotekst
 FEIL_REG_VANSKELIGHET = "Velg hvor vanskelig turen føltes"  # godkjent 2026-11-28, Mikrotekst
 FEIL_REG_FORNOYDHET = "Velg hvor fornøyd du var"  # godkjent 2026-11-28, Mikrotekst
