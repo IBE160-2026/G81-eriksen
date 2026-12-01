@@ -8,7 +8,8 @@
 
 **Gruppemedlemmer:**
 - Hannah Eriksen - [DIN INFO: student-ID/e-post]
-- [MANGLER KILDE: Bård Pettersen står med 6 commits i git (oppstart, sesjonslogg-skill og skriftlige tilbakemeldinger). Er han gruppemedlem, eller faglærer/veileder? Rollen står ikke i repoet. Avklar før innlevering.]
+
+(Bård Pettersen står med 6 commits i git, men er faglærer og ikke gruppemedlem: han la inn oppsettet av repoet, sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.)
 
 **Dato:** 01.12.2026 (utkast)
 
@@ -24,7 +25,7 @@ Hovedmålet var å vise at KI kan brukes til å tolke et ønske og forklare et f
 
 ### 2.2 Arbeidsmetodikk
 
-Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 71 sesjonslogger pluss `issues.md`), og i git står Hannah Eriksen for 471 av 477 commits (352 under ett navn og 119 under en annen git-identitet, som er GitHubs merge-commits av hennes egne PR-er). Seks commits er skrevet av Bård Pettersen. Rollefordeling, møter og samarbeidsverktøy utenom Git og GitHub har ingen kilde i repoet `[MANGLER KILDE: samarbeid med andre, hvis noe]`.
+Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 71 sesjonslogger pluss `issues.md`), og i git står Hannah Eriksen for 471 av 477 commits (352 under ett navn og 119 under en annen git-identitet, som er GitHubs merge-commits av hennes egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen: oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD. Rollefordeling, møter og samarbeidsverktøy utenom Git og GitHub har ingen kilde i repoet `[MANGLER KILDE: samarbeid med andre, hvis noe]`.
 
 Arbeidet fulgte BMAD-metoden og et fast mønster, slik det står i sesjonsloggene og i `CLAUDE.md`:
 - **Plan før kode.** Hver story fikk en spec (`_bmad-output/implementation-artifacts/spec-*.md`) med akseptkriterier, «Never»-regler og åpne spørsmål. Hannah godkjente spec og svarte på åpne spørsmål før noe ble implementert.
