@@ -899,14 +899,27 @@ class EndringsforslagTest(TestCase):
         svar = self.client.get(adresse)
         sok_id = adresse.split("/")[2]
         self.assertNotContains(svar, "Prøv 3,5 timer")
-        self.assertContains(svar, "Velg startpunkt")
-        self.assertContains(svar, "Prøv marka")
+        self.assertNotContains(svar, "Velg startpunkt")
         tekst = tekster(svar)
-        self.assertLess(tekst.index("| Velg startpunkt |"), tekst.index("| Prøv marka |"))
-        lenke = f"/?sok={sok_id}&amp;fokus=startpunkt"
-        self.assertContains(
-            svar, f'<a class="handlingslenke" href="{lenke}">Velg startpunkt</a>', html=True
-        )
+        self.assertRegex(tekst, r"\| Prøv fra [^|]+ \|")
+        self.assertRegex(tekst, r"\| Prøv marka \(\d[^|]*\) \|")
+        self.assertLess(tekst.index("| Prøv fra "), tekst.index("| Prøv marka ("))
+        self.assertContains(svar, 'name="felt" value="startpunkt"')
+        self.assertContains(svar, f'action="/forslag/{sok_id}/endre/"')
+
+    def test_trykk_startpunktforslag(self, _):  # F1, FR-8
+        adresse = self.sok("180", turtype="utsikt", startpunkt="brate")
+        html = self.client.get(adresse).content.decode()
+        startpunkt = re.search(
+            r'name="felt" value="startpunkt">\s*<input type="hidden" name="verdi" value="([^"]+)"',
+            html,
+        ).group(1)
+        svar = self.endre(adresse, "startpunkt", startpunkt)
+        self.assertEqual(svar.status_code, 302)
+        sok = self.tilstand(svar["Location"])["sok"]
+        self.assertEqual(sok["startpunkt_id"], startpunkt)
+        self.assertEqual(sok["turtype"], "utsikt")
+        self.assertEqual(sok["varighet_min"], 180)
 
     def test_uten_forslag_bare_endre_sok(self, _):  # FR-8
         Tur.objects.all().delete()

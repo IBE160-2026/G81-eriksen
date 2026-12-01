@@ -29,6 +29,7 @@ from domene.okt import (
 from domene.sok import Sok
 from domene.tur import Tur, Turniva
 from domene.utvalg import (
+    FELT_STARTPUNKT,
     FELT_TURTYPE,
     FELT_VARIGHET,
     NIVATAK_UTEN_HISTORIKK,
@@ -179,16 +180,18 @@ def endre_sok(
     tilstand: Soketilstand, felt: str, verdi: str, bruker=None, okt=None
 ) -> Soketilstand | None:  # FR-8, FR-11
     """Kjører søket på nytt med én endring. Feltet og verdien må være et av forslagene som
-    gjelder tilstanden akkurat nå, ellers gis `None`. «Velg startpunkt» er en lenke og kan
-    ikke kjøres her. Ønsket beholdes og gir et nytt kall A (FR-11)."""
+    gjelder tilstanden akkurat nå, ellers gis `None`. Ønsket beholdes og gir et nytt kall A
+    (FR-11)."""
     for forslag in _endringsforslag(tilstand):
-        if forslag.er_lenke or (forslag.felt, forslag.verdi) != (felt, verdi):
+        if (forslag.felt, forslag.verdi) != (felt, verdi):
             continue
         if felt == FELT_VARIGHET:
             sok = replace(tilstand.sok, varighet_min=int(verdi))
+        elif felt == FELT_STARTPUNKT:
+            sok = replace(tilstand.sok, startpunkt_id=verdi or None)
         elif felt == FELT_TURTYPE:
             sok = replace(tilstand.sok, turtype=verdi or None)
-        else:  # pragma: no cover - bare startpunkt, som er en lenke
+        else:  # pragma: no cover - ukjent felt gir aldri et forslag
             continue
         return utfor_sok(sok, bruker, tilstand.onske, okt)
     return None

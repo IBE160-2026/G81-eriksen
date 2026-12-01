@@ -179,16 +179,12 @@ FELT_TURTYPE = "turtype"
 @dataclass(frozen=True)
 class Endringsforslag:  # FR-8, UX-DR17
     """Ett forslag til endring av søket. `verdi` er den nye verdien som tekst: minutter for
-    varighet, turtypen for turtype (tom betyr «alle turtyper»). «Velg startpunkt» har tom
-    verdi og er en lenke til skjemaet, ikke en endring som kjøres direkte."""
+    varighet, startpunkt-id for startpunkt (tom betyr «alle startpunkt»), turtypen for turtype
+    (tom betyr «alle turtyper»). Alle forslag kjøres direkte som POST."""
 
     felt: str
     verdi: str
     etikett: str
-
-    @property
-    def er_lenke(self) -> bool:
-        return self.felt == FELT_STARTPUNKT
 
 
 def _gir_treff(
@@ -217,7 +213,7 @@ def foresla_endringer(
     Et forslag tas bare med når det endrede søket gir `TREFF`, og ved «alle vist» også minst
     én tur som ikke står i `tidligere_treff`. `velg_turer` er uendret.
     """
-    from domene.tekst import formater_turtype, formater_varighet_timer
+    from domene.tekst import formater_brukt_tid, formater_turtype, formater_varighet_timer
 
     turer = tuple(turer)
     nivatak = Turniva(nivatak)
@@ -225,6 +221,15 @@ def foresla_endringer(
 
     def gir_treff(endret: Sok) -> bool:
         return _gir_treff(endret, turer, nivatak, tidligere)
+
+    per_id = {tur.id: tur for tur in turer}
+
+    def overste_tur(endret: Sok) -> Tur | None:
+        """Øverst rangerte nye tur når det endrede søket gir `TREFF`, ellers `None`."""
+        utvalg = velg_turer(endret, turer, nivatak)
+        if utvalg.status != Status.TREFF:
+            return None
+        return next((per_id[i] for i in utvalg.rangerte_tur_ider if i not in tidligere), None)
 
     forslag: list[Endringsforslag] = []
 
@@ -238,15 +243,26 @@ def foresla_endringer(
 
     if sok.startpunkt_id is not None:
         startpunkter = {tur.startpunkt_id for tur in turer} - {sok.startpunkt_id}
-        kandidater = [None, *sorted(startpunkter)]
-        if any(gir_treff(replace(sok, startpunkt_id=kandidat)) for kandidat in kandidater):
-            forslag.append(Endringsforslag(FELT_STARTPUNKT, "", "Velg startpunkt"))
+        for kandidat in (None, *sorted(startpunkter)):
+            toppur = overste_tur(replace(sok, startpunkt_id=kandidat))
+            if toppur is None:
+                continue
+            if kandidat is None and toppur.startpunkt_id == sok.startpunkt_id:
+                break  # «alle» gir bare turen på det valgte startpunktet: ingen nytt forslag
+            if toppur.startpunkt_navn:
+                etikett = f"Prøv fra {toppur.startpunkt_navn}"
+                forslag.append(Endringsforslag(FELT_STARTPUNKT, toppur.startpunkt_id, etikett))
+            else:
+                forslag.append(Endringsforslag(FELT_STARTPUNKT, "", "Prøv uten startpunkt"))
+            break
 
     if sok.turtype is not None:
         for turtype in (t for t in TURTYPER if t != sok.turtype):
-            if gir_treff(replace(sok, turtype=turtype)):
-                etikett = f"Prøv {formater_turtype(turtype).lower()}"
-                forslag.append(Endringsforslag(FELT_TURTYPE, turtype, etikett))
+            toppur = overste_tur(replace(sok, turtype=turtype))
+            if toppur is not None:
+                navn = formater_turtype(turtype).lower()
+                tid = formater_brukt_tid(toppur.estimert_tid_min)
+                forslag.append(Endringsforslag(FELT_TURTYPE, turtype, f"Prøv {navn} ({tid})"))
                 break
         else:
             if gir_treff(replace(sok, turtype=None)):
