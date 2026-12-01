@@ -69,7 +69,7 @@ class SkjemaTest(RegistreringTestBase):
         self.assertContains(svar, 'type="date"')
         self.assertContains(svar, 'value="2026-11-27"')
         self.assertContains(svar, 'max="2026-11-27"')
-        self.assertContains(svar, "I dag eller tidligere")
+        self.assertContains(svar, "Bare turer du har gått: i dag eller tidligere")
         self.assertContains(svar, "<legend", count=3)
         self.assertContains(svar, 'inputmode="numeric"', count=2)
         self.assertContains(svar, "10 min–24 t")
@@ -163,7 +163,11 @@ class LagringTest(RegistreringTestBase):
 
     def test_ugyldige_verdier(self):  # FR-16
         self.assert_feil("Velg datoen du gikk turen", "dato", dato="i går")
-        self.assert_feil("Datoen kan ikke være frem i tid", "dato", dato="2026-11-28")
+        self.assert_feil(
+            "Du kan bare registrere turer du har gått. Velg i dag eller en tidligere dato.",
+            "dato",
+            dato="2026-11-28",
+        )
         for dato in ("20261107", "2026-W45-5", "0001-01-01", "1899-12-31", "2026-1-7"):
             with self.subTest(dato=dato):
                 self.assert_feil("Velg datoen du gikk turen", "dato", dato=dato)

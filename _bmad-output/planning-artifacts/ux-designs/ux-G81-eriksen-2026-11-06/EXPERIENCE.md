@@ -165,9 +165,9 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | E-posten finnes fra før | «Kunne ikke lage konto – prøv å logge inn» | PRD-budskap (FR-14) |
 | Feil i kontofelt | «Skriv inn e-postadressen din», «E-postadressen må ha med @, for eksempel ola@eksempel.no», «Passordet må ha minst 8 tegn» | [ASSUMPTION] |
 | Innlogging utløpt | Tas ut av v1 (story 2.5): systemet skiller ikke utløpt innlogging fra «aldri innlogget», så brukeren får vanlig Logg inn (eller «Logg inn for å registrere») uten egen melding. | Avgjort |
-| Registreringsskjema | «Alle fire felt er påkrevd.», «I dag eller tidligere», «10 min–24 t» | Godkjent (wireframe) |
+| Registreringsskjema | «Alle fire felt er påkrevd.», «Bare turer du har gått: i dag eller tidligere» (var «I dag eller tidligere», utvidet 2026-12-01 etter F2), «10 min–24 t» | Godkjent (wireframe), hintet [ASSUMPTION] |
 | Fornøydhet, forklaring | «1 = ikke fornøyd, 5 = svært fornøyd» | [ASSUMPTION] |
-| Feil ved registrering | «Velg datoen du gikk turen», «Datoen kan ikke være frem i tid», «Brukt tid må være mellom 10 minutter og 24 timer», «Velg hvor vanskelig turen føltes», «Velg hvor fornøyd du var» | [ASSUMPTION] |
+| Feil ved registrering | «Velg datoen du gikk turen», «Du kan bare registrere turer du har gått. Velg i dag eller en tidligere dato.», «Brukt tid må være mellom 10 minutter og 24 timer», «Velg hvor vanskelig turen føltes», «Velg hvor fornøyd du var» | [ASSUMPTION] |
 | Registreringsknapper | «Registrer gjennomført tur», «Avbryt» | «Registrer gjennomført tur»: PRD. «Avbryt»: [ASSUMPTION] |
 | Etter registrering | «Turen er registrert i historikken din.» (tittel i Melding (suksess), uten brødtekst) | Godkjent (mock) |
 | Historikk, handlinger | «Åpne som turforslag», «Registrer gjennomført tur» | PRD |
