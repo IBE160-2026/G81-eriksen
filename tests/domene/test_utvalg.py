@@ -433,19 +433,37 @@ class ForeslaEndringerTest(unittest.TestCase):
         self.assertEqual([f.felt for f in forslag], ["turtype"])
 
     def test_startpunkt_bare_naar_valgt_og_annet_gir_treff(self):
-        turer = [lag_tur(id="a", startpunkt_id="x")]
+        turer = [lag_tur(id="a", startpunkt_id="x", startpunkt_navn="Xdalen")]
         forslag = self.forslag(turer, sok(180, startpunkt_id="z"))
-        self.assertEqual([f.etikett for f in forslag], ["Velg startpunkt"])
+        self.assertEqual(forslag, (Endringsforslag("startpunkt", "x", "Prøv fra Xdalen"),))
         self.assertNotIn("startpunkt", [f.felt for f in self.forslag(turer, sok(180))])
         self.assertEqual(self.forslag([], sok(180, startpunkt_id="z")), ())
+
+    def test_startpunkt_er_den_overste_turen_uten_startpunkt(self):  # F1
+        turer = [
+            lag_tur(id="a", startpunkt_id="x", startpunkt_navn="Xdalen", estimert_tid_min=60),
+            lag_tur(id="b", startpunkt_id="y", startpunkt_navn="Ydalen", estimert_tid_min=170),
+        ]
+        forslag = self.forslag(turer, sok(180, startpunkt_id="z"))
+        self.assertEqual(forslag, (Endringsforslag("startpunkt", "y", "Prøv fra Ydalen"),))
+
+    def test_startpunkt_faller_tilbake_paa_forste_startpunkt_etter_id(self):  # F1
+        # «Alle» gir treff bare på turen i det valgte startpunktet, som ikke er ny.
+        turer = [lag_tur(id="a", startpunkt_id="x", startpunkt_navn="Xdalen")]
+        self.assertEqual(self.forslag(turer, sok(180, startpunkt_id="x"), ("a",)), ())
+
+    def test_prov_uten_startpunkt_naar_stedet_mangler_navn(self):  # F1
+        turer = [lag_tur(id="a", startpunkt_id="x", startpunkt_navn="")]
+        forslag = self.forslag(turer, sok(180, startpunkt_id="z"))
+        self.assertEqual(forslag, (Endringsforslag("startpunkt", "", "Prøv uten startpunkt"),))
 
     def test_turtype_foerste_i_rekkefolgen(self):
         turer = [lag_tur(id="a", turtyper=("topptur",)), lag_tur(id="b", turtyper=("utsikt",))]
         forslag = self.forslag(turer, sok(180, turtype="marka"))
-        self.assertEqual(forslag, (Endringsforslag("turtype", "utsikt", "Prøv utsikt"),))
-        turer = [lag_tur(id="a", turtyper=("marka",))]
+        self.assertEqual(forslag, (Endringsforslag("turtype", "utsikt", "Prøv utsikt (2 t)"),))
+        turer = [lag_tur(id="a", turtyper=("marka",), estimert_tid_min=80)]
         forslag = self.forslag(turer, sok(180, turtype="topptur"))
-        self.assertEqual(forslag, (Endringsforslag("turtype", "marka", "Prøv marka"),))
+        self.assertEqual(forslag, (Endringsforslag("turtype", "marka", "Prøv marka (1 t 20 min)"),))
 
     def test_alle_turtyper_som_reserve(self):  # FR-8
         # Turen har ingen turtype, så bare søk uten turtype gir treff.
@@ -474,8 +492,8 @@ class ForeslaEndringerTest(unittest.TestCase):
             [(f.felt, f.verdi, f.etikett) for f in forslag],
             [
                 ("varighet", "90", "Prøv 1,5 timer"),
-                ("startpunkt", "", "Velg startpunkt"),
-                ("turtype", "marka", "Prøv marka"),
+                ("startpunkt", "y", "Prøv fra Sørkedalen"),
+                ("turtype", "marka", "Prøv marka (1 t)"),
             ],
         )
 
