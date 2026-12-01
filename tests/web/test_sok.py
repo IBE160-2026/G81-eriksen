@@ -114,6 +114,17 @@ class SokTest(TestCase):
         self.assertContains(svar, "Jeg har foreløpig bare turer i Oslo-området.")
         self.assertEqual(skjema.med_autofocus(), [])
 
+    def test_startpunkt_fra_url_velger_i_nedtrekket(self, _):  # FR-4 (kartklikk uten JS)
+        valg = les(self.client.get("/?startpunkt=asen")).selects["startpunkt"]["valg"]
+        self.assertEqual([v["verdi"] for v in valg if v["valgt"]], ["asen"])
+
+    def test_ukjent_startpunkt_i_url_ignoreres(self, _):  # FR-4
+        svar = self.client.get("/?startpunkt=xyz")
+        self.assertEqual(svar.status_code, 200)
+        valg = les(svar).selects["startpunkt"]["valg"]
+        self.assertEqual([v["verdi"] for v in valg if v["valgt"]], [""])
+        self.assertNotContains(svar, "feil")
+
     def test_feltene_star_i_rekkefolgen_fra_design(self, _):  # DESIGN.md › Søk
         innhold = self.client.get("/").content.decode()
         plasser = [

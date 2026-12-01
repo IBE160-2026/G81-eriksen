@@ -193,17 +193,49 @@ class SokKartTest(TestCase):
         self.assertIn("sok-kart-vann", svg)
         self.assertIn("sok-kart-vei", svg)
 
-    def test_svg_er_pynt_uten_title_style_farger_lenker_og_skript(self):  # AR-17, FR-6
+    def test_svg_er_interaktivt_kart_uten_title_style_farger_og_skript(self):  # AR-17, FR-6
         lagre_testturer()
         html, kart, svg = self.kart()
-        self.assertIn('aria-hidden="true"', svg)
+        self.assertIn('role="group"', svg)
+        self.assertIn('aria-label="Kart over startpunkter"', svg)
         self.assertIn('focusable="false"', svg)
-        for forbudt in ("<title", "style=", "#", "rgb", "hsl", "<a ", "href", "<script", "<image"):
+        self.assertNotIn("aria-hidden", svg)
+        for forbudt in ("<title", "style=", "#b", "rgb", "hsl", "<script", "<image", "onclick"):
             self.assertNotIn(forbudt, svg)
         self.assertNotIn("style=", html)
         self.assertEqual(figurer(html), [])
         self.assertEqual(SVG.findall(html), [])  # ingen Turillustrasjon på Søk
         self.assertNotIn("sok-pynt", html)
+
+    def test_hver_prikk_er_en_lenke_med_aria_label(self):  # FR-4
+        lagre_testturer()
+        _, _, svg = self.kart()
+        lenker = re.findall(r"<a [^>]*>", svg)
+        self.assertEqual(len(lenker), 3)
+        self.assertEqual(svg.count("</a>"), 3)
+        for lenke in lenker:
+            self.assertRegex(lenke, r'href="\?startpunkt=[^"#]+#startpunkt"')
+            self.assertRegex(lenke, r'aria-label="Velg startpunkt [^"]+"')
+            self.assertNotIn("aria-current", lenke)
+        self.assertIn('aria-label="Velg startpunkt Åsen"', svg)
+
+    def test_valgt_startpunkt_merkes_og_nullstilles_ved_nytt_klikk(self):  # FR-4
+        lagre_testturer()
+        html = self.client.get("/?startpunkt=brate").content.decode()
+        (svg,) = re.findall(r"<svg viewBox.*?</svg>", html, re.DOTALL)
+        valgt = [lenke for lenke in re.findall(r"<a [^>]*>", svg) if "aria-current" in lenke]
+        self.assertEqual(len(valgt), 1)
+        self.assertIn('aria-current="true"', valgt[0])
+        self.assertIn('aria-label="Velg startpunkt Bråten"', valgt[0])
+        self.assertIn('href="?startpunkt=#startpunkt"', valgt[0])
+        self.assertIn("sok-kart-valgt", valgt[0])
+
+    def test_ukjent_startpunkt_ignoreres(self):  # FR-4
+        lagre_testturer()
+        svar = self.client.get("/?startpunkt=xyz")
+        self.assertEqual(svar.status_code, 200)
+        self.assertNotIn('aria-current="true"', svar.content.decode())
+        self.assertNotContains(svar, "sok-kart-valgt")
 
     def test_kreditering_under_kartet(self):  # NFR-7
         lagre_testturer()

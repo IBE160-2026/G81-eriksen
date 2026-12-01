@@ -71,7 +71,13 @@ def sok(request):  # FR-4, FR-5
     else:
         sok_id = request.GET.get("sok")
         tidligere = okt.hent_sok(request, sok_id) if sok_id else None
-        skjema = SokForm(i_dag, startpunkter, tilstand=tidligere, fokus=request.GET.get("fokus"))
+        skjema = SokForm(
+            i_dag,
+            startpunkter,
+            tilstand=tidligere,
+            fokus=request.GET.get("fokus"),
+            startpunkt=request.GET.get("startpunkt"),
+        )
         meldinger = [melding.message for melding in messages.get_messages(request)]
         utilgjengelig = FORSLAG_UTILGJENGELIG in meldinger
         utloggetmelding = UTLOGGET in meldinger
@@ -85,6 +91,7 @@ def sok(request):  # FR-4, FR-5
             "utlogget": utloggetmelding,
             "slettet": slettet,
             "sokkart": sokflyt.sokkart(),
+            "valgt_startpunkt": skjema["startpunkt"].value() or "",
         },
     )
 
