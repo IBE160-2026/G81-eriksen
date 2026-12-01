@@ -2,7 +2,7 @@
 title: "PRD: Your Next Adventure"
 status: final
 created: 2026-10-29
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 # PRD: Your Next Adventure
@@ -75,7 +75,7 @@ Ola vil ikke lenger bruke tjenesten. Han går til Konto og trykker «Slett konto
 - **Tur-retur / rundtur:** En tur-retur går samme vei tilbake. Lengde, høydemeter og nedstigning lagres da for én vei. En rundtur går i ring. Da lagres verdiene for hele runden.
 - **Høydemeter:** Samlet stigning. **Nedstigning:** Samlet nedstigning.
 - **Turdatabase:** En samling på 15–30 turer i Oslo-området som er kuratert på forhånd.
-- **Startpunkt:** Et navngitt sted der en eller flere turer starter. Velges fra en liste.
+- **Startpunkt:** Et navngitt sted der en eller flere turer starter. Velges fra en liste, eller ved klikk på kartet over Oslomarka (bred skjerm).
 - **Turtype:** *marka*, *utsikt* eller *topptur*. En tur kan ha flere turtyper.
 - **Turnivå:** Farge (grønn, blå, rød eller svart) satt etter Merkehåndbokas graderingsmal (FR-2). Rekkefølgen er grønn < blå < rød < svart. Hver farge har et vurderingsord: grønn = *lett*, blå og rød = *moderat*, svart = *vanskelig*.
 - **Varighet:** Hvor lenge brukeren vil være ute, valgt i halvtimessteg (FR-4).
@@ -110,7 +110,7 @@ Systemet har en turdatabase med 15–30 turer i Oslo og Bærum. De første 15 tu
 - **Felt:** Hver tur har alle feltene som er listet under *Tur* i §3. Kilde og lisens er registrert for hver tur.
 - **Kilder:**
   - Rutelinjene kommer fra Turrutebasen fra Kartverket.
-  - OpenStreetMap (OSM) brukes bare som supplement for turer som mangler i Turrutebasen. OSM-data hentes i ett håndplukket engangsuttrekk med færre enn 100 OSM-objekter totalt (ODbL, se addendum).
+  - OpenStreetMap (OSM) brukes bare som supplement for turer som mangler i Turrutebasen. OSM-data hentes i ett håndplukket engangsuttrekk med færre enn 100 OSM-objekter totalt (ODbL, se addendum). OSM brukes også i bakgrunnskartet på Søk (`data/sokkart.json`), se §9.
   - Høydemeter, nedstigning og høydeprofil beregnes fra Kartverkets høydedata med støyfiltrering når turdatabasen bygges (se addendum). For minst tre turer kontrolleres verdiene mot en publisert høydeprofil.
 - **Sammensetning:**
   - Flertallet av turene er grønne eller blå.
@@ -215,7 +215,7 @@ Brukeren kan be om et nytt turforslag. Hen får da neste tur i rangeringen, aldr
   - **Bruker med historikk:** Meldingen sier hvilket turnivå tjenesten nå foreslår turer opp til, og at ingen av disse turene passer søket.
 
   Budskapet er et krav. Ordlyden står i `EXPERIENCE.md` › Mikrotekst og er foreløpig for bruker uten historikk og bruker med historikk (§10).
-- **Ingen treff i det hele tatt:** Systemet viser konkrete forslag til hva brukeren kan endre: lengre varighet, et annet startpunkt eller en annen turtype.
+- **Ingen treff i det hele tatt:** Systemet viser konkrete forslag til hva brukeren kan endre: lengre varighet, et annet startpunkt eller en annen turtype. Forslagene nevner stedet og tiden på beste tur.
 
 ### 4.4 Vær og bekledning
 
@@ -444,7 +444,7 @@ Alle funksjonene i §4 (FR-1 til FR-21 og FR-17.1) og alle NFR-ene i §5 (NFR-1 
   4. FR-11 (KI-tolking av fritekstønske)
   5. FR-9 og FR-10 (bekledningstips)
   6. FR-20 (turtypepreferanse)
-- **Tur 16–30 (FR-1)** er også P2. De legges til én og én når P1 er levert, og arbeidet kan stoppe ved et hvilket som helst antall.
+- **Tur 16–30 (FR-1)** er også P2. De legges til én og én når P1 er levert, og arbeidet kan stoppe ved et hvilket som helst antall. Stoppet på 24 turer (se §9).
 - **Følger av kutt:**
   - Kuttes turillustrasjonen, viser turforslaget fortsatt kart og «Kartet i tekst», og Søk og turoppsummeringen vises uten illustrasjon. Høydeprofilen beregnes fortsatt (FR-1).
   - Kuttes FR-11, skjules fritekstfeltet i FR-4, og punkt 2 i rangeringen i FR-5 faller bort. Begrunnelsen nevner aldri fritekstønsket (FR-12), meldingen om ignorert ønske i FR-13 vises aldri, og forklaringspanelet mister setningen om at KI tolker ønsket. Etter en nivåheving (FR-5) får brukeren da grønne turer bare med «Nytt forslag». I UJ-2 faller setningen om «helst en lett tur» bort.
@@ -470,7 +470,7 @@ Alle funksjonene i §4 (FR-1 til FR-21 og FR-17.1) og alle NFR-ene i §5 (NFR-1 
 
 **Senere fase:**
 - Personlig justering av estimert tid ut fra brukt tid
-- Valg av startpunkt med klikk i kartet
+- ~~Valg av startpunkt med klikk i kartet~~ (levert, se §9)
 - Glemt passord, som krever en e-posttjeneste og ville blitt den femte eksterne avhengigheten
 - Sletting av enkeltregistreringer i historikken (v1 har bare full kontosletting, FR-15)
 - Redigering og angring av registreringer
@@ -524,6 +524,16 @@ Alle funksjonene i §4 (FR-1 til FR-21 og FR-17.1) og alle NFR-ene i §5 (NFR-1 
 | Brukertestmålet er 75 % i stedet for «4 av 5» | Fungerer med 3–5 testere |
 | Appen publiseres på Vercel (NFR-10), i tillegg til lokal kjøring | Faglærer krever 2026-11-15 at appen er publisert på Vercel for å bli vurdert. Briefen og PRD-en til v1.9 hadde bare lokal kjøring |
 | Varigheten går til 12 t, ikke 8 t, og topptur erstattes med utsiktstur uansett grunn (FR-4, FR-8) | Funnet under Story 1.8 (PR #31): den svarte og den røde turen tar 580 og 575 min og kunne ellers aldri foreslås. Meldingen «Ingen topptur passer søket ditt» er sann for tid, startpunkt og nivåtak (`sprint-change-proposal-2026-11-26.md`) |
+| Tur 16–30 stoppet på 24 turer, og nye turer må ha et ut.no-turforslag med samme start, mål og i hovedsak samme rute (lengde innen ±15 %) og `ut_no_url` fra starten | Turrutebasen dekker ikke flere ut.no-turer godt nok (`docs/kontroll-turdatabasen.md`). Produkteier valgte kvalitet foran antall 2026-11-30. 24 turer oppfyller FR-1 (15–30), så P1 er upåvirket. Story 6.2 |
+| En ut.no-lenke finnes på 14 av 24 turer. De øvrige viser «Se rutedataene hos Kartverket» | ut.no følger ikke samme rute for alle de første turene, og en lenke til en annen rute ville villedet brukeren (FR-6) |
+| Valg av startpunkt ved klikk i kartet er levert, ikke senere fase | Kartet over Oslomarka på Søk (bred skjerm) fantes allerede, og lenker fra punktene gjorde det billig. Lista er fortsatt den fullverdige veien på mobil og med tastatur (FR-4) |
+| Kartet på Søk bruker OSM-data (kystlinje, vann og hovedveier, ODbL) i `data/sokkart.json`, bygget én gang med `skript/bygg_sokkart.py` | FR-1 sier at OSM bare er et supplement for turruter. Kartet er bakgrunn og ikke turdata, og appen henter ingenting mens den kjører. Kreditert som «© OpenStreetMap contributors» under kartet (NFR-7) |
+| Fritekstønske (FR-11), mørk modus (NFR-9), fremgang mot neste nivå (FR-17.1), turillustrasjon og bekledningstips er levert. Ingen P2-krav er kuttet | Alle P2-krav unntatt tur 25–30 er levert (§7.1). Stories 3.5, 4.6, 4.7, 5.1–5.3 og 6.1–6.4 |
+| KI i appen er `claude-haiku-5-5` med `thinking: disabled` og `MAKS_TOKENS = 400` | Valg av modell lå i arkitekturen. Første kjøring av KI-testplanen viste at tenking spiste `max_tokens` og ga tomme svar (`docs/ki-styring.md`, eksempel 1) |
+| «Ingen tur» (FR-8) gir konkrete forslag som nevner sted og tid, for eksempel «Prøv fra Vettakollen stasjon» og «Prøv marka (1 t 20 min)» | Funn F1 i brukertesten 2026-11-28 (`docs/brukertest-resultat.md`): generelle forslag hjalp lite. Reglene for når et forslag tas med er uendret |
+| Registrering av tur frem i tid er avvist, og FR-16 er uendret. Feilmelding og hint sier at bare gjennomførte turer kan registreres | Nivåreglene (FR-19) leser alle registreringer, så en planlagt tur ville påvirket nivået. Brukertest F2 (PR #113) |
+| SM-1 målt med 3 testere 2026-11-28: 3 av 3 klarte kjerneflyten og vurderte første forslag som relevant. SM-C1 oppfylt | Oppfyller «minst 75 %» (§8). Alle testerne fikk KI-begrunnelse, så reservemalen er ikke testet av brukere |
+| SM-4 er ikke fullført på ekte utstyr. Gjort: UU og mobil i Chrome (axe), kjerneflyten i Chrome, Edge og Firefox. Gjenstår: skjermleser, ekte mobil, Safari og Chrome på Android | Krever fysisk utstyr. Føres her som ferdig eller ikke gjort før 2026-12-15 (`deferred-work.md`) |
 
 **Sporing fra briefens suksesskriterier:**
 
@@ -577,3 +587,4 @@ Antakelsene og standardverdiene i kravene, endringene i v1.1 og rettingene etter
 | 1.13 | 2026-11-22 | Correct course etter readiness gate (`sprint-change-proposal-2026-11-22.md`): FR-4 viser feltene i skjemarekkefølgen fra `DESIGN.md`, og NFR-7 sier at «Data fra MET Norge» vises der værdata vises. Presiseringer uten ny regel, godkjent av produkteier 2026-11-22 |
 | 1.14 | 2026-11-26 | Correct course etter Story 1.8 (`sprint-change-proposal-2026-11-26.md`): FR-4 har varighet 1–12 t i halvtimessteg (var 1–8 t), FR-8 og UJ-1 sier «ingen topptur passer søket» (uansett grunn: tid, startpunkt eller nivåtak), og §9 har en ny rad |
 | 1.15 | 2026-11-28 | Kuttføring før innleveringen (story 6.8, AR-22): ingen P2-krav er kuttet. Levert: FR-20 (story 3.5). Planlagt: FR-17.1 (6.4), NFR-9 (6.3), turillustrasjonen i FR-6 (6.1), FR-11 (4.6 og 4.7), FR-9 og FR-10 (5.1–5.3) og tur 16–30 (6.2). Kuttrekkefølgen i §7.1 er uendret. §9 har ingen nye rader. Valgt av produkteier 2026-11-28 |
+| 1.16 | 2026-12-01 | Avstemming før innleveringen (sluttspurt punkt 8). §9 har fått rader for avvik som oppsto under implementeringen: tur 16–30 stoppet på 24 og ut.no-krav for nye turer (story 6.2), klikk i kartet for startpunkt og OSM-kart på Søk, levert fritekstønske, mørk modus og fremgangslinje (ingen P2-krav kuttet), KI-modell og `thinking: disabled`, konkrete forslag ved «ingen tur» (brukertest F1), registrering frem i tid avvist (F2), SM-1 målt og SM-4 ikke fullført på ekte utstyr. §7.1, §7.2, FR-1, FR-4 og FR-8 er presisert. Presiseringer uten ny regel; produkteier godkjenner i PR |
