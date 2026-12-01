@@ -32,7 +32,7 @@ Teknologi: Python og Django, SQLite lokalt og Postgres hos Neon på den publiser
 | UX | Ferdig | [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-G81-eriksen-2026-11-06/EXPERIENCE.md) og [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-G81-eriksen-2026-11-06/DESIGN.md) |
 | Arkitektur | Ferdig | [Arkitektur](docs/arkitektur.md) |
 | Epics og stories | Ferdig: 6 epics og 41 stories | [epics.md](_bmad-output/planning-artifacts/epics.md) |
-| Implementering og testing | Pågår: epic 1 til 5 er ferdige, og epic 6 er levert bortsett fra det som krever ekte utstyr. Levert i epic 6: turillustrasjon og kart over Oslomarka på Søk (6.1, med klikkbare startpunkt), tur 16–24 (6.2, 24 av opptil 30 turer, alle med ut.no-treff), mørk modus (6.3), fremgang mot neste nivå (6.4), kartfarger (6.5), UU og mobil i Chrome (6.6 del 1), brukertest (6.7) og README i rent miljø på Windows (6.8). Gjenstår: UU og mobil på ekte utstyr og skjermleser (6.6 del 2), Safari og Chrome på Android og forrige nettleserversjoner (6.8 del 4), README på et annet operativsystem og en siste test- og axe-runde på endelig commit. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| Implementering og testing | Pågår: epic 1 til 5 er ferdige, og epic 6 er levert bortsett fra det som krever ekte utstyr. Levert i epic 6: turillustrasjon og kart over Oslomarka på Søk (6.1, med klikkbare startpunkt), tur 16–24 (6.2, stoppet på 24 av opptil 30 turer, alle med ut.no-treff), mørk modus (6.3), fremgang mot neste nivå (6.4), kartfarger (6.5), UU og mobil i Chrome (6.6 del 1), brukertest (6.7) og README i rent miljø på Windows (6.8). Gjenstår: UU og mobil på ekte utstyr og skjermleser (6.6 del 2), Safari og Chrome på Android og forrige nettleserversjoner (6.8 del 4), README på et annet operativsystem og en siste test- og axe-runde på endelig commit. Se sprint-status. | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 
 **Prosess og KI-styring:** [KI-styring](docs/ki-styring.md) viser hvordan KI ble brukt og ti eksempler der KI-output ble kritisert, avvist eller rettet, med referanser til commits, PR-er, sesjonslogger og spec-filer. Sesjonsloggene ligger i `.logs/hannah-eriksen/`.
 
@@ -50,7 +50,7 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 | 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Levert: 4.6 (feltet og valideringen) og 4.7 (KI tolker ønsket, `FRITEKST_AKTIV = True`). Manuell test med nøkkel gjenstår (`docs/ki-testplan.md`) |
 | 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Levert: 5.1 (reglene i `domene/tips.py`), 5.2 (MET-tjenesten i `tjenester/met.py`) og 5.3 (Bekledningstips på turforslaget) |
 | 6 | FR-20 Turtypepreferanse | 3.5 | Levert |
-| – | Tur 16–30 (FR-1) | 6.2 | Pågår: 24 av opptil 30 turer |
+| – | Tur 16–30 (FR-1) | 6.2 | Levert: 24 av opptil 30 turer, alle med ut.no-treff. Arbeidet ble stoppet på 24, siden Turrutebasen ikke dekker flere ut.no-turer godt nok ([kontroll](docs/kontroll-turdatabasen.md)) |
 
 Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og mobil), 6.7 og 6.8 er P1 og kuttes aldri.
 
@@ -60,6 +60,16 @@ Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og m
 - **Testet:** README er fulgt i en fersk klone på Windows (ca. 40 s til appen kjører), og på Ubuntu (WSL) stoppet det på manglende `python3-venv`, som nå står i README ([rent-miljø-test](docs/rent-miljo-test.md)). Kjerneflyten er kjørt automatisk i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)), og UU er målt i Chrome med axe ([resultat](docs/uu-og-mobil-resultat.md)).
 - **Ikke testet ennå:** ekte mobil og skjermleser (NVDA, VoiceOver, TalkBack), Safari (Mac og iOS), Chrome på Android, forrige nettleserversjoner, README på macOS eller Linux uten utviklingsmiljø, og Lighthouse. Resultatene kommer i `docs/` når de er gjort.
 - Åpne punkter og utsatt arbeid står i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md).
+
+### Bevisst utsatt
+
+Dette er avgjort å ikke gjøre i første versjon, og er ikke glemt (detaljer i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md)):
+
+- JavaScript-tester: det finnes ingen JS-runner i repoet. `forbedring.js` og `kart.js` er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)).
+- Planlagte turer (registrere frem i tid): bare gjennomførte turer kan registreres, fordi nivåreglene leser alle registreringer (brukertest F2, se PR #113).
+- Flere startpunkter og turer enn 24, andre regioner og andre brukergrupper enn nybegynnere (se product brief).
+- Delt KI-grense og advarsel mot personopplysninger i fritekstfeltet: venter på produkteier.
+- Sjeldne grensetilfeller i innlogging, sletting og registrering (2.2 til 2.6) og atomisitet i nivåheving.
 
 ## Installasjon og kjøring
 
