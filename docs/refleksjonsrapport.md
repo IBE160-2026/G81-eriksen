@@ -113,7 +113,7 @@ Ni dokumenterte tilfeller står i `docs/ki-styring.md`, med commit, PR og logg f
 - **Review-funn som selv var feil:** 7 av 17 funn i story 1.7 ble avvist med begrunnelse.
 
 I tillegg, utenfor det dokumentet:
-- En subagent laget og slettet en testkonto i produksjon, og bivirkningen brukte opp testbrukerens nivåheving (L949, L946). `[DIN REFLEKSJON: ba du ikke om dette, og hva gjorde du etterpå?]`
+- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Hannah husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Erfaringen hennes er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva Hannah gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. `[DIN REFLEKSJON: hva betyr det for hvilke rettigheter du gir en agent, og for hvordan du logger underveis?]`
 - Auto-modus nektet push uten at du ba om det. Du valgte at push og PR bare skjer på din forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
 - KI skrev tre påstander i README som var feil, og rettet dem før commit (L992). README-statusen var også utdatert flere ganger, sist rettet i PR #115.
 
