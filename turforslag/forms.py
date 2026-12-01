@@ -52,6 +52,7 @@ class SokForm(forms.Form):  # FR-4
         *args,
         tilstand: Soketilstand | None = None,
         fokus: str | None = None,
+        startpunkt: str | None = None,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
@@ -92,6 +93,8 @@ class SokForm(forms.Form):  # FR-4
                 self.initial["onske"] = tilstand.onske
             if sok.startpunkt_id in startpunkt_ider:
                 self.initial["startpunkt"] = sok.startpunkt_id
+        if startpunkt in startpunkt_ider:  # kartklikk (`?startpunkt=`) vinner over `?sok=`
+            self.initial["startpunkt"] = startpunkt
 
     @property
     def har_onske(self) -> bool:  # FR-4: fritekstfeltet finnes bare med `FRITEKST_AKTIV`

@@ -234,9 +234,52 @@
     }
   }
 
+  // Kartet på Søk (FR-4, FR-6): klikk på en prikk eller etikett setter «Startpunkt»-feltet uten
+  // sidelasting og markerer valgt prikk; klikk på valgt prikk nullstiller til «Alle startpunkt».
+  // Endring i nedtrekksfeltet oppdaterer prikken. Uten JS er prikkene vanlige lenker (?startpunkt=).
+  function startpunktKart() {
+    try {
+      var felt = document.getElementById("startpunkt");
+      var lenker = document.querySelectorAll(".sok-kart a[data-startpunkt]");
+      if (!felt || felt.tagName !== "SELECT" || !lenker.length) {
+        return;
+      }
+      var speil = function () {
+        Array.prototype.forEach.call(lenker, function (lenke) {
+          var valgt = lenke.getAttribute("data-startpunkt") === felt.value;
+          if (valgt) {
+            lenke.setAttribute("aria-current", "true");
+          } else {
+            lenke.removeAttribute("aria-current");
+          }
+          lenke.setAttribute("class", valgt ? "sok-kart-lenke sok-kart-valgt" : "sok-kart-lenke");
+        });
+      };
+      Array.prototype.forEach.call(lenker, function (lenke) {
+        lenke.addEventListener("click", function (hendelse) {
+          try {
+            var id = lenke.getAttribute("data-startpunkt");
+            hendelse.preventDefault();
+            felt.value = felt.value === id ? "" : id;
+            felt.dispatchEvent(new Event("change", { bubbles: true }));
+            felt.focus();
+          } catch (feil) {
+            window.location.href = lenke.getAttribute("href");
+          }
+        });
+      });
+      felt.addEventListener("change", speil);
+      window.addEventListener("pageshow", speil);
+      speil();
+    } catch (feil) {
+      // Feiler stille: lenkene virker som vanlige lenker.
+    }
+  }
+
   document.addEventListener("submit", vedInnsending);
   window.addEventListener("pageshow", vedVisning);
   giFokus();
   visPassord();
   onskeTeller();
+  startpunktKart();
 })();

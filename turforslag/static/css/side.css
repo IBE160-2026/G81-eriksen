@@ -1622,6 +1622,42 @@ fieldset.skjemafelt legend {
   stroke-width: 2;
 }
 
+/* Klikkflate (24 x 24 CSS-px og mer): usynlig sirkel rundt prikken. */
+.sok-kart-lenke {
+  cursor: pointer;
+}
+
+.sok-kart-treff {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+
+.sok-kart-lenke:hover .sok-kart-treff {
+  fill: var(--primary);
+  fill-opacity: 0.15;
+}
+
+.sok-kart-lenke:hover .sok-kart-navn {
+  text-decoration: underline;
+}
+
+.sok-kart-lenke:focus-visible .sok-kart-treff {
+  fill: none;
+  stroke: var(--focus-ring, var(--primary));
+  stroke-width: 3;
+}
+
+.sok-kart-valgt .sok-kart-prikk {
+  fill: var(--accent);
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.sok-kart-valgt .sok-kart-navn {
+  font-weight: 700;
+}
+
 .sok-kart-navn {
   fill: var(--text);
   font-family: var(--caption-font-family);
