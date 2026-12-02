@@ -154,7 +154,7 @@ I tillegg, utenfor det dokumentet:
 
 ### 4.3 Sammenligning: Med og uten KI
 
-`[DIN REFLEKSJON: hva ville vært annerledes uten KI? Omfang, kvalitet, tid, hva du hadde valgt bort.]` Belegg å bruke: 24 kontrollerte turer med ut.no-sjekk, 41 planlagte stories, en brukertest og en publisert løsning på tre måneder.
+Jeg er faktisk usikker på om jeg hadde klart det uten KI. Hvis jeg skulle ha laget en applikasjon fra bunnen av, ville den vært betydelig enklere, og jeg måtte absolutt ha brukt mye mer tid på både å lære faget og å forstå de ulike stegene. Belegg: 24 kontrollerte turer med ut.no-sjekk, 41 planlagte stories, en brukertest og en publisert løsning på tre måneder.
 
 ### 4.4 Samlet vurdering
 
