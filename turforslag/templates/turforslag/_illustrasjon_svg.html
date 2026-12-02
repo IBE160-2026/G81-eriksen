@@ -1,18 +1,22 @@
 {% comment %}
-Turillustrasjon, tegningen (FR-6, UX-DR12, AR-17). Bruk: {% include "turforslag/_illustrasjon_svg.html" with illustrasjon=... %}
-med en `Illustrasjon` fra domene/illustrasjon.py. To SVG-er side om side: ruten (96×72, nord opp)
-og høydeprofilen (300×76). Solen og åsene er faste dekorformer. Ingen fargeverdier,
-style-attributter, <title>, skript, lenker eller eksterne ressurser: fargene kommer fra
-klassene `illu-*` i side.css (tokens). SVG-ene er aria-hidden fordi bildeteksten er komplett.
+Turillustrasjon, høydeprofilen (FR-6, UX-DR12, AR-17). Bruk: {% include "turforslag/_illustrasjon_svg.html" with illustrasjon=... %}
+med en `Illustrasjon` fra domene/illustrasjon.py. Én SVG (470×140) med fyll og linje, stiplede linjer
+og tall for høyeste og laveste punkt, avstandsakse og markører (fylt prikk = start, åpen ring = slutt
+eller snupunkt, ring på toppunktet). Ingen fargeverdier, style-attributter, <title>, skript, lenker
+eller eksterne ressurser: fargene kommer fra klassene `illu-*` i side.css (tokens). SVG-en er
+aria-hidden fordi bildeteksten er komplett.
 {% endcomment %}
-<svg class="illu-rute" viewBox="0 0 96 72" aria-hidden="true" focusable="false">
-  <path class="illu-rute-linje" d="{{ illustrasjon.rute_sti }}"/>
-  <circle class="illu-start" cx="{{ illustrasjon.start.0|stringformat:'g' }}" cy="{{ illustrasjon.start.1|stringformat:'g' }}" r="5"/>
-</svg>
-<svg class="illu-profil" viewBox="0 0 300 76" aria-hidden="true" focusable="false">
-  <circle class="illu-sol" cx="262" cy="18" r="12"/>
-  <path class="illu-asene" d="M0,48 C50,30 90,40 140,26 C190,12 230,30 300,22 V76 H0 Z"/>
+<svg class="illu-profil" viewBox="0 0 470 140" aria-hidden="true" focusable="false">
+  <path class="illu-hjelpelinje" d="M{{ illustrasjon.flate_x0|stringformat:'g' }},{{ illustrasjon.hoyeste_y|stringformat:'g' }} H{{ illustrasjon.flate_x1|stringformat:'g' }}"/>
+  <path class="illu-hjelpelinje" d="M{{ illustrasjon.flate_x0|stringformat:'g' }},{{ illustrasjon.laveste_y|stringformat:'g' }} H{{ illustrasjon.flate_x1|stringformat:'g' }}"/>
+  <text class="illu-tekst" x="{{ illustrasjon.flate_x0|add:'-6'|stringformat:'g' }}" y="{{ illustrasjon.hoyeste_y|add:'4'|stringformat:'g' }}" text-anchor="end">{{ illustrasjon.hoyeste_tekst }}</text>
+  <text class="illu-tekst" x="{{ illustrasjon.flate_x0|add:'-6'|stringformat:'g' }}" y="{{ illustrasjon.laveste_y|add:'4'|stringformat:'g' }}" text-anchor="end">{{ illustrasjon.laveste_tekst }}</text>
   <path class="illu-profil-flate" d="{{ illustrasjon.profil_flate }}"/>
   <path class="illu-profil-linje" d="{{ illustrasjon.profil_sti }}"/>
-  <path class="illu-grunnlinje" d="M0,75 H300"/>
+  <path class="illu-grunnlinje" d="M{{ illustrasjon.flate_x0|stringformat:'g' }},{{ illustrasjon.grunnlinje_y|stringformat:'g' }} H{{ illustrasjon.flate_x1|stringformat:'g' }}"/>
+  {% if illustrasjon.topp %}<circle class="illu-ring" cx="{{ illustrasjon.topp.0|stringformat:'g' }}" cy="{{ illustrasjon.topp.1|stringformat:'g' }}" r="4.5"/>{% endif %}
+  <circle class="illu-start" cx="{{ illustrasjon.start.0|stringformat:'g' }}" cy="{{ illustrasjon.start.1|stringformat:'g' }}" r="5"/>
+  <circle class="illu-ring" cx="{{ illustrasjon.slutt.0|stringformat:'g' }}" cy="{{ illustrasjon.slutt.1|stringformat:'g' }}" r="4.5"/>
+  {% for e in illustrasjon.akse %}<text class="illu-tekst" x="{{ e.x|stringformat:'g' }}" y="{{ illustrasjon.grunnlinje_y|add:'18'|stringformat:'g' }}" text-anchor="{{ e.anker }}">{{ e.tekst }}</text>
+  {% endfor %}
 </svg>
