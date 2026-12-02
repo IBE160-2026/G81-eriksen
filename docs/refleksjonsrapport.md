@@ -158,7 +158,11 @@ Jeg er faktisk usikker på om jeg hadde klart det uten KI. Hvis jeg skulle ha la
 
 ### 4.4 Samlet vurdering
 
-`[DIN REFLEKSJON: netto positiv eller negativ, og den viktigste lærdommen om å styre KI.]` Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review i flere lag og at regler eier alt som må være riktig, mens KI formulerer og tolker.
+Gjennom dette faget har jeg lært mye om hva KI kan bidra med og hva den er i stand til. For denne oppgaven har KI vært absolutt positivt, siden jeg ikke ville ha fått dette til på egen hånd i samme format og grad.
+
+Den viktigste lærdommen om å styre KI er at jeg må kontrollere det KI sier, og at det jeg mener blir forstått. Derfor er det viktig å være presis i språket og unngå misforståelser, med klare og tydelige formuleringer og ord. Med korte meldinger er det også lettere å sikre at KI forstår oppgaven som skal løses.
+
+Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review i flere lag og at regler eier alt som må være riktig, mens KI formulerer og tolker.
 
 ---
 
