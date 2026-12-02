@@ -20,6 +20,22 @@ Hannah ville endre bakgrunnsfargen på nettsiden. Det endte som: toppmenyen (log
 - Dev-serveren er stoppet.
 
 ### Åpne punkter
-- axe er ikke kjørt på toppmenyen og det komprimerte Søk. Må med i den siste axe-runden (eller kjøres etter godkjenning).
+- (løst 2026-12-02, se under) axe på toppmenyen og det komprimerte Søk.
 - Hannah vurderer det komprimerte Søk på sin egen skjerm. Er den lavere enn 730 px, må luften strammes mer.
 - Hannah godkjenner fargen `#E3EBCF` og at DESIGN.md (toppmeny-bakgrunnen) er endret; PR #120 skal merges.
+
+## 2026-12-02 kl. 11:00 — Hannah Eriksen
+
+### Oppgave
+PR #120 er merget. Hannah ba om axe på de endrede sidene.
+
+### Plan
+- Chrome-injeksjon fra cdnjs ble avvist sist, så Hannah valgte npm utenfor repoet: `axe-core@4.10.2` og `puppeteer-core` (med installert Chrome) i jobbmappen, mot lokal dev-server.
+
+### Resultat
+- axe (wcag2a, wcag2aa, wcag21a, wcag21aa): **0 brudd** på Søk (gjest og innlogget), Logg inn, Registrer, 404, Historikk og Konto, i PC (1536 × 730) og mobil (360 × 640), lys og mørk modus (28 kjøringer). Innlogget som testbrukeren på lokal dev.
+- Søk på PC: ingen scrolling (0 px). Mobil scroller som før.
+- Ikke endret i repoet; verktøyet ligger utenfor det. Dev-serveren er stoppet.
+
+### Åpne punkter
+- axe-målingen er gjort for hånd i denne økten og er ikke lagt i `docs/uu-og-mobil-resultat.md`; den endelige axe-runden på sluttcommit gjenstår.
