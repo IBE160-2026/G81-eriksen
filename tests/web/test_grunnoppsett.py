@@ -34,6 +34,7 @@ FARGER_MED_DARK = [
     "accent",
     "accent-2",
     "accent-soft",
+    "header-bg",
     "border",
     "input-border",
     "focus-ring",
@@ -383,6 +384,7 @@ class TokensTest(SimpleTestCase):
         self.assertGreaterEqual(k("on-primary", "primary"), 4.5)
         # primary er tekst på surface-alt i lys og mørk, men i mørk er on-primary på primary lyst.
         self.assertGreaterEqual(k("text", "accent-soft"), 4.5)
+        self.assertGreaterEqual(k("text", "header-bg"), 4.5)  # toppmenyen
         self.assertGreaterEqual(k("text", "surface-alt"), 4.5)
         for farge in ("success", "info", "warning", "error"):
             for flate in ("surface", "background"):  # DESIGN.md lover bare surface

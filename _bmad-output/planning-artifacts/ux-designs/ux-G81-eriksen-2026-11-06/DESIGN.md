@@ -34,6 +34,8 @@ colors:
   accent-2-dark: '#D9AAB5'
   accent-soft: '#F6E4D8'
   accent-soft-dark: '#3B2D27'
+  header-bg: '#E3EBCF'
+  header-bg-dark: '#252D1F'
   border: '#CFD4C5'
   border-dark: '#333D33'
   input-border: '#6F7A72'
@@ -179,7 +181,7 @@ opacity:
   busy-opacity: 0.5
 components:
   toppmeny:
-    background: '{colors.surface}'
+    background: '{colors.header-bg}'
     foreground: '{colors.text}'
     border-bottom: '1px solid {colors.border}'
     min-height: '{spacing.header-min-height}'

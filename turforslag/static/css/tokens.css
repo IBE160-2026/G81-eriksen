@@ -27,6 +27,8 @@
   --accent-2-dark: #d9aab5;
   --accent-soft: #f6e4d8;
   --accent-soft-dark: #3b2d27;
+  --header-bg: #e3ebcf;
+  --header-bg-dark: #252d1f;
   --border: #cfd4c5;
   --border-dark: #333d33;
   --input-border: #6f7a72;
@@ -182,6 +184,7 @@
     --accent: var(--accent-dark);
     --accent-2: var(--accent-2-dark);
     --accent-soft: var(--accent-soft-dark);
+    --header-bg: var(--header-bg-dark);
     --border: var(--border-dark);
     --input-border: var(--input-border-dark);
     --focus-ring: var(--focus-ring-dark);

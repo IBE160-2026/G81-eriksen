@@ -137,8 +137,8 @@ h2,
   display: flex;
   align-items: center;
   min-height: var(--header-min-height);
-  padding: var(--spacing-1) var(--page-margin);
-  background: var(--surface);
+  padding: var(--spacing-2) var(--page-margin);
+  background: var(--header-bg);
   color: var(--text);
   border-bottom: 1px solid var(--border);
 }
@@ -187,6 +187,7 @@ h2,
 }
 
 .logo {
+  margin-right: auto; /* skyver menypunktene til høyre */
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-3);
@@ -201,8 +202,12 @@ h2,
 
 .logo-merke {
   flex: none;
-  width: var(--spacing-5);
-  height: var(--spacing-5);
+  width: 44px;
+  height: 44px;
+}
+
+.logo span {
+  font-size: calc(var(--brand-font-size) * 1.3);
 }
 
 .logo-stopp-1 {
@@ -588,6 +593,45 @@ h2,
   fill: none;
   stroke: var(--primary);
   stroke-width: 1.6;
+}
+
+/* Søk på PC (fra 1100 px, der kartet vises): litt mindre tekst og luft, så hele skjemaet med «Finn en tur»
+   får plass uten å scrolle. Kartet beholder størrelsen. Mobil og smal visning er uendret. */
+@media (min-width: 1100px) {
+  main:has(> .sok) {
+    padding-top: var(--spacing-4);
+    padding-bottom: var(--spacing-4);
+  }
+
+  .sok h1 {
+    margin-bottom: var(--spacing-1);
+    font-size: 32px;
+  }
+
+  .sok .ingress {
+    margin-bottom: var(--spacing-3);
+  }
+
+  .sok .sokeskjema {
+    gap: var(--spacing-3);
+  }
+
+  .sok .felt-par {
+    gap: var(--spacing-3) var(--spacing-4);
+  }
+
+  .sok .skjemafelt label,
+  .sok .turtypekort-gruppe legend {
+    margin-bottom: var(--spacing-1);
+  }
+
+  .sok .turtypekort {
+    padding-block: var(--spacing-2);
+  }
+
+  .sok .turtypekort:has(input:checked) {
+    padding-block: calc(var(--spacing-2) - 1px);
+  }
 }
 
 /* Under bruddet stables Varighet og Dato, og turtypekortene står to per rad. */
