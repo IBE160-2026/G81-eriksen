@@ -137,8 +137,8 @@ h2,
   display: flex;
   align-items: center;
   min-height: var(--header-min-height);
-  padding: var(--spacing-1) var(--page-margin);
-  background: var(--surface);
+  padding: var(--spacing-2) var(--page-margin);
+  background: var(--header-bg);
   color: var(--text);
   border-bottom: 1px solid var(--border);
 }
@@ -187,6 +187,7 @@ h2,
 }
 
 .logo {
+  margin-right: auto; /* skyver menypunktene til høyre */
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-3);
@@ -201,8 +202,12 @@ h2,
 
 .logo-merke {
   flex: none;
-  width: var(--spacing-5);
-  height: var(--spacing-5);
+  width: 44px;
+  height: 44px;
+}
+
+.logo span {
+  font-size: calc(var(--brand-font-size) * 1.3);
 }
 
 .logo-stopp-1 {
