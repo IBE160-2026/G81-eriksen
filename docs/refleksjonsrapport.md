@@ -176,7 +176,7 @@ Belegg: all kode i repoet er committet av Hannah, og commits med KI-medvirkning 
 ### 5.2 Transparens
 
 Belegg: hele prosessen er sporbar i repoet (sesjonslogger, spec, `docs/ki-styring.md`), og appen merker KI-tekst med «Skrevet med KI» og reservetekst med «Begrunnelse fra mal». Faglærers tilbakemelding på briefen sier selv at den er utarbeidet med KI-støtte. Kilder til rapporten ble samlet av Claude Code fra loggene, og utkastet ble strukturert med KI-hjelp; formuleringen i denne setningen er din å bestemme.
-`[DIN REFLEKSJON: bør KI-bruk være åpen, og hva er konsekvensene av å ikke være det?]`
+Jeg mener at KI-bruk absolutt bør være tydelig kommunisert. Det har betydning for mottakeren, og det er viktig å være åpen om hva jeg har gjort selv og hva jeg har brukt KI til.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
