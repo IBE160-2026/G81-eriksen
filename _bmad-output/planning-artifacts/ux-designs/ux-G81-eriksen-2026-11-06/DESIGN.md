@@ -34,6 +34,8 @@ colors:
   accent-2-dark: '#D9AAB5'
   accent-soft: '#F6E4D8'
   accent-soft-dark: '#3B2D27'
+  header-bg: '#E3EBCF'
+  header-bg-dark: '#252D1F'
   border: '#CFD4C5'
   border-dark: '#333D33'
   input-border: '#6F7A72'
@@ -179,7 +181,7 @@ opacity:
   busy-opacity: 0.5
 components:
   toppmeny:
-    background: '{colors.surface}'
+    background: '{colors.header-bg}'
     foreground: '{colors.text}'
     border-bottom: '1px solid {colors.border}'
     min-height: '{spacing.header-min-height}'
@@ -294,8 +296,6 @@ components:
     background: '{colors.surface-alt}'
     profile-fill: '{colors.profile-fill}'
     profile-line: '{colors.primary}'
-    ridge: '{colors.gradient-2}'
-    sun: '{colors.sun}'
     start-marker: '{colors.primary}'
     label-color: '{colors.text}'
     axis-color: '{colors.text-muted}'
@@ -403,7 +403,7 @@ To designretninger er slått sammen:
 
 Inspirasjonen er UT.no: ryddig oppsett og fine illustrasjoner av turene. Vi forenkler i stedet for å kopiere, og vi bruker ingen bilder fra UT.no.
 
-**Illustrasjoner.** Hver tur får en egen, enkel illustrasjon tegnet fra turdataene: en stilisert rute og en høydeprofil som viser formen på turen før du går. Vi bruker ingen fotografier (se **Turillustrasjon**).
+**Illustrasjoner.** Hver tur får en egen, enkel illustrasjon tegnet fra turdataene: en høydeprofil med høydetall og avstandsakse som viser formen på turen før du går (ruten viser kartet). Vi bruker ingen fotografier (se **Turillustrasjon**).
 
 ### Visuelle referanser
 
@@ -584,7 +584,7 @@ Komponentnavnene er de samme som i EXPERIENCE.md under Component Patterns, som e
 - **Kreditering** (`kreditering`): én linje i `caption` på hvit flate, med understrekede lenker. Den ligger kant i kant med kartets nedre høyre hjørne og har bare det øvre venstre hjørnet rundet. På smal skjerm brytes den over flere linjer, høyrejustert.
 - **Kartbeskrivelse** (`kartbeskrivelse`): et kort med overskriften «Kartet i tekst» i `headline-sm` og en kort, datagenerert tekst i `body-md`.
 - **Infokolonne** (`infokolonne`): `surface` med 1 px kant mot kartet. Innholdet har `{spacing.3}` mellomrom. Under bruddet fyller den hele bredden og mister venstrekanten. → [mockups/key-turforslag.html](mockups/key-turforslag.html)
-- **Turillustrasjon** (`turillustrasjon`): en liten stilisert rute og en høydeprofil tegnet fra data. Profilen har fyll i `profile-fill` og en linje i `primary` (3 px, bevisst unntak fra skalaen). Åsene er i `gradient-2` med 28 % dekkevne, og solen er i `sun`. Startpunktet er en prikk i `primary` med kant i `surface`. Bildeteksten under oppgir turens form og laveste og høyeste punkt. Samme tegning brukes i en liten variant i Turoppsummering. Søk har i stedet et kart over Oslomarka med startpunktene (kort med `surface-alt`, 1 px `border`, `rounded.xl`, **ingen bildetekst**; interaktivt, se Søk).
+- **Turillustrasjon** (`turillustrasjon`): en høydeprofil tegnet fra data (470 × 140). Profilen har fyll i `profile-fill` og en linje i `primary` (3 px, bevisst unntak fra skalaen). Stiplede hjelpelinjer i `text-muted` merker høyeste og laveste punkt, med tallene («420 m») i `caption` til venstre, avrundet som i bildeteksten. En avstandsakse under grunnlinjen viser Start, midten og slutten («6,1 km»); ved tur-retur står «Snu 3 km» i stedet. Startpunktet er en prikk i `primary` med kant i `surface`, og slutten (eller snupunktet) og toppunktet er åpne ringer. Toppunktet får ring bare når det ligger et stykke fra start og slutt. Loddrett akse er minst 50 m høy, så en flat tur ser flat ut. Ingen rutesilhuett, sol eller åsrygg: ruten vises på kartet. Bildeteksten under oppgir turens form og laveste og høyeste punkt. Samme tegning brukes i en liten variant (maks 420 px) i Turoppsummering. Søk har i stedet et kart over Oslomarka med startpunktene (kort med `surface-alt`, 1 px `border`, `rounded.xl`, **ingen bildetekst**; interaktivt, se Søk).
 - **Nivåmerke** (`nivamerke`): et rektangulært merke i nivåfargen med nivåteksten («Grønn – lett» osv.) og et lite ikon. Den faste nivåforklaringen står ved siden av i `caption`. I mørk modus får Svart en innvendig kant.
 - **Turtype-treff** (`turtype-treff`): en pille i `accent-soft` med kant og solikon i `accent`. Teksten står i `text` med vekt 600.
 - **Formmerke** (`formmerke`): en pille i `surface-alt` med «Rundtur» eller «Tur-retur».

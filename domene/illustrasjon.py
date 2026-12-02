@@ -1,8 +1,8 @@
-"""Turillustrasjon: punktene for rute og høydeprofil i en fast `viewBox` (FR-6, UX-DR12).
+"""Turillustrasjon: høydeprofilen med tall, akse og markører i en fast `viewBox` (FR-6, UX-DR12).
 
 Ren og deterministisk: samme tur gir samme tegning, uten database, nettverk eller klokke.
 Bare standardbiblioteket. Malene tegner formene som inline SVG, og fargene kommer fra
-CSS-klasser. Formatet følger mockupen `key-turforslag.html`: rute 96×72 og profil 300×76.
+CSS-klasser. Profilen er 470×140. Rutesilhuetten er tatt bort, for kartet viser ruten.
 """
 
 import math
@@ -10,32 +10,47 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from domene.tur import Tur
+from domene.tur import Form, Tur
 
-RUTE_BREDDE = 96  # FR-6
-RUTE_HOYDE = 72
-PROFIL_BREDDE = 300
-PROFIL_HOYDE = 76
+PROFIL_BREDDE = 470
+PROFIL_HOYDE = 140
 MAKS_PUNKTER = 200
 
-_RUTE_MARG = 9.0  # linje 3 px og startprikk (r 5 + kant 2) skal ligge innenfor
-_PROFIL_MARG_X = 2.0
-_PROFIL_TOPP = 24.0  # som i mockupen: høyeste punkt under solen
-_PROFIL_BUNN = 68.0
+_MARG_VENSTRE = 46.0  # plass til høydetallene («420 m») til venstre for flaten
+_MARG_HOYRE = 10.0
+_MARG_TOPP = 16.0
+_MARG_BUNN = 30.0  # plass til avstandsaksen under grunnlinjen
+_MIN_SPENN_M = 50.0  # en flat tur skal se flat ut, ikke som et fjell
+
 
 Punkt = tuple[float, float]
 
 
 @dataclass(frozen=True)
-class Illustrasjon:  # FR-6
-    """Ferdige punkter i `viewBox` og stiene (`d`-verdier) for SVG-formene."""
+class Akseetikett:  # FR-6
+    x: float
+    tekst: str
+    anker: str  # SVG text-anchor: start, middle eller end
 
-    rute: tuple[Punkt, ...]
-    start: Punkt
+
+@dataclass(frozen=True)
+class Illustrasjon:  # FR-6
+    """Ferdige punkter i `viewBox`, stiene (`d`-verdier) og tekstene for høydeprofilen."""
+
     profil: tuple[Punkt, ...]
-    rute_sti: str
     profil_sti: str
     profil_flate: str  # profilen lukket ned til bunnen, for fyllet
+    start: Punkt
+    slutt: Punkt
+    topp: Punkt | None  # toppunktet, bare når det ikke ligger rett ved start eller slutt
+    hoyeste_y: float
+    laveste_y: float
+    hoyeste_tekst: str  # «420 m», samme avrunding som bildeteksten
+    laveste_tekst: str
+    grunnlinje_y: float
+    flate_x0: float
+    flate_x1: float
+    akse: tuple[Akseetikett, ...]
 
 
 def _indekser(antall: int, maks: int, ekstra: tuple[int, ...] = ()) -> list[int]:
@@ -51,63 +66,77 @@ def _sti(punkter: tuple[Punkt, ...]) -> str:
     return "M" + " L".join(f"{x:g},{y:g}" for x, y in punkter)
 
 
-def _rute(geometry: tuple[tuple[float, ...], ...]) -> tuple[Punkt, ...]:
-    valgt = [geometry[i] for i in _indekser(len(geometry), MAKS_PUNKTER)]
-    midt_lat = sum(p[1] for p in geometry) / len(geometry)
-    k = math.cos(math.radians(midt_lat))
-    xs = [p[0] * k for p in valgt]
-    ys = [p[1] for p in valgt]  # nord er opp, så y snus under
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    bredde, hoyde = x1 - x0, y1 - y0
-    flate_b, flate_h = RUTE_BREDDE - 2 * _RUTE_MARG, RUTE_HOYDE - 2 * _RUTE_MARG
-    grenser = [flate / d for flate, d in ((flate_b, bredde), (flate_h, hoyde)) if d > 0]
-    skala = min(grenser, default=0.0)  # ingen utstrekning: ett punkt midt i flaten
-    midt_x, midt_y = (x0 + x1) / 2, (y0 + y1) / 2
-    return tuple(
-        (
-            round(RUTE_BREDDE / 2 + (x - midt_x) * skala, 1),
-            round(RUTE_HOYDE / 2 - (y - midt_y) * skala, 1),
-        )
-        for x, y in zip(xs, ys, strict=True)
-    )
-
-
-def _profil(profil: tuple[tuple[float, float], ...]) -> tuple[Punkt, ...]:
+def _profil(
+    profil: tuple[tuple[float, float], ...],
+) -> tuple[tuple[Punkt, ...], float, float, float, float]:
+    """Skalerte punkter, og høyeste og laveste y. Vertikalen er minst `_MIN_SPENN_M` høy."""
     hoyder = [h for _, h in profil]
     ekstra = (hoyder.index(min(hoyder)), hoyder.index(max(hoyder)))
     valgt = [profil[i] for i in _indekser(len(profil), MAKS_PUNKTER, tuple(sorted(set(ekstra))))]
     avstander = [a for a, _ in valgt]
     a0, a1 = min(avstander), max(avstander)
     h0, h1 = min(hoyder), max(hoyder)
-    bredde = PROFIL_BREDDE - 2 * _PROFIL_MARG_X
+    midt = (h0 + h1) / 2
+    lo, hi = (
+        (h0, h1) if h1 - h0 >= _MIN_SPENN_M else (midt - _MIN_SPENN_M / 2, midt + _MIN_SPENN_M / 2)
+    )
+    x_min, x_maks = _MARG_VENSTRE, PROFIL_BREDDE - _MARG_HOYRE
+    y_topp, y_bunn = _MARG_TOPP, PROFIL_HOYDE - _MARG_BUNN
+
+    def y(hoyde: float) -> float:
+        return round(y_bunn - (hoyde - lo) / (hi - lo) * (y_bunn - y_topp), 1)
+
     punkter = []
     for i, (avstand, hoyde) in enumerate(valgt):
         if a1 > a0:
-            x = _PROFIL_MARG_X + (avstand - a0) / (a1 - a0) * bredde
+            x = x_min + (avstand - a0) / (a1 - a0) * (x_maks - x_min)
         else:
-            x = _PROFIL_MARG_X + i / (len(valgt) - 1) * bredde
-        if h1 > h0:
-            y = _PROFIL_BUNN - (hoyde - h0) / (h1 - h0) * (_PROFIL_BUNN - _PROFIL_TOPP)
-        else:
-            y = PROFIL_HOYDE / 2
-        punkter.append((round(x, 1), round(y, 1)))
-    return tuple(punkter)
+            x = x_min + i / (len(valgt) - 1) * (x_maks - x_min)
+        punkter.append((round(x, 1), y(hoyde)))
+    return tuple(punkter), y(h1), y(h0), a0, a1
 
 
 def lag_illustrasjon(tur: Tur) -> Illustrasjon | None:  # FR-6
-    """Illustrasjonen for turen, eller `None` når rute eller profil har færre enn to punkter."""
+    """Høydeprofilen for turen, eller `None` når rute eller profil har færre enn to punkter."""
     if len(tur.geometry) < 2 or len(tur.hoydeprofil) < 2:
         return None
-    rute = _rute(tur.geometry)
-    profil = _profil(tur.hoydeprofil)
+    # Lokal import: domene.tekst importerer denne modulen.
+    from domene.tekst import formater_lengde, laveste_og_hoyeste
+
+    profil, hoyeste_y, laveste_y, a0, a1 = _profil(tur.hoydeprofil)
+    laveste, hoyeste = laveste_og_hoyeste(tur.hoydeprofil)
     sti = _sti(profil)
+    x0, x1 = profil[0][0], profil[-1][0]
+    topp = min(profil, key=lambda punkt: punkt[1])
+    # Toppunktet får egen ring bare når det ligger et stykke fra start og slutt.
+    ring = topp if abs(topp[0] - x0) > 12 and abs(topp[0] - x1) > 12 else None
+    lengde = round(a1 - a0)
+    if tur.form == Form.TUR_RETUR:  # profilen dekker én vei, så enden er snupunktet
+        akse = (
+            Akseetikett(x0, "Start", "start"),
+            Akseetikett(x1, f"Snu {formater_lengde(lengde)}", "end"),
+        )
+    else:
+        akse = (
+            Akseetikett(x0, "Start", "start"),
+            Akseetikett(round((x0 + x1) / 2, 1), formater_lengde(round(lengde / 2)), "middle"),
+            Akseetikett(x1, formater_lengde(lengde), "end"),
+        )
     return Illustrasjon(
-        rute=rute,
-        start=rute[0],
         profil=profil,
-        rute_sti=_sti(rute),
         profil_sti=sti,
-        profil_flate=f"{sti} V{PROFIL_HOYDE} H{profil[0][0]:g} Z",
+        profil_flate=f"{sti} V{PROFIL_HOYDE - _MARG_BUNN:g} H{x0:g} Z",
+        start=profil[0],
+        slutt=profil[-1],
+        topp=ring,
+        hoyeste_y=hoyeste_y,
+        laveste_y=laveste_y,
+        hoyeste_tekst=f"{hoyeste} m",
+        laveste_tekst=f"{laveste} m",
+        grunnlinje_y=PROFIL_HOYDE - _MARG_BUNN,
+        flate_x0=_MARG_VENSTRE,
+        flate_x1=PROFIL_BREDDE - _MARG_HOYRE,
+        akse=akse,
     )
 
 

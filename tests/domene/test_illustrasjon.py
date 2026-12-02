@@ -1,4 +1,4 @@
-"""Turillustrasjon: punktene for rute og høydeprofil (story 6.1, FR-6, UX-DR12)."""
+"""Turillustrasjon: høydeprofilen med tall, akse og markører (story 6.1, FR-6, UX-DR12)."""
 
 import json
 import math
@@ -14,8 +14,6 @@ from domene.illustrasjon import (
     MAKS_PUNKTER,
     PROFIL_BREDDE,
     PROFIL_HOYDE,
-    RUTE_BREDDE,
-    RUTE_HOYDE,
     _boks,
     lag_illustrasjon,
     lag_sokkart,
@@ -57,88 +55,61 @@ class IllustrasjonTest(unittest.TestCase):
     def test_vanlig_tur_ligger_innenfor_viewbox(self):  # FR-6
         ill = lag_illustrasjon(BASIS)
         self.assertIsNotNone(ill)
-        self.assertTrue(innenfor(ill.rute, RUTE_BREDDE, RUTE_HOYDE))
         self.assertTrue(innenfor(ill.profil, PROFIL_BREDDE, PROFIL_HOYDE))
-        self.assertEqual(ill.start, ill.rute[0])
-        self.assertTrue(ill.rute_sti.startswith("M"))
+        self.assertEqual(ill.start, ill.profil[0])
+        self.assertEqual(ill.slutt, ill.profil[-1])
+        self.assertTrue(ill.profil_sti.startswith("M"))
         self.assertIn(" L", ill.profil_sti)
         self.assertTrue(ill.profil_flate.endswith("Z"))
 
-    def test_lik_malestokk_og_nord_opp(self):  # FR-6
-        # 0,02 grader bred og 0,02 grader høy. Ved 60° N er lengdegraden halvparten så lang.
-        geometri = ((10.0, 60.0), (10.02, 60.0), (10.02, 60.02), (10.0, 60.02))
-        ill = lag_illustrasjon(tur(geometry=geometri))
-        (x0, y0), (x1, y1), (_, y2), _ = ill.rute
-        bredde, hoyde = x1 - x0, y0 - y2
-        self.assertAlmostEqual(bredde / hoyde, math.cos(math.radians(60.01)), delta=0.02)
-        self.assertGreater(y0, y2)  # nord (høyere breddegrad) er oppover, altså lavere y
-        self.assertEqual(y0, y1)
+    def test_hoydetall_har_samme_avrunding_som_bildeteksten(self):  # FR-6, UX-DR15
+        ill = lag_illustrasjon(tur(hoydeprofil=((0.0, 244.7), (1500.0, 419.2), (3000.0, 244.7))))
+        self.assertEqual((ill.laveste_tekst, ill.hoyeste_tekst), ("240 m", "420 m"))
+        self.assertLess(ill.hoyeste_y, ill.laveste_y)
 
-    def test_rute_er_sentrert(self):  # FR-6
+    def test_rundtur_har_start_midt_og_slutt_pa_aksen(self):  # FR-6
         ill = lag_illustrasjon(BASIS)
-        xs = [x for x, _ in ill.rute]
-        ys = [y for _, y in ill.rute]
-        self.assertAlmostEqual((min(xs) + max(xs)) / 2, RUTE_BREDDE / 2, delta=0.1)
-        self.assertAlmostEqual((min(ys) + max(ys)) / 2, RUTE_HOYDE / 2, delta=0.1)
+        self.assertEqual([e.tekst for e in ill.akse], ["Start", "1,5 km", "3 km"])
+        self.assertEqual([e.anker for e in ill.akse], ["start", "middle", "end"])
+        self.assertEqual(ill.akse[0].x, ill.start[0])
+        self.assertEqual(ill.akse[-1].x, ill.slutt[0])
+
+    def test_tur_retur_har_snupunkt_i_stedet_for_total_lengde(self):  # FR-6
+        ill = lag_illustrasjon(tur(form=Form.TUR_RETUR))
+        self.assertEqual([e.tekst for e in ill.akse], ["Start", "Snu 3 km"])
+
+    def test_toppunkt_far_ring_bare_nar_det_ligger_et_stykke_fra_start_og_slutt(self):  # FR-6
+        self.assertEqual(lag_illustrasjon(BASIS).topp, (253.0, 16.0))
+        stigning = tur(hoydeprofil=((0.0, 100.0), (1500.0, 150.0), (3000.0, 300.0)))
+        self.assertIsNone(lag_illustrasjon(stigning).topp)
 
     def test_nedsampling_til_hoyst_200_med_ender_og_ytterpunkter(self):  # FR-6
         n = 1000
-        geometri = tuple((10 + i * 1e-4, 60 + math.sin(i / 50) * 0.01) for i in range(n))
         profil = tuple((float(i * 10), 100 + math.sin(i / 37) * 50) for i in range(n))
         profil = profil[:333] + ((3330.0, 1.0),) + profil[333:]  # laveste et sted midt i
         profil = profil[:777] + ((7770.0, 999.0),) + profil[777:]  # og høyeste
-        ill = lag_illustrasjon(tur(geometry=geometri, hoydeprofil=profil))
-        self.assertLessEqual(len(ill.rute), MAKS_PUNKTER)
+        ill = lag_illustrasjon(tur(hoydeprofil=profil))
         self.assertLessEqual(len(ill.profil), MAKS_PUNKTER)
-        self.assertGreater(len(ill.rute), 100)
+        self.assertGreater(len(ill.profil), 100)
         hoyder = [y for _, y in ill.profil]
-        self.assertEqual(min(hoyder), 24.0)  # høyeste punkt er med, øverst i flaten
-        self.assertEqual(max(hoyder), 68.0)  # laveste punkt er med, nederst
-        self.assertEqual(ill.profil[0][0], 2.0)
-        self.assertEqual(ill.profil[-1][0], PROFIL_BREDDE - 2.0)
+        self.assertEqual(min(hoyder), 16.0)  # høyeste punkt er med, øverst i flaten
+        self.assertEqual(max(hoyder), 110.0)  # laveste punkt er med, nederst (grunnlinjen)
+        self.assertEqual(ill.profil[0][0], 46.0)
+        self.assertEqual(ill.profil[-1][0], PROFIL_BREDDE - 10.0)
 
-    def test_nedsampling_beholder_forste_og_siste_rutepunkt(self):  # FR-6
-        # 500 punkter på en diagonal mot nordøst: første er lengst sørvest, siste lengst nordøst.
-        n = 500
-        geometri = tuple((10 + i * 1e-4, 60 + i * 1e-4) for i in range(n))
-        ill = lag_illustrasjon(tur(geometry=geometri))
-        self.assertLessEqual(len(ill.rute), MAKS_PUNKTER)
-        self.assertLess(len(ill.rute), n)
-        forste, siste = ill.rute[0], ill.rute[-1]
-        # Første punkt er sørvest (lavest x, høyest y), siste nordøst (høyest x, lavest y).
-        self.assertEqual(forste[0], min(x for x, _ in ill.rute))
-        self.assertEqual(forste[1], max(y for _, y in ill.rute))
-        self.assertEqual(siste[0], max(x for x, _ in ill.rute))
-        self.assertEqual(siste[1], min(y for _, y in ill.rute))
-        # De skalerte originalpunktene: samme figur som av bare første og siste punkt.
-        ende = lag_illustrasjon(tur(geometry=(geometri[0], geometri[-1])))
-        self.assertEqual((forste, siste), (ende.rute[0], ende.rute[-1]))
-        self.assertEqual(ill.start, forste)
-
-    def test_flat_profil_er_en_vannrett_linje_midt_i_flaten(self):  # FR-6, NFR-2
+    def test_flat_profil_far_minst_50_m_spenn_og_ligger_midt_i_flaten(self):  # FR-6, NFR-2
         ill = lag_illustrasjon(tur(hoydeprofil=((0.0, 150.0), (1000.0, 150.0), (2000.0, 150.0))))
-        self.assertEqual({y for _, y in ill.profil}, {PROFIL_HOYDE / 2})
+        self.assertEqual({y for _, y in ill.profil}, {63.0})  # midt mellom 16 og 110
         self.assertTrue(innenfor(ill.profil, PROFIL_BREDDE, PROFIL_HOYDE))
+
+    def test_liten_hoydeforskjell_ser_flat_ut(self):  # FR-6
+        liten = lag_illustrasjon(tur(hoydeprofil=((0.0, 190.0), (1000.0, 200.0), (2000.0, 190.0))))
+        stor = lag_illustrasjon(tur(hoydeprofil=((0.0, 100.0), (1000.0, 300.0), (2000.0, 100.0))))
+        self.assertLess(liten.laveste_y - liten.hoyeste_y, (stor.laveste_y - stor.hoyeste_y) / 2)
 
     def test_profil_uten_avstand_gir_ikke_deling_pa_null(self):  # NFR-2
         ill = lag_illustrasjon(tur(hoydeprofil=((5.0, 100.0), (5.0, 200.0))))
         self.assertTrue(innenfor(ill.profil, PROFIL_BREDDE, PROFIL_HOYDE))
-
-    def test_tur_retur_langs_samme_vei(self):  # FR-6, NFR-2
-        ut = ((10.0, 60.0), (10.01, 60.005), (10.02, 60.01))
-        ill = lag_illustrasjon(tur(form=Form.TUR_RETUR, geometry=ut + ut[-2::-1]))
-        self.assertTrue(innenfor(ill.rute, RUTE_BREDDE, RUTE_HOYDE))
-
-    def test_rett_nord_sor(self):  # FR-6, NFR-2
-        ill = lag_illustrasjon(tur(geometry=((10.0, 60.0), (10.0, 60.01), (10.0, 60.02))))
-        self.assertTrue(innenfor(ill.rute, RUTE_BREDDE, RUTE_HOYDE))
-        self.assertEqual({x for x, _ in ill.rute}, {RUTE_BREDDE / 2})
-
-    def test_rett_ost_vest_og_ett_punkt_gjentatt(self):  # NFR-2
-        ost_vest = lag_illustrasjon(tur(geometry=((10.0, 60.0), (10.02, 60.0))))
-        self.assertTrue(innenfor(ost_vest.rute, RUTE_BREDDE, RUTE_HOYDE))
-        samme = lag_illustrasjon(tur(geometry=((10.0, 60.0), (10.0, 60.0))))
-        self.assertTrue(innenfor(samme.rute, RUTE_BREDDE, RUTE_HOYDE))
 
     def test_faerre_enn_to_punkter_gir_ingen_illustrasjon(self):  # FR-6, NFR-2
         self.assertIsNone(lag_illustrasjon(tur(geometry=((10.0, 60.0),))))
