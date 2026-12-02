@@ -149,7 +149,7 @@ I tillegg, utenfor det dokumentet:
 - Jeg kunne forklart brukerflyten, men svært lite om byggingen og koden som ligger til grunn. Jeg hadde ingen kompetanse på dette i forkant. Jeg har dessuten skrevet en bacheloroppgave parallelt, og har derfor dessverre hatt svært begrenset kapasitet til å fordype meg i teoriene og pensum som har vært tilgjengelig.
 
 **Kreativitet og problemløsning:**
-- Belegg: KI diktet opp en eksempeltur og et tidsestimat i mockene (rettet), og forslaget om KI-grense var 10 kall per økt (du valgte 20 per 60 minutter per nettleser) (`.memlog.md`, L991).
+- Belegg: KI diktet opp en eksempeltur og et tidsestimat i mockene (rettet), og forslaget om KI-grense var 10 kall per økt (jeg valgte 20 per 60 minutter per nettleser) (`.memlog.md`, L991).
 - KI påvirket valgene mine ved at det hele tiden stod «recommended». Det kunne potensielt blitt skummelt, for med manglende kompetanse valgte jeg som hovedregel det KI anbefalte, men ikke uten unntak (se KI-grensen over). Den manglende kompetansen gjorde meg derfor svært avhengig av KI sine vurderinger og innspill for å ta valg og bygge applikasjonen.
 
 ### 4.3 Sammenligning: Med og uten KI
