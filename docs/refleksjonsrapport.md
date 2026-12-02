@@ -132,7 +132,7 @@ I tillegg, utenfor det dokumentet:
 - Belegg: BMAD-workflowene stilte spørsmål underveis (coaching), og de åpne spørsmålene i spec tvang fram valg.
 - Da jeg oppdaget at BMAD har en party mode, brukte jeg den når jeg trengte det. Den hjalp meg å forstå vurderingene bak et valg og hva ulike løsninger eller alternativer ville innebære. Den hjalp meg også å forstå hva jeg valgte bort. Før jeg fant party mode, brukte jeg KI til å svare på spørsmål om hva ulike beslutninger ville bety.
 - Belegg: party-runder ved Story 1.5–1.8 (L981, L980, L979, L978), blant annet runden om de åpne spørsmålene i spec for 1.8 (L978) og `_bmad-output/party-mode/2026-11-23-rundt-bordet-story-1-5.html`.
-- `[DIN REFLEKSJON: legg gjerne til ett konkret valg der party mode eller en forklaring endret hva du valgte]`
+- Et konkret eksempel er Story 1.8 (L978, PR #31). I party-runden om de åpne spørsmålene i spec-en oppdaget Mary at den svarte og den røde turen (580 og 575 minutter) aldri kunne foreslås med maks varighet på 8 timer. Jeg valgte da 12 timer (valg 4B), og det endret PRD-en fra «1–8 t» til «1–12 t», valglista for Varighet i EXPERIENCE.md og epics.md. Jeg valgte også at Ola alltid får en tur når det finnes en, og at meldingen skal si «passer søket ditt».
 
 **Kvalitet på koden:**
 - Belegg: tre review-lag på hver story, 1186 tester, `ruff`, og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
