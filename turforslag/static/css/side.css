@@ -1533,13 +1533,6 @@ fieldset.skjemafelt legend {
   border-radius: var(--rounded-md);
 }
 
-.turillustrasjon-tegning {
-  display: grid;
-  grid-template-columns: minmax(0, 96fr) minmax(0, 300fr);
-  gap: var(--spacing-3);
-  align-items: end;
-}
-
 .turillustrasjon svg {
   display: block;
   width: 100%;
@@ -1551,7 +1544,6 @@ fieldset.skjemafelt legend {
   color: var(--text);
 }
 
-.illu-rute-linje,
 .illu-profil-linje {
   fill: none;
   stroke: var(--primary);
@@ -1566,13 +1558,25 @@ fieldset.skjemafelt legend {
   stroke-width: 2;
 }
 
-.illu-sol {
-  fill: var(--sun);
+/* Åpen ring: slutt, snupunkt eller toppunkt. */
+.illu-ring {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 2.5;
 }
 
-.illu-asene {
-  fill: var(--gradient-2);
-  fill-opacity: 0.28;
+.illu-hjelpelinje {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.7;
+}
+
+.illu-tekst {
+  fill: var(--text-muted);
+  font-family: var(--caption-font-family);
+  font-size: 14px;
 }
 
 .illu-profil-flate {
@@ -1588,7 +1592,7 @@ fieldset.skjemafelt legend {
 
 /* Liten variant i Turoppsummering: uten bildetekst, under teksten på kortet. */
 .turillustrasjon-liten {
-  max-width: 320px;
+  max-width: 420px;
   margin-top: var(--spacing-3);
 }
 

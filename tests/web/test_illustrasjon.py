@@ -48,12 +48,14 @@ class ForslagIllustrasjonTest(TestCase):
         self.assertIn("<figcaption", figur)
         self.assertIn(BILDETEKST, figur)
         svger = SVG.findall(figur)
-        self.assertEqual(len(svger), 2)
+        self.assertEqual(len(svger), 1)
         for svg in svger:
             self.assertIn('aria-hidden="true"', svg)
             self.assertIn('focusable="false"', svg)
-        self.assertIn('viewBox="0 0 96 72"', svger[0])
-        self.assertIn('viewBox="0 0 300 76"', svger[1])
+        # Høydetallene på aksen er de samme som i bildeteksten (UX-DR15).
+        self.assertIn(">270 m</text>", svger[0])
+        self.assertIn(">210 m</text>", svger[0])
+        self.assertIn('viewBox="0 0 470 140"', svger[0])
 
     def test_svg_har_ingen_farger_style_title_skript_eller_lenker(self, _):  # AR-17
         _, svar = self.forslag()
@@ -122,10 +124,8 @@ class ForslagIllustrasjonTest(TestCase):
     def test_mange_punkter_gir_hoyst_200_per_linje(self, _):  # FR-6
         turdata.lagre_turer([lang_tur("utsikt-kort", turtyper=("utsikt",), navn="Åsen utsikt")])
         _, svar = self.forslag()
-        linjer = re.findall(
-            r'<path class="illu-(?:rute|profil)-linje" d="([^"]+)"', svar.content.decode()
-        )
-        self.assertEqual(len(linjer), 2)
+        linjer = re.findall(r'<path class="illu-profil-linje" d="([^"]+)"', svar.content.decode())
+        self.assertEqual(len(linjer), 1)
         for linje in linjer:
             self.assertLessEqual(linje.count("L") + 1, 200)
             self.assertGreater(linje.count("L"), 100)
@@ -315,7 +315,7 @@ class TuroppsummeringIllustrasjonTest(TestCase):
         (kort,) = re.findall(r'<section class="turoppsummering".*?</section>', html, re.DOTALL)
         self.assertIn("turillustrasjon-liten", kort)
         self.assertIn('aria-hidden="true"', kort)
-        self.assertEqual(len(SVG.findall(kort)), 2)
+        self.assertEqual(len(SVG.findall(kort)), 1)
         self.assertNotIn("figcaption", kort)
         self.assertIn("Rute: © ", kort)
 
