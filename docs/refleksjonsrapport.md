@@ -25,14 +25,14 @@ Hovedmålet var å vise at KI kan brukes til å tolke et ønske og forklare et f
 
 ### 2.2 Arbeidsmetodikk
 
-Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 71 sesjonslogger pluss `issues.md`), og i git står Hannah Eriksen for 471 av 477 commits (352 under ett navn og 119 under en annen git-identitet, som er GitHubs merge-commits av hennes egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen: oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD. Rollefordeling, møter og samarbeidsverktøy utenom Git og GitHub har ingen kilde i repoet `[MANGLER KILDE: samarbeid med andre, hvis noe]`.
+Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 71 sesjonslogger pluss `issues.md`), og i git står jeg, Hannah Eriksen, for 471 av 477 commits (352 under ett navn og 119 under en annen git-identitet, som er GitHubs merge-commits av mine egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen: oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD. Rollefordeling, møter og samarbeidsverktøy utenom Git og GitHub har ingen kilde i repoet `[MANGLER KILDE: samarbeid med andre, hvis noe]`.
 
 Arbeidet fulgte BMAD-metoden og et fast mønster, slik det står i sesjonsloggene og i `CLAUDE.md`:
-- **Plan før kode.** Hver story fikk en spec (`_bmad-output/implementation-artifacts/spec-*.md`) med akseptkriterier, «Never»-regler og åpne spørsmål. Hannah godkjente spec og svarte på åpne spørsmål før noe ble implementert.
-- **KI skriver, Hannah styrer.** Claude Code skrev kode, tester og dokumenter. Kartlegging og research gikk til subagenter, selve implementeringen til en egen subagent, og tre review-lag (Blind Hunter, Edge Case Hunter og Verification Gap) gikk gjennom resultatet. Funn ble rettet, utsatt eller avvist med begrunnelse i spec-filas «Review Triage Log».
-- **Én gren og én PR per story.** Push og PR skjedde bare når Hannah ba om det, og hun merget selv. Etter merge ble stories satt til ferdig i en egen status-PR.
+- **Plan før kode.** Hver story fikk en spec (`_bmad-output/implementation-artifacts/spec-*.md`) med akseptkriterier, «Never»-regler og åpne spørsmål. Jeg godkjente spec og svarte på åpne spørsmål før noe ble implementert.
+- **KI skriver, jeg styrer.** Claude Code skrev kode, tester og dokumenter. Kartlegging og research gikk til subagenter, selve implementeringen til en egen subagent, og tre review-lag (Blind Hunter, Edge Case Hunter og Verification Gap) gikk gjennom resultatet. Funn ble rettet, utsatt eller avvist med begrunnelse i spec-filas «Review Triage Log».
+- **Én gren og én PR per story.** Push og PR skjedde bare når jeg ba om det, og jeg merget selv. Etter merge ble stories satt til ferdig i en egen status-PR.
 - **Sesjonslogg etter hver økt** (skillen `sesjonslogg`): Oppgave, Plan, Resultat og åpne punkter, med åpne punkter også i `issues.md`.
-- **Hannah som produkteier:** hun godkjente kravlister, brukertekster ([ASSUMPTION]-merkene i koden gjelder tekster hun ikke hadde godkjent ennå) og alle kravendringer.
+- **Jeg som produkteier:** jeg godkjente kravlister, brukertekster ([ASSUMPTION]-merkene i koden gjelder tekster jeg ikke hadde godkjent ennå) og alle kravendringer.
 
 Tall (git, 01.12.2026): 477 commits mellom 07.09 og 01.12.2026, 119 PR-er, 339 av commitsene etter at implementeringen startet 22.11, og flest på én dag 27.11 (94). Antall tester gikk fra 47 (story 1.1) til 1186 (siste kjøring).
 
@@ -52,22 +52,22 @@ Tall (git, 01.12.2026): 477 commits mellom 07.09 og 01.12.2026, 119 PR-er, 339 a
 **Fase 1: Planlegging (07.09 – 22.11.2026)**
 
 Kronologi (L### og commit fra git/loggene):
-1. **Product brief** (engelsk, 17.09) og faglærers tilbakemelding 06.10. Hannah fulgte den opp 19.10 (norsk versjon, avgrenset til nybegynnere i Oslo-området, kuratert turdatabase, lærende personalisering flyttet til visjon) etter en egen endringsplan (`docs/endringsplan-product-brief.md`; commit f2966a6, 4d6b90c, 58ed9ef). Faglærer foreslo Molde-regionen, men Hannah valgte Oslo-området: hun bor rett utenfor Oslo og er kjent i området, så det ville vært unaturlig å velge Molde. Hannah brukte Claude i VS Code til å skrive, men ga tydelige rammer og styrte prosessen. Endringene var et resultat av tilbakemeldingen og anbefalingene i den, og Claude tolket og sammenlignet anbefalingene med briefen. `[MANGLER KILDE: ordrette prompter. Loggene starter først 27.10.]`
+1. **Product brief** (engelsk, 17.09) og faglærers tilbakemelding 06.10. Jeg fulgte den opp 19.10 (norsk versjon, avgrenset til nybegynnere i Oslo-området, kuratert turdatabase, lærende personalisering flyttet til visjon) etter en egen endringsplan (`docs/endringsplan-product-brief.md`; commit f2966a6, 4d6b90c, 58ed9ef). Faglærer foreslo Molde-regionen, men jeg valgte Oslo-området: jeg bor rett utenfor Oslo og er kjent i området, så det ville vært unaturlig å velge Molde. Jeg brukte Claude i VS Code til å skrive, men ga tydelige rammer og styrte prosessen. Endringene var et resultat av tilbakemeldingen og anbefalingene i den, og Claude tolket og sammenlignet anbefalingene med briefen. `[MANGLER KILDE: ordrette prompter. Loggene starter først 27.10.]`
 2. **BMAD installert** 27.10 (L999, v6.12.4, 29 skills).
 3. **Teknisk research** 29.10 med `bmad-deep-recon` (L997): kan en kuratert database med 20–30 nybegynnerturer bygges fra åpne data? Valg: Turrutebasen fremfor OSM, og Kartverkets høyde-API. Ingen kilde hadde brukbar gradering, så turnivå settes av egne regler. Av 8 påstander var 3 verifisert, 4 uverifisert og 1 motbevist.
-4. **PRD** 29.10 – 07.11 med `bmad-prd` (L996): uttrekk av kilder med tre subagenter, coaching gjennom brukerreisene, verifisering av graderingen mot Merkehåndboka, tre review-runder og Hannahs triage-beslutninger. Resultat: 21 krav og 8 ikke-funksjonelle krav (v1.0).
+4. **PRD** 29.10 – 07.11 med `bmad-prd` (L996): uttrekk av kilder med tre subagenter, coaching gjennom brukerreisene, verifisering av graderingen mot Merkehåndboka, tre review-runder og mine triage-beslutninger. Resultat: 21 krav og 8 ikke-funksjonelle krav (v1.0).
 5. **UX** 06.11 med `bmad-ux` (L995): fargetemaer i to runder (Granskog, så Mosegrønn), tre designretninger, wireframes og mockups, 78 beslutninger i `.memlog.md`. Wireframes ble gjort om til SVG 13.11 (L990).
 6. **Arkitektur** 08.11 med `bmad-architecture` (L993) og fire gjennomganger: Django-monolitt med SQLite, Leaflet og Kartverkets fliser, Claude Haiku. Forkastet: FastAPI med React, Next.js, Flask, OSM-fliser og Gemini gratis.
 7. **Faglærers tilbakemelding på PRD** 12.11 og oppfølging samme dag, ett punkt per commit (L991, PRD v1.4–v1.9): sperre og heving i nivåreglene, KI-grense og logging, 15 turer i P1 og 16–30 i P2, kuttrekkefølge.
 8. **Publisering på Vercel** 15.11 (L988), etter at faglærer krevde at appen må være publisert for å vurderes: Neon via Vercel, testbruker på nett, en Neon-gren per PR (PRD v1.10, AD-15). Samme dag ble `technology.md` verifisert (L989).
 9. **Epics og stories** 15.11 (L987): seks epics og 41 stories, skrevet delvis av subagenter og validert i to runder (fire blokkerende funn i første runde, ingen i andre).
-10. **Readiness-sjekk** 22.11 (L986) med `bmad-sprint-planning` og `bmad-correct-course`: 82 rettinger i åtte filer (`sprint-change-proposal-2026-11-22.md`), og Hannah valgte å rette planen før implementeringen startet.
+10. **Readiness-sjekk** 22.11 (L986) med `bmad-sprint-planning` og `bmad-correct-course`: 82 rettinger i åtte filer (`sprint-change-proposal-2026-11-22.md`), og jeg valgte å rette planen før implementeringen startet.
 
-Hvordan KI ble brukt: Claude Code kjørte BMAD-workflowene i dialog med Hannah, og subagenter leste kilder, gjorde research og skrev utkast. Hannah svarte på åpne spørsmål og avgjorde. Loggene har bare sammendrag av oppgaven, ikke ordrette prompter `[MANGLER KILDE: ordrette prompter]`.
+Hvordan KI ble brukt: Claude Code kjørte BMAD-workflowene i dialog med meg, og subagenter leste kilder, gjorde research og skrev utkast. Jeg svarte på åpne spørsmål og avgjorde. Loggene har bare sammendrag av oppgaven, ikke ordrette prompter `[MANGLER KILDE: ordrette prompter]`.
 
 **Fase 2: Utvikling (22.11 – 01.12.2026)**
 
-Hver story gikk gjennom samme steg: (1) ny gren fra `main`, (2) `bmad-build` med epic-kontekst og spec, (3) Hannah godkjenner spec og tekster, (4) implementering i subagent, (5) tre review-lag og triage, (6) tester, `ruff` og sjekk i Chrome, (7) commit og sesjonslogg, (8) push og PR når Hannah ber om det, (9) merge og en egen status-PR. Tidslinjen (PR-nummer):
+Hver story gikk gjennom samme steg: (1) ny gren fra `main`, (2) `bmad-build` med epic-kontekst og spec, (3) jeg godkjenner spec og tekster, (4) implementering i subagent, (5) tre review-lag og triage, (6) tester, `ruff` og sjekk i Chrome, (7) commit og sesjonslogg, (8) push og PR når jeg ber om det, (9) merge og en egen status-PR. Tidslinjen (PR-nummer):
 - **Epic 1** (22.–26.11): appen starter lokalt (#24), publisering (#25), turnivå og tid (#27), byggeskriptet og turdatabasen (#28–#30), utvalg og første forslag (#31, #34), kart (#35), nytt forslag og hjelp ved ingen treff (#37, #39). `bmad-correct-course` 26.11 ga varighet 1–12 timer (#32, L977).
 - **Epic 2 og 3** (27.11): konto, registrering, historikk og sletting (#42–#52), nivåregler, begrunnelse, testbruker og turtypepreferanse (#54–#62).
 - **Epic 4** (27.–30.11): KI-tjenesten, validering, logging og grense (#66–#72), KI skriver begrunnelsen (#74), prompt-justering (#76), fritekstønske (#98, #100).
@@ -75,7 +75,7 @@ Hver story gikk gjennom samme steg: (1) ny gren fra `main`, (2) `bmad-build` med
 - **Epic 6** (28.11 – 01.12): brukertest med tre nybegynnere (#77–#79), UU og mobil i Chrome (#82), README i rent miljø og nettlesermatrise (#81–#91), turillustrasjon, mørk modus og fremgangslinje (#102–#106), turer 16–24 (#110, #111), klikkbart kart (#112) og oppfølging av brukertest (#113, #114).
 - **Sluttspurt** (01.12): README, KI-styring, opprydding og PRD-avstemming (#115–#119).
 
-Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet av Claude Code og subagenter etter spec. Hannah godkjente spec, tekster og kravendringer, bestemte kuttrekkefølge og avviste forslag (eksempler i 3.3 og i `docs/ki-styring.md`). `[MANGLER KILDE: bruk av bmad-retrospective er ikke funnet i loggene.]`
+Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet av Claude Code og subagenter etter spec. Jeg godkjente spec, tekster og kravendringer, bestemte kuttrekkefølge og avviste forslag (eksempler i 3.3 og i `docs/ki-styring.md`). `[MANGLER KILDE: bruk av bmad-retrospective er ikke funnet i loggene.]`
 
 ---
 
@@ -85,13 +85,13 @@ Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet 
 
 **Utfordring 1: Publisering på Vercel og Neon**
 - Problem: Forhåndsvisninger feilet med «Resource provisioning failed». Årsaken var ikke koden, men at Neon Free bare tillater 10 grener, og en gren per PR fylte kvoten (L975, L968, L945). I tillegg installerer Vercel fra `pyproject.toml` og ignorerer `requirements.txt`, og appen stoppet uten database før Neon var koblet (L984).
-- Løsning: Hannah godkjente å slette preview-grenene i Neon («Clean up branches») og kjørte `vercel redeploy`. `[project]` i `pyproject.toml` ble gjort til kilden, og en test holder `requirements.txt` lik. Rydding etter hver merge er en fast rutine (`issues.md`).
-- KI sin rolle: KI undersøkte hvordan Vercel og Neon virker, diagnostiserte feilen og foreslo opprydding, men Chrome-automatiseringen hang på Marketplace-siden, så Hannah opprettet og koblet Neon selv (L984).
+- Løsning: Jeg godkjente å slette preview-grenene i Neon («Clean up branches») og kjørte `vercel redeploy`. `[project]` i `pyproject.toml` ble gjort til kilden, og en test holder `requirements.txt` lik. Rydding etter hver merge er en fast rutine (`issues.md`).
+- KI sin rolle: KI undersøkte hvordan Vercel og Neon virker, diagnostiserte feilen og foreslo opprydding, men Chrome-automatiseringen hang på Marketplace-siden, så jeg opprettet og koblet Neon selv (L984).
 
 **Utfordring 2: Turdatabasen fra Turrutebasen, og ut.no-kravet**
 - Problem: Byggeskriptet ga feil ruter: Vettakollen-rundturen gikk hele runden to ganger, et via-punkt lå oppe på åsen i stedet for ved vannet, og en tur hadde feil navn og var feilmerket som topptur (L979, `docs/kontroll-turdatabasen.md`). Senere (story 6.2) hadde mange kandidater hull i Turrutebasen eller stemte ikke med ut.no.
-- Løsning: En ny sjekk i skriptet (andel gått to ganger) stoppet feilen, rutene ble rettet (PR #30), og Hannah satte kravet at hver ny tur må stemme med et ut.no-turforslag. Av 38 målte kandidater kunne 5 bygges (del 1), og av 226 ca. 20 (del 2). Databasen endte på 24 turer, ikke 30.
-- KI sin rolle: KI bygde skriptet og kandidatlistene og målte ut.no-linjene i Chrome. Feilene ble funnet av skriptets sjekk, review og målingene, og Hannah avgjorde kravet.
+- Løsning: En ny sjekk i skriptet (andel gått to ganger) stoppet feilen, rutene ble rettet (PR #30), og jeg satte kravet at hver ny tur må stemme med et ut.no-turforslag. Av 38 målte kandidater kunne 5 bygges (del 1), og av 226 ca. 20 (del 2). Databasen endte på 24 turer, ikke 30.
+- KI sin rolle: KI bygde skriptet og kandidatlistene og målte ut.no-linjene i Chrome. Feilene ble funnet av skriptets sjekk, review og målingene, og jeg avgjorde kravet.
 
 **Utfordring 3: KI-svar som ble tomme eller avkuttet**
 - Problem: Første kjøring av KI-testplanen mot ekte modell ga 3 forkastede svar av 10 (tomt, avkuttet og engelsk resonnement). Modellens tenkeblokk spiste `max_tokens` (L952, L953: prompten var aldri prøvd mot ekte modell).
@@ -170,7 +170,7 @@ Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review
 
 ### 5.1 Ansvar og eierskap
 
-Belegg: all kode i repoet er committet av meg, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og Hannahs godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
+Belegg: all kode i repoet er committet av meg, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og min godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
 Jeg mener at det er jeg som står ansvarlig for arbeidet jeg leverer. Derfor er jeg også ansvarlig for de delene KI har laget for meg. Jeg burde sikkert vært flinkere til å lese gjennom koden og alle detaljene, men med min bakgrunn og kompetanse har jeg valgt å stole på review og tester.
 
 Når det gjelder opphavsrett og lisens (Kartverket CC BY 4.0, OSM ODbL, MET), har KI vært tydelig på at kreditering må være på plass. Jeg har derfor valgt å stole på at dette er tatt hensyn til, for å unngå feil med kreditering og med hvem som eier hva.
