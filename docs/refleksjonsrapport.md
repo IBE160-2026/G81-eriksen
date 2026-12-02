@@ -125,11 +125,14 @@ I tillegg, utenfor det dokumentet:
 
 **Effektivitet og produktivitet:**
 - Belegg: 477 commits, 119 PR-er og en publisert app med 24 turer, konto, nivåregler, KI-begrunnelse, bekledningstips og 1186 tester på tre måneder, utviklet av én person. 94 commits og 14 stories ble merget 27.11.
-- `[DIN REFLEKSJON: hva gikk raskere enn du hadde trodd, og hva ville du ellers brukt tid på?]`
+- Jeg var veldig usikker på selve byggingen av stories i forkant. Jeg ble først litt bekymret for kapasitet og for hvor lang tid det kom til å ta. Da jeg først kom i gang, gikk det overraskende raskt, og det var veldig positivt. Det ga også rom til å gjøre mindre endringer i design og uttrykk, slik at helhetsinntrykket ble bedre.
+- Belegg for det siste: egne designendringer sent i løpet, blant annet toppmeny i grønt og komprimert Søk (PR #120, L929) og ny høydeprofil-illustrasjon (PR #122, L928).
 
 **Læring og forståelse:**
 - Belegg: BMAD-workflowene stilte spørsmål underveis (coaching), og de åpne spørsmålene i spec tvang fram valg.
-- `[DIN REFLEKSJON: hva lærte du, og hva forsto du bedre fordi KI forklarte?]`
+- Da jeg oppdaget at BMAD har en party mode, brukte jeg den når jeg trengte det. Den hjalp meg å forstå vurderingene bak et valg og hva ulike løsninger eller alternativer ville innebære. Den hjalp meg også å forstå hva jeg valgte bort. Før jeg fant party mode, brukte jeg KI til å svare på spørsmål om hva ulike beslutninger ville bety.
+- Belegg: party-runder ved Story 1.5–1.8 (L981, L980, L979, L978), blant annet runden om de åpne spørsmålene i spec for 1.8 (L978) og `_bmad-output/party-mode/2026-11-23-rundt-bordet-story-1-5.html`.
+- `[DIN REFLEKSJON: legg gjerne til ett konkret valg der party mode eller en forklaring endret hva du valgte]`
 
 **Kvalitet på koden:**
 - Belegg: tre review-lag på hver story, 1186 tester, `ruff`, og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
@@ -139,14 +142,15 @@ I tillegg, utenfor det dokumentet:
 
 **Kvalitet og pålitelighet:**
 - Belegg: KI skrev en prompt aldri prøvd mot ekte modell, en validator med hull, ukontrollert brukertekst i logg og ruter med feil (se 3.3). Flere feil ble funnet først av review, målinger eller brukertest, ikke av KI selv.
-- `[DIN REFLEKSJON: hvordan oppdaget du feil, og hva ville du sjekket tidligere?]`
+- Jeg oppdaget feil først og fremst ved at KI nevnte dem. Noen ganger så jeg dem selv i produktet, men før nettsiden kunne åpnes var det vanskelig for meg å verifisere og kontrollere noe. Det henger sammen med manglende forståelse og kompetanse innen koding.
 
 **Avhengighet og forståelse:**
-- `[DIN REFLEKSJON: ble du for avhengig av KI? Er det deler av koden du ikke kunne forklart uten KI? Hva ville sensor kunne spørre deg om?]`
+- Jeg har vært veldig avhengig av KI i alle deler av prosessen: både for å vurdere hvor lang tid ting ville ta, og for å finne den beste løsningen på kode og bygging.
+- Jeg kunne forklart brukerflyten, men svært lite om byggingen og koden som ligger til grunn. Jeg hadde ingen kompetanse på dette i forkant. Jeg har dessuten skrevet en bacheloroppgave parallelt, og har derfor dessverre hatt svært begrenset kapasitet til å fordype meg i teoriene og pensum som har vært tilgjengelig.
 
 **Kreativitet og problemløsning:**
 - Belegg: KI diktet opp en eksempeltur og et tidsestimat i mockene (rettet), og forslaget om KI-grense var 10 kall per økt (du valgte 20 per 60 minutter per nettleser) (`.memlog.md`, L991).
-- `[DIN REFLEKSJON: påvirket KI egne ideer, til det bedre eller verre?]`
+- KI påvirket valgene mine ved at det hele tiden stod «recommended». Det kunne potensielt blitt skummelt, for med manglende kompetanse valgte jeg som hovedregel det KI anbefalte, men ikke uten unntak (se KI-grensen over). Den manglende kompetansen gjorde meg derfor svært avhengig av KI sine vurderinger og innspill for å ta valg og bygge applikasjonen.
 
 ### 4.3 Sammenligning: Med og uten KI
 
