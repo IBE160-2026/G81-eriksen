@@ -171,7 +171,9 @@ Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review
 ### 5.1 Ansvar og eierskap
 
 Belegg: all kode i repoet er committet av Hannah, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og Hannahs godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
-`[DIN REFLEKSJON: hvem er ansvarlig for koden, og hva sier du om opphavsrett og lisens (Kartverket CC BY 4.0, OSM ODbL, MET)?]`
+Jeg mener at det er jeg som står ansvarlig for arbeidet jeg leverer. Derfor er jeg også ansvarlig for de delene KI har laget for meg. Jeg burde sikkert vært flinkere til å lese gjennom koden og alle detaljene, men med min bakgrunn og kompetanse har jeg valgt å stole på review og tester.
+
+Når det gjelder opphavsrett og lisens (Kartverket CC BY 4.0, OSM ODbL, MET), har KI vært tydelig på at kreditering må være på plass. Jeg har derfor valgt å stole på at dette er tatt hensyn til, for å unngå feil med kreditering og med hvem som eier hva.
 
 ### 5.2 Transparens
 
