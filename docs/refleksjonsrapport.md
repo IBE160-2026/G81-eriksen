@@ -106,15 +106,15 @@ Prosjektet ble i praksis gjort av én person, så det finnes ingen dokumenterte 
 
 Ni dokumenterte tilfeller står i `docs/ki-styring.md`, med commit, PR og logg for hvert. De viktigste:
 - **Tenkeblokken** som ga tomme og engelske tekster (PR #76).
-- **Validatoren som slapp gjennom sammensatte tallord** som «tjueto» og «tretimers». Reviewen avviste det først som lavt, men Hannah svarte ja på å stramme det inn da KI skulle slås på (spec 4.5).
+- **Validatoren som slapp gjennom sammensatte tallord** som «tjueto» og «tretimers». Reviewen avviste det først som lavt, men jeg svarte ja på å stramme det inn da KI skulle slås på (spec 4.5).
 - **Forkastede KI-svar ble logget med mulige personopplysninger.** Review-verdikt: høyt. Rettet i story 4.7 (PR #100).
 - **Rutefargen på kartet** hadde kontrast 2,998:1 mot skogen mot kravet 3:1, og spec-begrunnelsen om fokusringen var feil (PR #36).
 - **Skript-bygde ruter** som var feil, og **kandidatturer** som ikke stemte med ut.no.
 - **Review-funn som selv var feil:** 7 av 17 funn i story 1.7 ble avvist med begrunnelse.
 
 I tillegg, utenfor det dokumentet:
-- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Hannah husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Erfaringen hennes er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva Hannah gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. `[DIN REFLEKSJON: hva betyr det for hvilke rettigheter du gir en agent, og for hvordan du logger underveis?]`
-- Auto-modus nektet push uten at du ba om det. Du valgte at push og PR bare skjer på din forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
+- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. `[DIN REFLEKSJON: hva betyr det for hvilke rettigheter jeg gir en agent, og for hvordan jeg logger underveis?]`
+- Auto-modus nektet push uten at jeg ba om det. Jeg valgte at push og PR bare skjer på min forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
 - KI skrev tre påstander i README som var feil, og rettet dem før commit (L992). README-statusen var også utdatert flere ganger, sist rettet i PR #115.
 
 ---
@@ -170,7 +170,7 @@ Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review
 
 ### 5.1 Ansvar og eierskap
 
-Belegg: all kode i repoet er committet av Hannah, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og Hannahs godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
+Belegg: all kode i repoet er committet av meg, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og Hannahs godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
 Jeg mener at det er jeg som står ansvarlig for arbeidet jeg leverer. Derfor er jeg også ansvarlig for de delene KI har laget for meg. Jeg burde sikkert vært flinkere til å lese gjennom koden og alle detaljene, men med min bakgrunn og kompetanse har jeg valgt å stole på review og tester.
 
 Når det gjelder opphavsrett og lisens (Kartverket CC BY 4.0, OSM ODbL, MET), har KI vært tydelig på at kreditering må være på plass. Jeg har derfor valgt å stole på at dette er tatt hensyn til, for å unngå feil med kreditering og med hvem som eier hva.
