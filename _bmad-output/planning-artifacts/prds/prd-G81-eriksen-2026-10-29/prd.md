@@ -2,7 +2,7 @@
 title: "PRD: Your Next Adventure"
 status: final
 created: 2026-10-29
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # PRD: Your Next Adventure
@@ -40,7 +40,7 @@ På sikt kan tilpasningen gå fra faste regler til å lære av brukerens histori
 - **Funksjonelt:** Finne en tur som passer tiden og formen min, uten å bruke lang tid på å lete.
 - **Emosjonelt:** Føle meg trygg på at turen ikke blir for krevende, og stole nok på forslaget til faktisk å gå turen.
 - **Kontekst:** Bestemme meg raskt, ofte spontant, hjemme på PC-en før en fin dag eller på mobilen på vei ut.
-- **Over tid:** Få forslag som blir bedre tilpasset meg, og finne igjen turer jeg likte.
+- **Over tid:** Få forslag som blir bedre tilpasset meg, og finne igjen turer jeg har gått.
 
 ### 2.2 Ikke-brukere i v1
 
@@ -188,7 +188,7 @@ Rekkefølgen og oppsettet i skjemaet står i `DESIGN.md` › Layout & Spacing.
 #### FR-6: Visning av turforslag
 Turforslaget viser:
 - rutelinjen på kart
-- en turillustrasjon: en forenklet tegning av ruten og høydeprofilen, laget fra turdataene (FR-1). Turillustrasjonen er P2 (§7.1)
+- en turillustrasjon: en høydeprofil med høydetall, avstandsakse og markører, laget fra turdataene (FR-1). Turillustrasjonen er P2 (§7.1)
 - turnivå med farge **og** tekst, for eksempel «Blå – moderat», og en kort forklaring på at nivået er beregnet etter Merkehåndbokas mal ut fra lengde og høydemeter, og at terreng og føre ikke er vurdert
 - treff på valgt turtype, hvis brukeren har valgt en
 - om turen er tur-retur eller rundtur, tydelig merket
@@ -303,7 +303,7 @@ Bruker kan registrere en tur som gjennomført, enten direkte fra turforslaget el
 - Alle feltene er påkrevd.
 
 #### FR-17: Se historikk
-Bruker kan se historikken sin med tur, dato og vurdering, der brukt tid vises sammen med estimert tid. Bruker kan åpne en tur fra historikken og få den vist som turforslag fra historikken (§3). Gjelder UJ-2.
+Bruker kan se historikken sin med tur, dato og vurdering, der brukt tid vises sammen med estimert tid. Historikken viser høyst 20 turer per side, nyeste først, og datoen har år. Bruker kan åpne en tur fra historikken og få den vist som turforslag fra historikken (§3). Gjelder UJ-2.
 - **Over nivåtaket:** Bruker kan åpne en tur fra historikken også når turnivået er over det nåværende nivåtaket. Det er brukerens eget valg, så den harde grensen i FR-19 og kontrollen i SM-C1 gjelder ikke. Turforslaget viser da en merknad om at turen er over nivået tjenesten foreslår nå.
 - **Turforslag fra historikken** avviker fra et vanlig turforslag:
   - Linjen «Fra historikken din» står i stedet for søkeoppsummeringen.
@@ -353,7 +353,7 @@ Turtyper fra gjennomførte turer med fornøydhet 4–5 er foretrukne turtyper. T
 ### 4.9 Testbruker
 
 #### FR-21: Testbruker
-Systemet leveres med en testbruker med oppdiktet historikk. Testbrukeren viser nivåheving, sperre og turtypepreferanse (FR-18 til FR-20) uten at noen må gå turer. Innloggingsdataene står i README.
+Systemet leveres med en testbruker med oppdiktet historikk. Testbrukeren viser nivåheving, sperre og turtypepreferanse (FR-18 til FR-20) uten at noen må gå turer. Innloggingsdataene står i README. Testbrukerens e-postadresse er reservert og kan ikke brukes til en vanlig konto.
 
 ## 5. Tverrgående ikke-funksjonelle krav
 
@@ -363,10 +363,10 @@ Systemet leveres med en testbruker med oppdiktet historikk. Testbrukeren viser n
   - Turdatabasen og testbrukeren lastes automatisk ved oppstart eller med én kommando.
   - `.env.example` følger med, og hemmeligheter ligger aldri i repoet eller i git-historikken.
 - **NFR-2 Stabilitet:**
-  - Appen tåler feil input, gjentatte handlinger og dobbel innsending uten å krasje.
+  - Appen tåler feil input, gjentatte handlinger og dobbel innsending uten å krasje. Automatiske tester dekker dobbel innsending og feil input (SM-2).
   - Alle tilstander i §6 viser enten et turforslag eller en forklaring med neste steg.
 - **NFR-3 Mobil:**
-  - Siden fungerer ned til 360 px bredde uten horisontal rulling. Bare kartet og historikktabellen kan rulle i egen beholder.
+  - Siden fungerer ned til 360 px bredde uten horisontal rulling (reflow ved 320 px: NFR-4). Bare kartet og historikktabellen kan rulle i egen beholder.
   - På mobil er turnivået, den estimerte tiden og treff på valgt turtype synlige uten rulling. Kartet og bekledningstipsene nås med kort rulling. Rekkefølgen står i `EXPERIENCE.md` › Turforslag – rekkefølge.
   - Knapper er minst 44 × 44 px.
 - **NFR-4 Universell utforming:** WCAG 2.1 AA er målet. Det betyr minst:
@@ -392,7 +392,7 @@ Systemet leveres med en testbruker med oppdiktet historikk. Testbrukeren viser n
   - All input valideres på serveren.
   - Fritekstønsket behandles som data og ikke som instruksjoner (FR-11). KI-svar valideres alltid (FR-13).
   - **Grense for KI-kall:** Systemet gjør maks 20 KI-kall per nettleser de siste 60 minuttene og maks 200 KI-kall totalt per kalenderdøgn. Et kall teller når det sendes, også om svaret forkastes. Over en grense brukes reserveløsningen (FR-13) med de vanlige meldingene, uten egen feilmelding. Grensen begrenser også kostnaden.
-  - **Grense for innloggingsforsøk:** Etter 5 mislykkede innlogginger med samme e-post i løpet av 15 minutter avvises nye forsøk med den e-posten til perioden er over. Meldingen ber brukeren prøve igjen senere og sier ikke om e-posten har en konto.
+  - **Grense for innloggingsforsøk:** Etter 5 mislykkede innlogginger med samme e-post i løpet av 15 minutter avvises nye forsøk med den e-posten til perioden er over. Meldingen ber brukeren prøve igjen senere og sier ikke om e-posten har en konto. Grensen gjelder også innloggingen i admin.
 - **NFR-9 Mørk modus (P2, §7.1):** Siden følger innstillingen for lys eller mørk modus på enheten. Det finnes ingen egen bryter.
 - **NFR-10 Publisering:**
   - Appen publiseres på Vercel, den eneste publiseringsløsningen emnet tilbyr. Hver endring i `main` publiseres automatisk, og adressen står i README.
@@ -535,6 +535,9 @@ Alle funksjonene i §4 (FR-1 til FR-21 og FR-17.1) og alle NFR-ene i §5 (NFR-1 
 | Registrering av tur frem i tid er avvist, og FR-16 er uendret. Feilmelding og hint sier at bare gjennomførte turer kan registreres | Nivåreglene (FR-19) leser alle registreringer, så en planlagt tur ville påvirket nivået. Brukertest F2 (PR #113) |
 | SM-1 målt med 3 testere 2026-11-28: 3 av 3 klarte kjerneflyten og vurderte første forslag som relevant. SM-C1 oppfylt | Oppfyller «minst 75 %» (§8). Alle testerne fikk KI-begrunnelse, så reservemalen er ikke testet av brukere |
 | SM-4 er ikke fullført på ekte utstyr. Gjort: UU og mobil i Chrome (axe), kjerneflyten i Chrome, Edge og Firefox. Gjenstår: skjermleser, ekte mobil, Safari og Chrome på Android | Krever fysisk utstyr. Føres her som ferdig eller ikke gjort før 2026-12-15 (`deferred-work.md`) |
+| Turillustrasjonen er en ren høydeprofil med høydetall, avstandsakse og markører, ikke en tegning av ruten | Kartet viser allerede ruten, så rutesilhuett, sol og åsrygg ble tatt bort (FR-6, PR #122) |
+| Historikk viser 20 turer per side, med år i datoen | Tabellen ville ellers vokse uten grense, og «7. nov.» er tvetydig over flere år (FR-17, PR #127 og #128) |
+| Fritekstønsket sendes ordrett til KI, og brukeren får beskjed om det i hjelpeteksten, i forklaringspanelet og på Konto | Briefen sa bare at KI får søket. Tekstene lovet mer enn de kunne holde, og gjester så ingenting (FR-11, FR-12, NFR-5, PR #134) |
 
 **Sporing fra briefens suksesskriterier:**
 
@@ -589,3 +592,4 @@ Antakelsene og standardverdiene i kravene, endringene i v1.1 og rettingene etter
 | 1.14 | 2026-11-26 | Correct course etter Story 1.8 (`sprint-change-proposal-2026-11-26.md`): FR-4 har varighet 1–12 t i halvtimessteg (var 1–8 t), FR-8 og UJ-1 sier «ingen topptur passer søket» (uansett grunn: tid, startpunkt eller nivåtak), og §9 har en ny rad |
 | 1.15 | 2026-11-28 | Kuttføring før innleveringen (story 6.8, AR-22): ingen P2-krav er kuttet. Levert: FR-20 (story 3.5). Planlagt: FR-17.1 (6.4), NFR-9 (6.3), turillustrasjonen i FR-6 (6.1), FR-11 (4.6 og 4.7), FR-9 og FR-10 (5.1–5.3) og tur 16–30 (6.2). Kuttrekkefølgen i §7.1 er uendret. §9 har ingen nye rader. Valgt av produkteier 2026-11-28 |
 | 1.16 | 2026-12-01 | Avstemming før innleveringen (sluttspurt punkt 8). §9 har fått rader for avvik som oppsto under implementeringen: tur 16–30 stoppet på 24 og ut.no-krav for nye turer (story 6.2), klikk i kartet for startpunkt og OSM-kart på Søk, levert fritekstønske, mørk modus og fremgangslinje (ingen P2-krav kuttet), KI-modell og `thinking: disabled`, konkrete forslag ved «ingen tur» (brukertest F1), registrering frem i tid avvist (F2), SM-1 målt og SM-4 ikke fullført på ekte utstyr. §7.1, §7.2, FR-1, FR-4 og FR-8 er presisert. Presiseringer uten ny regel; produkteier godkjenner i PR |
+| 1.17 | 2026-12-03 | Avstemming mot sensorveiledningen (sluttspurt A4). FR-6: turillustrasjonen er en ren høydeprofil. FR-12: forklaringspanelet har et fjerde punkt om hva som sendes til KI (KI-åpenhet, PR #134), og rekkefølgen følger `EXPERIENCE.md`. NFR-5: KI får også fritekstønsket. FR-17: paginering og år i datoen. NFR-8: forsøksgrensen gjelder også admin. FR-21: testbrukerens e-post er reservert. NFR-2 og NFR-3 og §2.1 presisert. §9 har tre nye rader. Reconcile-avstemmingene er lukket (`reconcile-status-2026-12-03.md`). Små presiseringer av det som ble levert; produkteier godkjenner i PR |
