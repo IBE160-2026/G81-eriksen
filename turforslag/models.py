@@ -6,6 +6,10 @@ from django.utils import timezone
 from domene import tekst
 from domene import tur as domenetur
 
+# Reservert for testbrukeren fra `data/testbruker.toml` (FR-21). `lastinn` sletter og gjenskaper
+# kontoen med denne e-posten, så ingen ekte bruker kan lage en konto med den.
+TESTBRUKER_EPOST = "testbruker@example.com"
+
 
 class BrukerManager(BaseUserManager):
     """Manager for `Bruker`, med e-post som brukernavn (AR-9, AD-7)."""

@@ -18,7 +18,7 @@ from domene import onske as onske_regler
 from domene import tekst
 from domene.okt import Soketilstand
 from domene.sok import Sok
-from turforslag.models import Bruker
+from turforslag.models import TESTBRUKER_EPOST, Bruker
 
 # Feilmeldinger fra EXPERIENCE.md › Mikrotekst.
 FEIL_VARIGHET = "Velg varighet"
@@ -204,7 +204,9 @@ class LagKontoForm(forms.Form):  # FR-14, AR-9
     def lag_bruker(self) -> Bruker | None:
         """Lager kontoen, eller None når e-posten finnes fra før (ingen konto lages)."""
         data = self.cleaned_data
-        if Bruker.objects.filter(email=data["epost"]).exists():
+        # Testbrukerens e-post er reservert: `lastinn` sletter kontoen med den ved hvert bygg.
+        # Samme svar som for en eksisterende konto, så ingenting avsløres.
+        if data["epost"] == TESTBRUKER_EPOST or Bruker.objects.filter(email=data["epost"]).exists():
             return None
         try:
             with transaction.atomic():

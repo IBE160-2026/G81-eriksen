@@ -21,7 +21,7 @@ from domene.niva import NivaStatus, vurder_historikk
 from domene.niva import Registrering as DomeneRegistrering
 from domene.tur import Tur, Turniva
 from turforslag import kontosletting, registrering
-from turforslag.models import Bruker
+from turforslag.models import TESTBRUKER_EPOST, Bruker
 
 MIN_AR = 2000
 
@@ -131,6 +131,11 @@ def les_og_valider(sti: Path, tur_ider: set[str], i_dag: date) -> Testbruker:  #
         validate_email(epost)
     except ValidationError:
         raise TestbrukerFeil(f"Testbrukerfila {sti}: «epost» {epost!r} er ikke gyldig.") from None
+    if epost != TESTBRUKER_EPOST:
+        # `slett` fjerner kontoen med e-posten i fila; bare den reserverte er trygg å slette.
+        raise TestbrukerFeil(
+            f"Testbrukerfila {sti}: «epost» må være {TESTBRUKER_EPOST} (den er reservert)."
+        )
 
     passord = data.get("passord")
     if not isinstance(passord, str) or not passord:

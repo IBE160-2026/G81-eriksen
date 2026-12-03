@@ -50,6 +50,14 @@ class KontoTest(TestCase):
         self.assertTrue(bruker.check_password(PASSORD))
         self.assertTrue(self.er_innlogget())
 
+    def test_testbrukerens_epost_er_reservert(self):  # FR-21: lastinn sletter den kontoen
+        for epost in ("testbruker@example.com", " TestBruker@Example.com "):
+            svar = self.client.post("/lag-konto/", {"epost": epost, "passord": PASSORD})
+            self.assertEqual(svar.status_code, 200)
+            self.assertContains(svar, "Kunne ikke lage konto")
+        self.assertFalse(Bruker.objects.exists())
+        self.assertFalse(self.er_innlogget())
+
     def test_lag_konto_sender_til_next(self):  # NFR-8
         data = {"epost": EPOST, "passord": PASSORD, "next": "/konto/"}
         svar = self.client.post("/lag-konto/", data)
