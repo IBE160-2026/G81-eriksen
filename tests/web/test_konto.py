@@ -151,6 +151,8 @@ class KontoTest(TestCase):
         self.assertContains(svar, EPOST)
         self.assertContains(svar, '<h2 class="headline-lg">Personvern</h2>', html=True)
         self.assertContains(svar, "Jeg lagrer bare e-postadressen din")
+        self.assertContains(svar, "KI-tjenesten får aldri e-posten din eller historikken din.")
+        self.assertContains(svar, "Ønsket du skriver i søket, sendes til KI.")
         skjema = [s for s in les_html(svar).finn("form") if s.get("action") == "/logg-ut/"]
         self.assertEqual(len(skjema), 1)
         self.assertEqual(skjema[0]["method"], "post")

@@ -144,6 +144,7 @@ Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; d
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-7-ki-tolker-fritekstonsket.md`
   summary: Fritekstfeltet (200 tegn) sendes til KI, men feltet advarer ikke mot personopplysninger; produkteier bør avgjøre en hjelpetekst og mykne «KI får aldri personopplysninger» i README.
   evidence: NFR-5 gjelder kall A (bare ønske og treff), men Ola kan skrive hva som helst i ønsket.
+  AVSLUTTET 2026-12-03 (`implementering/ki-apenhet`): hjelpeteksten under feltet ber brukeren la være å skrive personopplysninger, forklaringspanelet har et fjerde punkt, og personverntekstene på Konto, i NFR-5 og i README er rettet. Ordlyden er godkjent av produkteier.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-ut-no-og-kildelenker-pa-turene.md`
   summary: Krav fra Hannah 2026-11-30 til story 6.2 (tur 16–30): hver ny tur skal stemme overens med et turforslag på ut.no (samme start og mål, i hovedsak samme rute, lengde innen ±15 %), og få `ut_no_url` fra starten. Kandidater velges fra ut.no-forslag som finnes i Turrutebasen.

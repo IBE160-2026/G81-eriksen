@@ -87,7 +87,11 @@ class PaTest(FritekstBase):
             'placeholder="For eksempel &quot;rundt 5 km&quot; eller &quot;forbi et vann&quot;"',
             side,
         )
-        self.assertIn("Jeg prøver å ta hensyn til ønsket ditt.", side)
+        self.assertIn(
+            "Jeg prøver å ta hensyn til ønsket ditt. Det sendes til KI, så skriv ikke navn "
+            "eller andre personopplysninger.",
+            side,
+        )
 
     def test_feltet_star_etter_startpunkt_og_for_knappen(self):  # FR-4, UX-DR9
         side = self.side()
