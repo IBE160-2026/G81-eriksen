@@ -101,6 +101,7 @@ Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; d
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-soket-bruker-nivataket-og-historikken.md`
   summary: `avgjor_nivaheving` er ikke atomisk: to samtidige søk fra samme bruker kan begge få `nivaheving=True`.
   evidence: leser `brukt_heving` og lagrer uten lås. Skade er bare dobbel prioritering. Fiks: betinget UPDATE på `brukt_heving < antall_hevinger` og bruk radantall som resultat.
+  AVSLUTTET 2026-12-03 (`implementering/atomisk-nivaheving`): lagringen er en betinget UPDATE på verdien som ble lest; bare ett av to samtidige søk får hevingen.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-4-testbrukeren-viser-personaliseringen.md`
   summary: `lastinn` sletter kontoen med testbrukerens e-post uten å vite om den er laget av `lastinn`.

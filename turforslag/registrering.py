@@ -14,7 +14,7 @@ from domene.niva import Registrering as DomeneRegistrering
 from domene.tur import Turniva
 from domene.utvalg import NIVATAK_UTEN_HISTORIKK, er_over_nivatak
 from turforslag import turdata
-from turforslag.models import Registrering, Tur
+from turforslag.models import Bruker, Registrering, Tur
 
 HISTORIKK_RADER_PER_SIDE = 20
 
@@ -64,11 +64,19 @@ def vurder_bruker(bruker) -> tuple[tuple[DomeneRegistrering, ...], NivaStatus | 
 
 
 def avgjor_nivaheving(bruker, status: NivaStatus) -> bool:  # FR-19, AD-11
-    """Om søket er første etter en heving. Lagrer `brukt_heving` som `antall_hevinger`."""
+    """Om søket er første etter en heving. Lagrer `brukt_heving` som `antall_hevinger`.
+
+    Lagringen er en betinget UPDATE på verdien som ble lest, så når to søk fra samme bruker
+    kommer samtidig, får bare ett av dem hevingen.
+    """
     heving = nivaheving(status, bruker.brukt_heving)
     if bruker.brukt_heving != status.antall_hevinger:
+        endret = Bruker.objects.filter(pk=bruker.pk, brukt_heving=bruker.brukt_heving).update(
+            brukt_heving=status.antall_hevinger
+        )
+        if endret == 0:  # en annen forespørsel lagret først og tok hevingen
+            heving = False
         bruker.brukt_heving = status.antall_hevinger
-        bruker.save(update_fields=["brukt_heving"])
     return heving
 
 
