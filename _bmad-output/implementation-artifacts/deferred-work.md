@@ -76,6 +76,7 @@ Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; d
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-innloggingen-har-en-grense-for-mislykkede-forsok.md`
   summary: Admin-innloggingen (`/admin/`) bruker samme `Bruker`-kontoer men er ikke omfattet av forsøksgrensen.
   evidence: Edge-/verification-reviewer: bare `logg_inn` kaller `authenticate()` via grensen; admin-skjemaet går utenom. Gjelder kontoer med `is_staff`.
+  AVSLUTTET 2026-12-03 (`implementering/admin-innlogging-grense`): `GrensetAdminInnlogging` (`turforslag/admin.py`) setter samme grense på `/admin/login/`; forsøkene telles per e-post i samme tabell som `/logg-inn/`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-2-innloggingen-har-en-grense-for-mislykkede-forsok.md`
   summary: `Innloggingsforsok` kan vokse ved flom av tilfeldige e-poster; opprydding kjører bare på innloggings-POST og sletter globalt per forespørsel.
   evidence: Edge-case-reviewer; lav alvorlighet på Hobby/Neon Free, ingen IP-grense (AD-10).
