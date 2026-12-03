@@ -47,6 +47,18 @@
           </tbody>
         </table>
       </div>
+      {% if sider.has_other_pages %}
+        {# Godkjent 2026-12-03 (A2c), Mikrotekst: tekstene til sidevelgeren. Vanlige lenker, ingen JavaScript. #}
+        <nav class="historikk-sider" aria-label="Sider i historikken">
+          {% if sider.has_previous %}
+            <a class="handlingslenke" href="?side={{ sider.previous_page_number }}" rel="prev">Forrige side</a>
+          {% endif %}
+          <span class="historikk-sidetall" aria-current="page">Side {{ sider.number }} av {{ sider.paginator.num_pages }}</span>
+          {% if sider.has_next %}
+            <a class="handlingslenke" href="?side={{ sider.next_page_number }}" rel="next">Neste side</a>
+          {% endif %}
+        </nav>
+      {% endif %}
       <p class="historikk-fot caption">Nye søk prioriterer turer du ikke har gått.</p>
     {% else %}
       {# Godkjent 2026-11-28, Mikrotekst («Tom historikk») #}

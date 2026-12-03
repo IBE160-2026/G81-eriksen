@@ -358,11 +358,13 @@ def registrer(request, tur_id):  # FR-16, AD-14, NFR-8
 def historikk(request):  # FR-17, NFR-8
     """Historikk: brukerens egne registreringer, nyeste først."""
     meldinger = [melding.message for melding in messages.get_messages(request)]
+    rader, sider = registrering.historikk(request.user, request.GET.get("side", 1))
     return render(
         request,
         "turforslag/historikk.html",
         {
-            "rader": registrering.historikk(request.user),
+            "rader": rader,
+            "sider": sider,
             "registrert": REGISTRERT in meldinger,
             "fremgang": registrering.fremgangstekst(request.user),
         },

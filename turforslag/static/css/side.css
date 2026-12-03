@@ -1516,6 +1516,20 @@ fieldset.skjemafelt legend {
   color: var(--text-muted);
 }
 
+.historikk-sider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-3);
+}
+
+.historikk-sider .handlingslenke {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .historikk-fot {
   margin: var(--spacing-3) 0 0;
   color: var(--text-muted);

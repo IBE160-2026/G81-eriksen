@@ -5,6 +5,8 @@ Alt hentes filtrert på brukeren (NFR-8). Formateringen gjøres i `domene/tekst.
 
 from datetime import date
 
+from django.core.paginator import Page, Paginator
+
 from domene import tekst
 from domene.begrunnelse import historikkbegrunnelse
 from domene.niva import NivaStatus, fremgang, nivaheving, vurder_historikk
@@ -13,6 +15,8 @@ from domene.tur import Turniva
 from domene.utvalg import NIVATAK_UTEN_HISTORIKK, er_over_nivatak
 from turforslag import turdata
 from turforslag.models import Registrering, Tur
+
+HISTORIKK_RADER_PER_SIDE = 20
 
 
 def oppsummering(tur_id: str) -> tekst.Turoppsummering | None:  # FR-16
@@ -77,14 +81,27 @@ def fremgangstekst(bruker) -> tekst.Fremgangstekst | None:  # FR-17.1, FR-19
     return tekst.fremgangstekst(fremgang(status, bruker.brukt_heving))
 
 
-def historikk(bruker) -> tuple[tekst.Historikkrad, ...]:  # FR-17, NFR-8
-    """Brukerens egne registreringer, nyeste først, én rad per registrering."""
+def _sidenummer(verdi) -> int:
+    """Sidenummeret fra adressen som et heltall på minst 1. Lange verdier kuttes først."""
+    try:
+        return max(int(str(verdi).strip()[:6]), 1)
+    except ValueError:
+        return 1
+
+
+def historikk(bruker, side=1) -> tuple[tuple[tekst.Historikkrad, ...], Page]:  # FR-17, NFR-8
+    """Én side av brukerens egne registreringer, nyeste først, én rad per registrering.
+
+    Et sidenummer som ikke er et tall, 0 eller negativt gir første side, og et nummer etter
+    siste side gir siste side, i stedet for en feil.
+    """
     registreringer = (
         Registrering.objects.filter(bruker=bruker)
         .select_related("tur__startpunkt")
         .order_by("-dato", "-id")
     )
-    return tuple(
+    sidevisning = Paginator(registreringer, HISTORIKK_RADER_PER_SIDE).get_page(_sidenummer(side))
+    rader = tuple(
         tekst.historikkrad(
             r.id,
             turdata.tur_fra_modell(r.tur),
@@ -93,8 +110,9 @@ def historikk(bruker) -> tuple[tekst.Historikkrad, ...]:  # FR-17, NFR-8
             r.vanskelighet,
             r.fornoydhet,
         )
-        for r in registreringer
+        for r in sidevisning
     )
+    return rader, sidevisning
 
 
 def historikkvisning(bruker, registrering_id: int) -> tekst.Forslagsvisning | None:  # FR-17
