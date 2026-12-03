@@ -8,6 +8,7 @@ import json
 import logging
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -177,11 +178,11 @@ def _endringsforslag(tilstand: Soketilstand) -> tuple[Endringsforslag, ...]:  # 
 
 
 def endre_sok(
-    tilstand: Soketilstand, felt: str, verdi: str, bruker=None, okt=None
-) -> Soketilstand | None:  # FR-8, FR-11
+    tilstand: Soketilstand, felt: str, verdi: str, bruker=None, okt=None, i_dag: date | None = None
+) -> Soketilstand | None:  # FR-8, FR-11, FR-4
     """Kjører søket på nytt med én endring. Feltet og verdien må være et av forslagene som
     gjelder tilstanden akkurat nå, ellers gis `None`. Ønsket beholdes og gir et nytt kall A
-    (FR-11)."""
+    (FR-11). Er datoen i søket passert (en fane som sto åpen over midnatt), brukes `i_dag`."""
     for forslag in _endringsforslag(tilstand):
         if (forslag.felt, forslag.verdi) != (felt, verdi):
             continue
@@ -193,6 +194,8 @@ def endre_sok(
             sok = replace(tilstand.sok, turtype=verdi or None)
         else:  # pragma: no cover - ukjent felt gir aldri et forslag
             continue
+        if i_dag is not None and sok.dato < i_dag:
+            sok = replace(sok, dato=i_dag)
         return utfor_sok(sok, bruker, tilstand.onske, okt)
     return None
 
