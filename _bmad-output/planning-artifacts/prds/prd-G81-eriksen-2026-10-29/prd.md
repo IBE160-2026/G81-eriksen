@@ -255,8 +255,9 @@ Når brukeren har skrevet et fritekstønske, får KI bare fritekstønsket og tur
 - Turforslag fra historikken følger FR-17.
 - **Forklaringspanel:** Brukeren kan felle ut «Slik lager jeg forslaget». Panelet er lukket som standard, og teksten sier i jeg-form at
   - ruten, tiden og nivået kommer fra Kartverkets turdata og faste formler, ikke fra KI
+  - tiden kan bomme med rundt 15 %, og nybegynnere bruker ofte lenger tid enn beregnet
   - KI tolker ønsket og skriver begrunnelsen, og KI kan ta feil
-  - tiden kan bomme med rundt 15 %, og nybegynnere bruker ofte lenger tid enn beregnet.
+  - til KI sendes bare søket, turen og ønsket brukeren eventuelt skriver, aldri e-post eller historikk.
 
   Ordlyden står i `EXPERIENCE.md` › Component Patterns (Forklaringspanel).
 
@@ -380,7 +381,7 @@ Systemet leveres med en testbruker med oppdiktet historikk. Testbrukeren viser n
 - **NFR-5 Personvern:**
   - Systemet samler inn så lite data som mulig. Det lagrer bare e-post, passord som hash, historikk og vurderinger.
   - Systemet sporer ikke posisjon.
-  - Ingen personopplysninger sendes til KI-leverandøren. KI får bare søket og turene som kan foreslås.
+  - Ingen personopplysninger sendes til KI-leverandøren. KI får bare søket, turene som kan foreslås og fritekstønsket (FR-11). Fritekstønsket sendes slik det er skrevet, så hjelpeteksten under feltet ber brukeren la være å skrive navn eller andre personopplysninger (FR-4).
   - **Logg over forkastede KI-svar (FR-13):** Loggen har tidspunkt, kalltype (tolking eller begrunnelse), årsak og KI-svaret. Den har aldri fritekstønsket, e-post eller bruker-ID. KI-svaret kan sitere ønsket, men kan ikke knyttes til en person. Lokalt ligger loggen i en fil som aldri legges i git, og linjer eldre enn 30 dager slettes. På den publiserte siden (NFR-10) går loggen til kjøreloggen hos Vercel, som slettes etter 1 time. Kvalitetssikringen av KI-svar gjøres derfor lokalt.
   - På den publiserte siden lagres dataene i en database i EU (NFR-10).
   - Skjermen Konto viser en kort personverntekst i jeg-form om punktene over. Ordlyden står i `EXPERIENCE.md` › Mikrotekst og er foreløpig (§10).

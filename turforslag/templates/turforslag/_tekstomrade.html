@@ -10,5 +10,6 @@ Ved feil: feilen står rett under feltet og over hjelpeteksten, aria-invalid og 
   <label class="label" for="{{ felt.name }}">Fritekstønske <span class="valgfritt">(valgfritt)</span></label>
   <textarea id="{{ felt.name }}" name="{{ felt.name }}" rows="3" data-onske placeholder="For eksempel &quot;rundt 5 km&quot; eller &quot;forbi et vann&quot;"{% if felt.errors %} aria-invalid="true" aria-describedby="{{ felt.name }}-feil {{ felt.name }}-hint"{% else %} aria-describedby="{{ felt.name }}-hint"{% endif %}{% if felt.form.forste_feil == felt.name %} autofocus{% endif %}>{{ felt.value|default_if_none:""|slice:":1000" }}</textarea>
   {% if felt.errors %}{% include "turforslag/_feltfeil.html" with feil_id=felt.name|add:"-feil" feil=felt.errors.0 %}{% endif %}
-  <p class="hjelpetekst caption" id="{{ felt.name }}-hint">Jeg prøver å ta hensyn til ønsket ditt.</p>
+  {# Godkjent 2026-12-03, Mikrotekst («Hjelpetekst i fritekst»): KI-åpenhet, ønsket sendes til KI. #}
+  <p class="hjelpetekst caption" id="{{ felt.name }}-hint">Jeg prøver å ta hensyn til ønsket ditt. Det sendes til KI, så skriv ikke navn eller andre personopplysninger.</p>
 </div>

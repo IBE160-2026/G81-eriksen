@@ -111,6 +111,8 @@ class ForslagTest(TestCase):
             "Tiden kan bomme med rundt 15 prosent, og nybegynnere bruker ofte lenger tid enn "
             "beregnet.",
             "KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil.",
+            "Til KI sendes bare søket, turen og ønsket du eventuelt skriver, aldri e-post eller "
+            "historikk.",
         ]
         plasser = [tekst.index(f"| {del_} |") for del_ in rekkefolge]
         self.assertEqual(plasser, sorted(plasser))
@@ -476,6 +478,8 @@ class KartTest(TestCase):
                 "| Tiden kan bomme med rundt 15 prosent, og nybegynnere bruker ofte lenger tid "
                 "enn beregnet. | "
                 "KI tolker ønsket ditt og skriver begrunnelsen, og den kan ta feil. | "
+                "Til KI sendes bare søket, turen og ønsket du eventuelt skriver, aldri e-post "
+                "eller historikk. | "
                 "Nytt forslag | "
                 "Registrer gjennomført tur | Kartet i tekst | "
                 "Rundtur på 3,5 km totalt fra "

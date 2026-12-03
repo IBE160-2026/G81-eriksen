@@ -68,7 +68,7 @@ Dette er avgjort å ikke gjøre i første versjon, og er ikke glemt (detaljer i 
 - JavaScript-tester: det finnes ingen JS-runner i repoet. `forbedring.js` og `kart.js` er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)).
 - Planlagte turer (registrere frem i tid): bare gjennomførte turer kan registreres, fordi nivåreglene leser alle registreringer (brukertest F2, se PR #113).
 - Flere startpunkter og turer enn 24, andre regioner og andre brukergrupper enn nybegynnere (se product brief).
-- Delt KI-grense og advarsel mot personopplysninger i fritekstfeltet: venter på produkteier.
+- Delt KI-grense (20 KI-kall per time for både tolking og begrunnelse): venter på produkteier. Advarselen mot personopplysninger i fritekstfeltet er på plass.
 - Sjeldne grensetilfeller i innlogging, sletting og registrering (2.2 til 2.6) og atomisitet i nivåheving.
 
 ## Installasjon og kjøring
