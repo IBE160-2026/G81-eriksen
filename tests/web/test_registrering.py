@@ -289,7 +289,7 @@ class HistorikkTest(RegistreringTestBase):
         self.assertContains(svar, '<th scope="row">')
         self.assertContains(svar, "Rundt Bråtenvann")
         self.assertContains(svar, "Grønn – lett")
-        self.assertContains(svar, "<td>7. nov.</td>")
+        self.assertContains(svar, "<td>7. nov. 2026</td>")
         self.assertContains(svar, "1 t 50 min")
         self.assertContains(svar, "estimert ca. 2 t 50 min")
         self.assertContains(svar, "<td>Lett</td>")
@@ -511,7 +511,7 @@ class HistorikkTurTest(RegistreringTestBase):
         self.assertContains(svar, f'href="/historikk/{r.id}/">Åpne som turforslag')
         self.assertContains(svar, 'href="/registrer/marka-lang/">Registrer gjennomført tur')
         self.assertContains(
-            svar, '<span class="skjult-tekst"> – Rundt Bråtenvann, 7. nov.</span>', count=2
+            svar, '<span class="skjult-tekst"> – Rundt Bråtenvann, 7. nov. 2026</span>', count=2
         )
 
 

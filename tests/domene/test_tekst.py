@@ -395,8 +395,9 @@ class RegistreringstekstTest(unittest.TestCase):
         self.assertEqual(tekst.formater_estimert_tid(95), "estimert ca. 1 t 35 min")
 
     def test_dato_i_historikk(self):  # FR-17
-        self.assertEqual(tekst.formater_dato_historikk(date(2026, 11, 7)), "7. nov.")
-        self.assertEqual(tekst.formater_dato_historikk(date(2026, 5, 1)), "1. mai")
+        self.assertEqual(tekst.formater_dato_historikk(date(2026, 11, 7)), "7. nov. 2026")
+        self.assertEqual(tekst.formater_dato_historikk(date(2026, 5, 1)), "1. mai 2026")
+        self.assertEqual(tekst.formater_dato_historikk(date(2025, 12, 31)), "31. des. 2025")
 
     def test_fornoydhet_og_vanskelighet(self):  # FR-17
         self.assertEqual(tekst.formater_fornoydhet(5), "5 av 5")
@@ -420,11 +421,11 @@ class RegistreringstekstTest(unittest.TestCase):
         rad = tekst.historikkrad(42, tur, date(2026, 11, 7), 110, "lett", 5)
         self.assertEqual(
             (rad.tur_navn, rad.dato, rad.brukt_tid, rad.estimert_tid, rad.vanskelighet),
-            ("Granåsen rundt", "7. nov.", "1 t 50 min", "estimert ca. 1 t 35 min", "Lett"),
+            ("Granåsen rundt", "7. nov. 2026", "1 t 50 min", "estimert ca. 1 t 35 min", "Lett"),
         )
         self.assertEqual(rad.fornoydhet, "5 av 5")
         self.assertEqual((rad.id, rad.tur_id), (42, tur.id))
-        self.assertEqual(rad.tillegg, "– Granåsen rundt, 7. nov.")
+        self.assertEqual(rad.tillegg, "– Granåsen rundt, 7. nov. 2026")
 
     def test_historikkvisning(self):  # FR-17
         tur = lag_tur(navn="Granåsen rundt", turtyper=("utsikt",))

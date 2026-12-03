@@ -618,8 +618,8 @@ def formater_estimert_tid(minutter: int) -> str:  # FR-17, UX-DR31
 
 
 def formater_dato_historikk(dato: date) -> str:  # FR-17
-    """«7. nov.»: datoen i Historikk."""
-    return f"{dato.day}. {_MANEDER_KORT[dato.month - 1]}"
+    """«7. nov. 2026»: datoen i Historikk, med år så turer fra ulike år ikke blandes."""
+    return f"{dato.day}. {_MANEDER_KORT[dato.month - 1]} {dato.year}"
 
 
 def formater_fornoydhet(fornoydhet: int) -> str:  # FR-17

@@ -85,7 +85,7 @@ Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; d
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3-ola-registrerer-en-gjennomfort-tur-og-ser-den-i-historikken.md`
   summary: `Registrering` mangler `CheckConstraint` for fornøydhet 1–5 og brukt tid 10–1440 min; Historikk har ingen paginering; dato i Historikk vises uten år.
   evidence: Review: reglene ligger bare i skjema/mal; ubegrenset spørring og «7. nov.» uten år blir tvetydig over flere år.
-  DELVIS AVSLUTTET 2026-12-03 (`implementering/registrering-constraints`): `CheckConstraint` på brukt tid (10–1440 min) og fornøydhet (1–5), migrering `0005_registrering_sjekkregler` (bare legger til, AD-15 punkt 4). Paginering og år i datoen gjenstår.
+  DELVIS AVSLUTTET 2026-12-03 (`implementering/registrering-constraints`): `CheckConstraint` på brukt tid (10–1440 min) og fornøydhet (1–5), migrering `0005_registrering_sjekkregler` (bare legger til, AD-15 punkt 4). Paginering gjenstår. År i datoen er løst 2026-12-03 (`implementering/historikk-ar-i-dato`): Historikk viser «7. nov. 2026».
 
 ## Fra story 2.6
 
