@@ -186,6 +186,22 @@ class Registrering(models.Model):
         verbose_name = "registrering"
         verbose_name_plural = "registreringer"
         indexes = [models.Index(fields=["bruker", "-dato", "-id"], name="registrering_bruker_dato")]
+        # Reglene gjelder også når noen skriver til databasen utenom skjemaet (FR-16).
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(
+                    brukt_tid_min__gte=tekst.MIN_BRUKT_TID_MIN,
+                    brukt_tid_min__lte=tekst.MAKS_BRUKT_TID_MIN,
+                ),
+                name="registrering_brukt_tid_gyldig",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    fornoydhet__gte=tekst.MIN_FORNOYDHET, fornoydhet__lte=tekst.MAKS_FORNOYDHET
+                ),
+                name="registrering_fornoydhet_gyldig",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.bruker} {self.tur_id} {self.dato}"
