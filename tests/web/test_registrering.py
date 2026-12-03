@@ -5,6 +5,7 @@ from datetime import date, datetime
 from unittest import mock
 from zoneinfo import ZoneInfo
 
+from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 from django.test import Client, TestCase
 
@@ -624,3 +625,35 @@ class KravOmKontoTest(TestCase):  # FR-14, AD-6, AR-8, NFR-8, UX-DR26
         self.client.logout()
         svar = self.client.get("/konto/")
         self.assertRedirects(svar, "/logg-inn/?next=/konto/", fetch_redirect_response=False)
+
+
+class DatabaseregelTest(RegistreringTestBase):  # FR-16: reglene gjelder også utenom skjemaet
+    def lag(self, **felt):
+        data = {
+            "bruker": self.ola,
+            "tur_id": TUR,
+            "dato": I_DAG,
+            "brukt_tid_min": 120,
+            "vanskelighet": "passe",
+            "fornoydhet": 4,
+        }
+        data.update(felt)
+        with transaction.atomic():
+            return Registrering.objects.create(**data)
+
+    def test_gyldige_grenseverdier_lagres(self):
+        for tid, fornoydhet in ((10, 1), (1440, 5)):
+            self.lag(brukt_tid_min=tid, fornoydhet=fornoydhet)
+        self.assertEqual(Registrering.objects.count(), 2)
+
+    def test_brukt_tid_utenfor_grensene_avvises_av_databasen(self):
+        for tid in (0, 9, 1441):
+            with self.subTest(tid=tid), self.assertRaises(IntegrityError):
+                self.lag(brukt_tid_min=tid)
+        self.assertEqual(Registrering.objects.count(), 0)
+
+    def test_fornoydhet_utenfor_grensene_avvises_av_databasen(self):
+        for verdi in (0, 6):
+            with self.subTest(fornoydhet=verdi), self.assertRaises(IntegrityError):
+                self.lag(fornoydhet=verdi)
+        self.assertEqual(Registrering.objects.count(), 0)
