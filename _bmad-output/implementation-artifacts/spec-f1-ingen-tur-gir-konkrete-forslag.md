@@ -2,7 +2,7 @@
 title: 'Ingen tur: forslagene nevner sted og tid (brukertest F1)'
 type: 'feature'
 created: '2026-12-01'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'db6421f6d70a5eb069589341fb5eeb77532c07f8'
 route: 'dispatch'
 review_loop_iteration: 0

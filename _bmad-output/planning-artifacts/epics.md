@@ -33,7 +33,7 @@ FR-4: Søkeskjemaet har Varighet (påkrevd, 1–12 t i halvtimessteg), Dato (på
 
 FR-5: Utvalget filtrerer på estimert tid ≤ varighet, turnivå ≤ nivåtaket og valgt turtype og startpunkt. Rangeringen går i denne rekkefølgen: (1) ikke gåtte turer før gåtte, og gåtte med fornøydhet 1–2 sist, (2) turer som passer fritekstønsket (P2), (3) nivåheving: i første søk etter en heving kommer turer på det nye nivåtaket først, (4) foretrukne turtyper (P2), (5) estimert tid nærmest varigheten, (6) tur-ID. Gåtte turer utelukkes aldri helt. «Nytt forslag» går nedover i rangeringen.
 
-FR-6: Turforslaget viser rutelinjen på kart, turillustrasjon (P2), turnivå med farge og tekst og en fast nivåforklaring, treff på valgt turtype, form (tur-retur eller rundtur), «Start: {startpunkt}», total lengde, estimert tid med «pauser ikke inkludert», bekledningstips (P2), begrunnelse med KI-merke og forklaringspanel, ut.no-lenke hvis turen har en, kreditering og «Kartet i tekst» (minst startpunkt, form, total lengde, høydemeter og laveste og høyeste punkt). Turillustrasjonen og «Kartet i tekst» lages av systemet fra turdata, aldri av KI.
+FR-6: Turforslaget viser rutelinjen på kart, turillustrasjon (P2), turnivå med farge og tekst og en fast nivåforklaring, treff på valgt turtype, form (tur-retur eller rundtur), «Start: {startpunkt}», total lengde, estimert tid med «pauser ikke inkludert», bekledningstips (P2), begrunnelse med KI-merke og forklaringspanel, ut.no-lenke hvis turen har en (14 av 24 turer, ellers lenken «Se rutedataene hos Kartverket»), kreditering og «Kartet i tekst» (minst startpunkt, form, total lengde, høydemeter og laveste og høyeste punkt). Turillustrasjonen og «Kartet i tekst» lages av systemet fra turdata, aldri av KI.
 
 FR-7: «Nytt forslag» gir neste tur i rangeringen, aldri en tur som alt er vist i samme økt. Når alle treff er vist, vises en melding med endringsforslag og valget «Start fra første forslag igjen». Ny innlasting beholder forslaget og listen over viste turer. Det finnes ingen delbar lenke. Å åpne en tur fra historikken endrer ikke økten.
 
@@ -93,7 +93,7 @@ NFR-10 Publisering: Appen publiseres på Vercel. Hver endring i `main` publisere
 
 **Starter-mal: Arkitekturen har ingen starter-mal.** Prosjektet starter fra null med Django (`startproject` til `config/`) og kildetreet i spinen › Structural Seed. Det må bygges i **Epic 1, Story 1**, sammen med egen brukermodell i første migrering (AR-9). Fordi publisering nå er et krav (NFR-10), bør den første publiseringen på Vercel komme tidlig, så hver PR får en forhåndsvisning fra starten (AR-24).
 
-AR-1 Oppsett (AD-12, Structural Seed): Kildetreet `config/`, `turforslag/`, `domene/`, `tjenester/`, `data/`, `skript/`, `tests/`, `docs/`. `requirements.txt` med låste versjoner fra spinen › Stack (Django 6.1.3, anthropic 2.6.0, python-dotenv 1.2.4). Byggeskriptet trenger ingen pakker utover `requirements.txt`. `requirements-dev.txt` har `ruff==0.17.4` for utvikling og installeres ikke på Vercel. Oppsettet for Ruff står i `pyproject.toml`. `.env.example` virker uten endring (`DJANGO_SECRET_KEY` med lokal verdi, `DEBUG=True`, tom `ANTHROPIC_API_KEY`, `MET_USER_AGENT` med appnavn og repo-URL). Mangler `.env` lokalt (`VERCEL` er ikke satt), stopper settings med en norsk melding. `LANGUAGE_CODE="nb"`, `TIME_ZONE="Europe/Oslo"`, norske maler for 404, 500 og CSRF-feil. Installasjon: `venv`, `pip install`, kopiere `.env`, `migrate`, `lastinn`, `runserver`. For utvikling og Ruff trengs i tillegg `pip install -r requirements-dev.txt`. Lokal kjøring virker alltid uten Vercel, Neon eller andre kontoer. Publiseringen står i AR-24.
+AR-1 Oppsett (AD-12, Structural Seed): Kildetreet `config/`, `turforslag/`, `domene/`, `tjenester/`, `data/`, `skript/`, `tests/`, `docs/`. `requirements.txt` med låste versjoner fra spinen › Stack (Django 6.1.3, anthropic 2.6.0, httpx2 2.16.2 for MET-kallet, `psycopg[binary]` 3.3.9 for Postgres på Vercel, python-dotenv 1.2.4). Byggeskriptet trenger ingen pakker utover `requirements.txt`. `requirements-dev.txt` har `ruff==0.17.4` for utvikling og installeres ikke på Vercel. Oppsettet for Ruff står i `pyproject.toml`. `.env.example` virker uten endring (`DJANGO_SECRET_KEY` med lokal verdi, `DEBUG=True`, tom `ANTHROPIC_API_KEY`, `MET_USER_AGENT` med appnavn og repo-URL). Mangler `.env` lokalt (`VERCEL` er ikke satt), stopper settings med en norsk melding. `LANGUAGE_CODE="nb"`, `TIME_ZONE="Europe/Oslo"`, norske maler for 404, 500 og CSRF-feil. Installasjon: `venv`, `pip install`, kopiere `.env`, `migrate`, `lastinn`, `runserver`. For utvikling og Ruff trengs i tillegg `pip install -r requirements-dev.txt`. Lokal kjøring virker alltid uten Vercel, Neon eller andre kontoer. Publiseringen står i AR-24.
 
 AR-2 Lagdeling (AD-2, Design Paradigm): `domene/` er ren Python og importerer bare standardbiblioteket. Hver regel er én funksjon uten database, nettverk eller klokke, og dagens dato sendes inn. Views og byggeskript regner, filtrerer og formaterer ikke selv. `tjenester/` importerer bare `domene/`. Hver regel har enhetstester som viser til FR-ID-en.
 
@@ -127,7 +127,7 @@ AR-16 Konvensjoner (spinen › Consistency Conventions): Domeneord på norsk ute
 
 AR-17 Content-Security-Policy (spinen › Consistency Conventions): Djangos innebygde CSP med `default-src 'self'`, `img-src 'self' https://cache.kartverket.no`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` og `frame-ancestors 'none'`. Ingen inline-skript og ingen `style`-attributter i maler. Trenger Leaflet mer, utvides policyen i kartstoryen med en begrunnelse.
 
-AR-18 JavaScript (AD-1): Nøyaktig to egne JS-filer uten rammeverk eller byggesteg. `kart.js` tegner kartet. `forbedring.js` gjør bare dette: «Nytt forslag» uten sideinnlasting (HTML-fragment fra serveren, `document.title`, fokus, `aria-busy`), lasteindikator, sperre mot dobbeltklikk, tegnteller og «Vis passord». Alle sider og skjemaer virker fullt uten JavaScript. Serveren svarer med HTML, aldri JSON, til egne sider.
+AR-18 JavaScript (AD-1): Nøyaktig to egne JS-filer uten rammeverk eller byggesteg. `kart.js` tegner kartet. `forbedring.js` gjør bare dette: «Nytt forslag» uten sideinnlasting (HTML-fragment fra serveren, `document.title`, fokus, `aria-busy`), lasteindikator, sperre mot dobbeltklikk, tegnteller, «Vis passord» og valg av startpunkt ved klikk på Søk-kartet (`startpunktKart()`, 2026-12-01; uten JavaScript velger lista fortsatt startpunkt). Alle sider og skjemaer virker fullt uten JavaScript. Serveren svarer med HTML, aldri JSON, til egne sider.
 
 AR-19 Gradering (`research-gradering.md`): Grensene skrives med «<», en verdi akkurat på grensen graderes opp, og svart betyr ≥ 20 km eller ≥ 1000 hm.
 
@@ -137,7 +137,7 @@ AR-21 Kvalitetssikring (PRD §8, sensorveiledningen): SM-1 er en manuell brukert
 
 AR-22 Prioritering (PRD §7.1): P1 er FR-1 til FR-8 (FR-1 med 15 turer, FR-6 uten turillustrasjon), FR-12, FR-13, FR-14 til FR-19 (uten FR-17.1), FR-21, NFR-1 til NFR-8 og NFR-10. P2 kuttes i denne rekkefølgen: (1) FR-17.1, (2) NFR-9, (3) turillustrasjonen i FR-6, (4) FR-11, (5) FR-9 og FR-10, (6) FR-20. Tur 16–30 er også P2. Følgene av hvert kutt står i PRD §7.1, og hvert kutt føres i PRD §9 og i endringsloggen.
 
-AR-23 Utenfor v1 (PRD §7.2, spinen › Deferred): eget domene, e-post, glemt passord, sletting og redigering av enkeltregistreringer, personlig tidsestimat, startpunkt valgt i kart og turer utenfor Oslo og Bærum. Det lages ingen stories for disse.
+AR-23 Utenfor v1 (PRD §7.2, spinen › Deferred): eget domene, e-post, glemt passord, sletting og redigering av enkeltregistreringer, personlig tidsestimat og turer utenfor Oslo og Bærum. Det lages ingen stories for disse. (Startpunkt valgt i kart sto her, men ble levert 2026-12-01 som et lite tillegg utenfor planen, PR #112, se «Tillegg utenfor plan» og PRD §9.)
 
 AR-24 Publisering på Vercel (AD-15, NFR-10): Ett Vercel-prosjekt (Hobby) eid av Hannah, med Djangos framework preset. `.python-version` er `3.14`, og `requirements.txt` har `psycopg[binary]` 3.3.9. `vercel.json` setter region `fra1`. Neon kobles til fra Vercel Marketplace i Frankfurt, med egen gren per forhåndsvisning. Appen bruker `DATABASE_URL` med `DISABLE_SERVER_SIDE_CURSORS = True`, og byggingen (`CI` er satt) bruker `DATABASE_URL_UNPOOLED`. Byggesteget i `pyproject.toml` (`[tool.vercel.scripts] build`) kjører `migrate --noinput` og `lastinn`. `STATIC_ROOT = staticfiles/`, og Vercel kjører `collectstatic`. Når `VERCEL` er satt: `DEBUG = False`, oppstartsvakt mot manglende eller utviklingsverdi av `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS = [".vercel.app"]`, `CSRF_TRUSTED_ORIGINS = ["https://*.vercel.app"]`, `SECURE_PROXY_SSL_HEADER` og sikre cookies, og `check --deploy` dekkes av en test. Miljøvariabler hos Vercel: `DJANGO_SECRET_KEY` og `MET_USER_AGENT` overalt, `ANTHROPIC_API_KEY` bare i produksjon. Adressen står i README. Kontoene hos Vercel og Neon opprettes og kobles til av Hannah i nettleseren.
 
@@ -161,7 +161,7 @@ UX-DR8 Valggruppe: Radiogrupper med `fieldset` og `legend` for opplevd vanskelig
 
 UX-DR9 Fritekstønske med teller (P2, FR-11): `<textarea>` som ikke stopper inntastingen. Telleren viser «{n} / 200 tegn». At grensen er passert, meldes én gang i en `aria-live="polite"`-region. Over 200 tegn gir feil ved innsending.
 
-UX-DR10 Søk-skjermen: `h1` «Hvor lang tid har du?» og ingress. Varighet og Dato side om side, så Turtype, Startpunkt med hjelpetekst og Fritekstønske. Pyntillustrasjon til høyre, skjult under 720 px. Tilstander: første visning, forhåndsutfylt etter «Endre søk», feil i skjemaet, logget ut og konto slettet (melding som får fokus), og «Forslaget finnes ikke lenger».
+UX-DR10 Søk-skjermen: `h1` «Hvor lang tid har du?» og ingress. Varighet og Dato side om side, så Turtype, Startpunkt med hjelpetekst og Fritekstønske. Kart over Oslomarka med startpunktene til høyre, skjult under 720 px. Tilstander: første visning, forhåndsutfylt etter «Endre søk», feil i skjemaet, logget ut og konto slettet (melding som får fokus), og «Forslaget finnes ikke lenger».
 
 UX-DR11 Søkeoppsummering: Én linje («Lørdag 7. nov. · 2 t · Utsikt») med lenken «Endre søk» til forhåndsutfylt skjema. Den vises også under lasting. Ved turforslag fra historikken står «Fra historikken din» uten «Endre søk».
 
@@ -177,7 +177,7 @@ UX-DR16 Nivåmerke og nivåforklaring: Rektangulært merke i nivåfargen med tek
 
 UX-DR17 Infokolonne-elementer: Turtype-treff («{Turtype} – som du ba om») som pille i `accent-soft`, eller merket «Utsikt i stedet for topptur». Formmerke («Rundtur» eller «Tur-retur»). «Start: {startpunkt}». Faktarute med tre ruter (total lengde, høydemeter og estimert tid med «pauser ikke inkludert»), én per rad under ca. 360 px. ut.no-lenken «Se turen på ut.no ↗» har skjult tillegg «(åpnes på ut.no)», og `↗` er `aria-hidden`.
 
-UX-DR18 Turillustrasjon (P2): Inline SVG fra rutelinjen og høydeprofilen med tokenfargene. På turforslaget er den en `figure` med `figcaption` (form og laveste og høyeste punkt), og SVG-en er `aria-hidden`. Stor pyntvariant på Søk (`aria-hidden`, uten bildetekst) og liten variant i Turoppsummering. Kuttes den, faller den bort uten tomrom.
+UX-DR18 Turillustrasjon (P2): Inline SVG av høydeprofilen (høydetall, avstandsakse og markører) med tokenfargene. På turforslaget er den en `figure` med `figcaption` (form og laveste og høyeste punkt), og SVG-en er `aria-hidden`. Liten variant i Turoppsummering. Søk har kart over Oslomarka i stedet for en pyntvariant (UX-DR10). Kuttes den, faller den bort uten tomrom.
 
 UX-DR19 Begrunnelse, KI-merke og Forklaringspanel: KI-merket står rett over `h2` «Begrunnelse» (som ser ut som en overlinje). `<details>`/`<summary>` med «Slik lager jeg forslaget», lukket som standard, med de tre setningene fra `EXPERIENCE.md`.
 
@@ -242,7 +242,7 @@ FR-21: Epic 3 – testbruker
 
 ## Epic-liste
 
-> **Kuttføring (P2, gjelder alle epics):** Ingen P2-story er kuttet per 2026-11-28 (levert: 3.5, planlagt: resten). Kuttes en story, føres det med årsak i PRD §9 og endringsloggen, og denne merknaden oppdateres.
+> **Kuttføring (P2, gjelder alle epics):** Per 2026-12-03 er alle ti P2-stories levert: 3.5, 4.6, 4.7, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3 og 6.4. Ingen er kuttet helt. Story 6.2 er avgrenset: den stoppet på 24 av 30 turer (tur 25–30 er bevisst ikke laget, se PRD §9 og README), slik 6.2 selv tillater. Kuttes en story, føres det med årsak i PRD §9 og endringsloggen, og denne merknaden oppdateres.
 
 Epicene står etter tema. Storyene bygges i rekkefølgen i avsnittet Byggerekkefølge under, som følger PRD §7.1. Ingen epic trenger en senere epic for å virke, og hver epic kan publiseres når den er ferdig.
 
@@ -477,7 +477,7 @@ slik at turdatabasen blir lik hver gang, og appen aldri henter turdata mens den 
 
 **Gitt** kurateringslista `data/kurateringsliste.toml`, lest med `tomllib` fra standardbiblioteket
 **Når** jeg åpner `data/`
-**Så** har lista per tur `id`, navn, startpunkt (id, navn og koordinat i WGS84), form, turtyper, kilde og kilde-ID og eventuell ut.no-URL. For Turrutebasen er kilde-ID en liste med ett eller flere rutenummer (`app:rutenummer`, for eksempel `F_01812_03`) i rekkefølge langs turen, og formatet er beskrevet i en README i `data/` (AD-3 punkt 2)
+**Så** har lista per tur `id`, navn, startpunkt (id, navn og koordinat i WGS84), form, turtyper, kilde og kilde-ID og eventuell ut.no-URL. For Turrutebasen er kilde-ID en liste med ett eller flere rutenummer (`app:rutenummer`, for eksempel `F_01812_03`) og turen har `rutepunkter` (`fra`, valgfri `via`, `til`, som `[lat, lon]`). Formatet er beskrevet i en README i `data/` (AD-3 punkt 2)
 
 **Gitt** en kurateringsliste med 2–3 testturer
 **Når** jeg kjører `python -m skript.bygg_turdatabase`
@@ -491,8 +491,8 @@ slik at turdatabasen blir lik hver gang, og appen aldri henter turdata mens den 
 
 **Gitt** en tur fra Turrutebasen
 **Når** skriptet henter geometrien
-**Så** henter det segmentene (features) for hvert rutenummer i kilde-ID-en fra WFS-en `https://wfs.geonorge.no/skwms1/wfs.turogfriluftsruter` med `service=WFS`, `version=2.0.0`, `request=GetFeature`, `typeNames=app:Fotrute` og `srsName=EPSG:4326`, filtrert på `app:rutenummer`. Det leser `gml:posList` (GML 3.2.1, rekkefølgen lon lat) med `xml.etree.ElementTree` og bruker HTTP-klienten fra `requirements.txt`
-**Og** det setter segmentene sammen til én `LineString` ved å koble endepunkter (og snur et segment ved behov), i rekkefølgen i kilde-ID-en. Henger de ikke sammen innenfor toleransen i README-en i `data/`, stopper skriptet med en melding om hvilken tur og hvilket rutenummer det gjelder, og den gamle `turer.geojson` blir ikke overskrevet
+**Så** henter det segmentene (features) for hvert rutenummer i kilde-ID-en fra WFS-en `https://wfs.geonorge.no/skwms1/wfs.turogfriluftsruter` med `service=WFS`, `version=2.0.0`, `request=GetFeature`, `typeNames=app:Fotrute` og `srsName=EPSG:4326`, filtrert på `app:rutenummer`. Det leser `gml:posList` (GML 3.2.1, rekkefølgen lon lat) med `xml.etree.ElementTree` og bruker `urllib.request` fra standardbiblioteket
+**Og** det gjør segmentene til et nettverk (endepunkter innenfor 1 m er samme node), fester hvert rutepunkt til nærmeste node innenfor 50 m og finner korteste sti mellom punktene (`fra` → `via` … → `til`, eller tilbake til `fra` for en rundtur). Valgfrie `koblinger` (høyst 10 m) lukker et lite gap mellom to rutenumre. Hører ikke punktene sammen, ligger et punkt for langt unna, eller går en rundtur mer enn halve lengden to ganger, stopper skriptet med en melding om hvilken tur det gjelder, og den gamle `turer.geojson` blir ikke overskrevet
 **Og** koordinatene er allerede i WGS84, så skriptet regner ikke om og bruker ikke `pyproj`. Lengde og punktavstand regnes med en avstandsfunksjon for WGS84 (for eksempel haversine) i `domene.tur`
 
 **Gitt** `data/osm-uttrekk.geojson` med ODbL-kreditering
@@ -502,6 +502,8 @@ slik at turdatabasen blir lik hver gang, og appen aldri henter turdata mens den 
 **Gitt** en kilde-ID som ikke finnes, eller et API som ikke svarer
 **Når** skriptet kjører
 **Så** stopper det med en melding som sier hvilken tur det gjelder, og den gamle `turer.geojson` overskrives ikke
+
+> **Endret under implementeringen (2026-12-03, correct-course):** segmentene settes ikke sammen i rekkefølgen i kilde-ID-en, og HTTP-klienten er `urllib.request`, ikke den fra `requirements.txt`. Spiken viste at rekkefølgen ikke holdt (falske forgreininger, ringer, T-kryss), og `spec-1-5-byggeskriptet-lager-turdatabasen-fra-kartverket.md` erstattet den med nettverk, rutepunkter og korteste sti. Formatet og verdiene (1 m, 50 m, 25 m og 5 m) står i `data/README.md`.
 
 **Gitt** to turer i kurateringslista med samme startpunkt-ID
 **Når** skriptet leser lista
@@ -769,11 +771,11 @@ slik at jeg ikke står fast.
 **Og** gir ingen endring treff, viser panelet bare «Endre søk» (og «Start fra første forslag igjen» ved «alle vist»)
 **Og** varigheten formateres i `domene/` (hele timer som «3 timer», halvtimer som «2,5 timer»). «Prøv 2,5 timer» og «Prøv alle turtyper» er [ASSUMPTION] i Mikrotekst
 
-**Gitt** et endringsforslag som «Prøv 3 timer» eller «Prøv marka»
+**Gitt** et endringsforslag som «Prøv 3 timer», «Prøv fra Vettakollen» eller «Prøv marka (1 t 20 min)»
 **Når** jeg trykker på det
 **Så** sender knappen det endrede søket i et lite POST-skjema med CSRF, søket kjøres på nytt med én endring og en ny søke-ID, og svaret følger Post/Redirect/Get (AR-7, AR-16)
 **Og** forslagene er knapper (`<button type="submit">`), ikke lenker, og de virker likt uten JavaScript
-**Og** «Velg startpunkt» går til det forhåndsutfylte skjemaet med fokus på Startpunkt
+**Og** startpunktforslaget («Prøv fra {startpunkt}», eller «Prøv uten startpunkt») er en knapp som kjører søket direkte med det startpunktet, og turtypeforslaget nevner tiden på beste tur. Dette erstatter den generelle lenken «Velg startpunkt» etter brukertest F1 (`spec-f1-ingen-tur-gir-konkrete-forslag.md`, PR #114). Reglene for når et forslag tas med, er uendret, og «Prøv alle turtyper» brukes fortsatt når ingen annen turtype gir treff. «Endre søk» fører til det forhåndsutfylte skjemaet
 
 **Gitt** status `BARE_OVER_NIVATAK` for en gjest
 **Når** forslaget vises
@@ -869,6 +871,10 @@ slik at kontoen min er trygg på den publiserte siden.
 **Når** den skjer
 **Så** slettes forsøkene for e-posten, og forsøk eldre enn sperretiden slettes ved hver sjekk
 
+**Gitt** innloggingen i Django-admin (`/admin/login/`)
+**Når** en `is_staff`-konto prøver å logge inn
+**Så** gjelder samme grense og samme forsøkstabell som på `/logg-inn/` (`GrensetAdminInnlogging` i `turforslag/admin.py`), og forsøk på den ene siden teller på den andre. Lagt til 2026-12-03 (`deferred-work.md`)
+
 **Gitt** avgjørelsen
 **Når** den tas
 **Så** gjøres den av en ren funksjon i `domene/`, som får tidspunktene og klokkeslettet inn, med `INNLOGGING_MAKS_FORSOK` og `INNLOGGING_SPERRETID_MIN` fra `settings` (AR-2)
@@ -890,6 +896,7 @@ slik at tjenesten kan bruke vurderingen og jeg kan finne turen igjen.
 **Gitt** en dato frem i tid, brukt tid under 10 minutter eller over 24 timer, eller et felt som mangler
 **Når** jeg sender skjemaet
 **Så** lagres ingenting, feilen står ved feltet med teksten fra Mikrotekst, og fokus går til første felt med feil (FR-16, NFR-2)
+**Og** reglene for brukt tid (10–1440 minutter) og fornøydhet (1–5) gjelder også i databasen, som `CheckConstraint` på `Registrering` (migrering `0005_registrering_sjekkregler`), så en registrering utenfor grensene avvises selv når den ikke kommer via skjemaet
 
 **Gitt** et gyldig skjema
 **Når** jeg sender det
@@ -902,7 +909,7 @@ slik at tjenesten kan bruke vurderingen og jeg kan finne turen igjen.
 
 **Gitt** Historikk
 **Når** jeg åpner den fra «Historikk» i toppmenyen
-**Så** viser en ekte `<table>` registreringene mine, nyeste først, med én rad per registrering, også når samme tur er gått flere ganger. Kolonnene er Tur (`<th scope="row">`, med Nivåmerke under), Dato, Brukt tid (med «estimert ca. …» under), Opplevd vanskelighet og Fornøydhet («5 av 5»), og handlingskolonnen har skjult overskrift «Handlinger» (FR-17, UX-DR29)
+**Så** viser en ekte `<table>` registreringene mine, nyeste først, med én rad per registrering (høyst 20 per side, med «Forrige side», «Side X av Y» og «Neste side» som vanlige lenker når det er mer enn én side), også når samme tur er gått flere ganger. Kolonnene er Tur (`<th scope="row">`, med Nivåmerke under), Dato (med år, «7. nov. 2026»), Brukt tid (med «estimert ca. …» under), Opplevd vanskelighet og Fornøydhet («5 av 5»), og handlingskolonnen har skjult overskrift «Handlinger» (FR-17, UX-DR29)
 **Og** under 720 px ruller tabellen sidelengs i egen beholder (`role="region"`, `aria-label="Historikk"`, `tabindex="0"`), og under tabellen står «Nye søk prioriterer turer du ikke har gått.»
 
 **Gitt** at jeg ikke har registrert noen turer
@@ -1313,7 +1320,7 @@ slik at appen virker uten nøkkel, og testene aldri trenger nett.
 
 **Gitt** en nøkkel
 **Når** den ekte varianten lager klienten
-**Så** bruker den `anthropic` 2.6.0 og modellen `claude-haiku-5-5` med `timeout=5.0`, `max_retries=0`, lav effort, ingen sampling-parametere og ingen prefill (AD-10 punkt 6, spinen › Stack)
+**Så** bruker den `anthropic` 2.6.0 og modellen `claude-haiku-5-5` med `timeout=5.0`, `max_retries=0`, lav effort, tenking avslått (`thinking={"type": "disabled"}`), `max_tokens` 400 for begrunnelsen og 600 for tolkingen, ingen sampling-parametere og ingen prefill (AD-10 punkt 6, spinen › Stack). Tenking er avslått fordi kallene uten det ga tomme eller avkuttede svar og engelsk resonnement i teksten (målt under implementeringen, se kommentaren i `tjenester/ki/ekte.py`)
 
 **Gitt** den ekte varianten
 **Når** API-et bruker mer enn 5 sekunder, ikke kan nås, svarer med en feilstatus (for eksempel 401, 429 eller 529) eller gir et svar uten tekst
@@ -1895,18 +1902,18 @@ Turillustrasjon, tur 16–30, mørk modus og fremgang mot neste nivå (P2). Stor
 ### Story 6.1 (P2): Turforslaget viser en turillustrasjon
 
 Som Ola,
-vil jeg se en enkel tegning av ruten og høydeprofilen,
-slik at jeg skjønner formen på turen og hvor mye den stiger, før jeg går.
+vil jeg se en enkel høydeprofil med høydetall og avstandsakse,
+slik at jeg skjønner hvor mye turen stiger, før jeg går. Kartet viser ruten.
 
 **Akseptansekriterier:**
 
 **Gitt** en tur med rutelinje og høydeprofil
 **Når** illustrasjonen lages
-**Så** regner en ren funksjon i `domene/` ut punktene for ruten og høydeprofilen i en fast `viewBox`, uten database, nettverk eller klokke, og samme tur gir alltid samme tegning (FR-6, AR-2, AD-8)
-**Og** ruten tegnes med nord opp og lik målestokk på begge akser (lengdegraden justert for breddegraden), så formen ikke strekkes
+**Så** regner en ren funksjon i `domene/` ut punktene for høydeprofilen i en fast `viewBox` (470 × 140), uten database, nettverk eller klokke, og samme tur gir alltid samme tegning (FR-6, AR-2, AD-8)
+**Og** profilen har høyeste og laveste punkt som tall («420 m», «240 m», avrundet som bildeteksten), en avstandsakse (Start, midtpunkt og slutt, eller «Snu {lengde}» ved tur-retur) og markører: fylt prikk i start, åpen ring i slutt eller snupunkt og ring på toppunktet. Vertikalen er minst 50 m, så en flat tur ser flat ut
 **Og** hver linje har høyst 200 punkter. Første og siste punkt og laveste og høyeste punkt i profilen er alltid med
 
-**Gitt** en flat høydeprofil (laveste punkt lik høyeste), en tur-retur som går samme vei tilbake, eller en rute som bare går rett nord–sør
+**Gitt** en flat høydeprofil (laveste punkt lik høyeste), eller en tur-retur som går samme vei tilbake
 **Når** illustrasjonen lages
 **Så** tegnes den innenfor `viewBox` uten deling på null (NFR-2)
 
@@ -1923,7 +1930,7 @@ slik at jeg skjønner formen på turen og hvor mye den stiger, før jeg går.
 
 **Gitt** SVG-en
 **Når** den tegnes
-**Så** har profilen fyll i `profile-fill` og en 3 px linje i `primary`, åsene er i `gradient-2` med 28 % dekkevne, solen er i `sun`, og startpunktet er en prikk i `primary` med kant i `surface`. Flaten er `surface-alt` med 1 px `border` og `rounded.md` (DESIGN.md › Turillustrasjon)
+**Så** har profilen fyll i `profile-fill` og en 3 px linje i `primary`, stiplede, dempede hjelpelinjer markerer høyeste og laveste punkt, aksetekst er 14 px, og startpunktet er en prikk i `primary` med kant i `surface`. Rutesilhuett, åser og sol er tatt bort (PR #122). Flaten er `surface-alt` med 1 px `border` og `rounded.md` (DESIGN.md › Turillustrasjon)
 **Og** fargene kommer fra CSS-klasser som bruker tokenene. SVG-en har ingen fargeverdier og ingen `style`-attributter, så mørk modus kan bytte fargene senere (UX-DR1, AR-17)
 **Og** SVG-en har ingen skript, lenker eller eksterne ressurser, og nettleseren melder ingen CSP-brudd (AR-17)
 
@@ -1943,14 +1950,14 @@ slik at jeg skjønner formen på turen og hvor mye den stiger, før jeg går.
 
 **Gitt** Søk-skjermen på 720 px eller bredere
 **Når** den vises
-**Så** står den store pyntvarianten til høyre for skjemaet, høyst `side-illustration-max-width` bred, med `rounded.xl`, uten bildetekst og med `aria-hidden="true"` (UX-DR10, UX-DR18)
-**Og** den tegner én fast tur, med tur-ID-en i én konstant. Finnes ikke turen, vises ingen pyntillustrasjon og ingen feil
-**Og** under 720 px er den skjult og tar ingen plass
+**Så** står et kart over Oslomarka til høyre for skjemaet, høyst `side-illustration-max-width` bredt, med `rounded.xl`, uten bildetekst og med `aria-hidden="true"` (UX-DR10, UX-DR18). I stedet for en pyntvariant av turillustrasjonen viser det kystlinje, vann og hovedveier fra OpenStreetMap og startpunktene som prikker med navn (`data/sokkart.json`, bygd av `skript/bygg_sokkart.py`, tegnet av `domene/illustrasjon.py`)
+**Og** kartet er statisk data fra filen, så det finnes ingen tur-ID å mangle, og feilsituasjonen «finnes ikke turen» gjelder ikke lenger
+**Og** under 720 px er det skjult og tar ingen plass
 
 **Gitt** Turoppsummering på Registrer gjennomført tur og på Logg inn / Lag konto ved krav om konto
 **Når** den vises
 **Så** har den den lille varianten, uten bildetekst og med `aria-hidden="true"`, fordi navn, nivå, form, lengde og estimert tid står som tekst i kortet (UX-DR28)
-**Og** når illustrasjonen vises uten kartet på samme side (Turoppsummering og pyntvarianten på Søk), står en krediteringslinje i `caption` etter turens `kilde`: «Rute: © Kartverket» eller «Rute: © OpenStreetMap contributors» med lenke. Teksten er [ASSUMPTION] i Mikrotekst (NFR-7)
+**Og** når illustrasjonen vises uten kartet på samme side (Turoppsummering), står en krediteringslinje i `caption` etter turens `kilde`: «Rute: © Kartverket» eller «Rute: © OpenStreetMap contributors» med lenke. Teksten er [ASSUMPTION] i Mikrotekst (NFR-7)
 
 **Gitt** at turillustrasjonen kuttes (AR-22)
 **Når** storyen tas ut
@@ -1972,6 +1979,7 @@ slik at jeg oftere får en ny tur som passer tiden, turtypen og startpunktet mit
 **Når** en ny tur legges til
 **Så** legges den til alene, i en egen commit, med rutelinje fra Turrutebasen eller fra OSM-uttrekket når den mangler der, og med turnavnet skrevet for hånd (FR-1, AR-4)
 **Og** startpunktet ligger i Oslo eller Bærum, og turdatabasen har aldri mer enn 30 turer (FR-1, AR-23)
+**Og** turen stemmer med et ut.no-turforslag (samme start og mål, i hovedsak samme rute: minst 90 % av linja innen 30 m av ut.no-linja og omvendt, lengde innen ±15 %) og har `ut_no_url` fra starten. En tur uten slikt treff legges ikke til (krav fra produkteier 2026-11-30, se `spec-6-2-turdatabasen-far-tur-16-30-del-1-lutvann.md`)
 
 **Gitt** en tur med et nytt startpunkt
 **Når** den legges til
@@ -2011,6 +2019,8 @@ slik at jeg oftere får en ny tur som passer tiden, turtypen og startpunktet mit
 **Når** epicen avsluttes
 **Så** står antallet turer i README og i README-en i `data/`, og alle kriteriene over holder for det antallet (PRD §7.1)
 **Og** antallet er ført i PRD §9 og i endringsloggen (AR-22)
+
+> **Utfall (2026-12-03):** Arbeidet stoppet på 24 av 30 turer. Del 1 ga tur 16–18 (Lutvann, PR #110), og del 2 ga tur 19–24 (Vestmarksetra med tre turer, Ellingsrud med to og Lauvtjern fra Lutvann, PR #111). Tur 25–30 er bevisst ikke laget, fordi hver ny tur må ha et ut.no-treff og sluttspurten prioriterer en komplett, stabil kjerneflyt. Se `spec-6-2-turdatabasen-far-tur-16-30-del-1-lutvann.md`, `…-del-2-vestmarksetra.md` og `docs/kontroll-turdatabasen.md`. Antallet står i README, i `data/README.md` og i PRD §9.
 
 ### Story 6.3 (P2): Siden følger mørk modus på enheten
 
@@ -2196,6 +2206,8 @@ slik at jeg kan finne, velge og registrere turer uten hjelp.
 **Når** sensor leser den
 **Så** har den konkrete eksempler på feil som ble funnet og rettet, med lenke til PR-en, og README lenker til den (AR-21)
 
+> **Status (2026-12-03): delvis levert.** Del 1 er gjort og dokumentert i `docs/uu-og-mobil-resultat.md`: axe-core på den publiserte siden i lys modus (0 brudd på 16 skjermer og tilstander, med fargekontrast som «incomplete») og sjekklisten fra Accessibility Floor, testet 2026-11-28. **Ikke gjort, krever ekte utstyr:** ekte mobil (360 px, trykkflater, kart med én finger, Historikktabell), skjermleser på PC (NVDA) og mobil (VoiceOver, TalkBack), README-søket på mobil, Lighthouse og Turforslag med `TOPPTUR_ERSTATTET` (ingen treff på de publiserte dataene). En Mac-test (Safari og VoiceOver) er forberedt i `docs/mac-test-howto.md`, men resultatet i `docs/mac-test-resultat.md` er ikke fylt ut ennå. Sidevelgeren i Historikk (2026-12-03) tas med i den endelige axe-runden. Det som ikke gjøres, føres som bevisst utsatt i README (kjente begrensninger).
+
 ### Story 6.7: Nybegynnere har testet kjerneflyten
 
 Som produkteier,
@@ -2302,3 +2314,20 @@ slik at jeg kan vurdere appen og prosessen uten avvik.
 **Gitt** den siste endringen før innlevering
 **Når** den er merget til `main`
 **Så** består alle testene, og det automatiske UU-verktøyet finner ingen nye feil på Søk, Turforslag og Historikk (NFR-4, SM-2)
+
+> **Status (2026-12-03): delvis levert, oppdateres når 6.8 er ferdig.** README, rotmappe og kutt er ført (se PRD §9 og `docs/historikk-og-sporbarhet.md`). **Nettlesermatrisen** (`docs/nettlesermatrise.md`) er gjort for Chrome 154, Edge 155 og Firefox 161. Ikke testet, krever ekte utstyr: Safari (Mac og iOS), Chrome på Android og forrige versjon av Chrome og Edge. **README i rent miljø på et annet OS** (macOS eller Linux) og den siste test- og axe-runden på sluttcommit gjenstår (`docs/rent-miljo-test.md`, `docs/mac-test-howto.md`). Resten av kriteriene er dokumentert i `docs/` eller `deferred-work.md`.
+
+## Tillegg utenfor planen
+
+Endringer som kom etter at epics ble skrevet (2026-11-15). Ingen av dem har egen story. Hvert tillegg har en spec eller en PR-beskrivelse som viser hvorfor, og PRD §9 forklarer avvikene fra planen.
+
+| Tillegg | PR | Hvorfor | Spor |
+|---|---|---|---|
+| Lenke til ut.no eller kilden på alle turer | #108 | Bare 5 av 15 turer hadde ut.no-lenke da Hannah testet på produksjon (2026-11-27) | `spec-ut-no-og-kildelenker-pa-turene.md`, FR-6 |
+| Søk: kart over Oslomarka med startpunktene (bare PC) | #109, #117 | Erstatter pyntvarianten av turillustrasjonen på Søk (story 6.1) | `spec-sok-pynt-myk-bakgrunnsdekor.md` |
+| Søk: velg startpunkt ved å klikke på kartet | #112 | Kartet fantes, og lenker fra prikkene gjorde det billig. Sto som utenfor v1 i AR-23, nå levert | `spec-sok-kartklikk-velg-startpunkt-pa-kartet.md`, PRD §9 |
+| Registrering: tydeligere tekst om at bare gjennomførte turer kan registreres | #113 | Brukertest F2 | `docs/brukertest-resultat.md` |
+| Ingen tur: forslagene nevner sted og tid | #114 | Brukertest F1: forslagene var for generelle | `spec-f1-ingen-tur-gir-konkrete-forslag.md` (story 1.12) |
+| Toppmeny i grønt og komprimert søkeside | #120 | Produkteiers eget ønske om en mer innbydende nettside med mer farge. Ingen annen årsak | PR-beskrivelsen |
+| Turillustrasjon: ren høydeprofil med tall, akse og markører (alternativ A) | #122 | Kartet viser allerede ruten, så rutesilhuett, sol og åsrygg ble tatt bort. Profilen fikk tall for høyeste og laveste punkt, avstandsakse og markører | PR-beskrivelsen, `DESIGN.md` |
+| Robusthet etter gjennomgang mot sensorveiledningen | #125–#131 | Reservert testbruker-e-post, databaseregler og år i datoen, paginering i Historikk, passert dato i endringsforslag, forsøksgrense i admin, atomisk nivåheving | `deferred-work.md`, story 2.2 og 2.3 |
