@@ -48,7 +48,7 @@
         </table>
       </div>
       {% if sider.has_other_pages %}
-        {# [ASSUMPTION] 2026-12-03 (A2c): tekstene til sidevelgeren. Vanlige lenker, ingen JavaScript. #}
+        {# Godkjent 2026-12-03 (A2c), Mikrotekst: tekstene til sidevelgeren. Vanlige lenker, ingen JavaScript. #}
         <nav class="historikk-sider" aria-label="Sider i historikken">
           {% if sider.has_previous %}
             <a class="handlingslenke" href="?side={{ sider.previous_page_number }}" rel="prev">Forrige side</a>
