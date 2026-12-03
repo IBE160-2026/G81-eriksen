@@ -1,7 +1,7 @@
 """Registrer gjennomført tur og Historikk (story 2.3, FR-16, FR-17, AD-14, NFR-8)."""
 
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from unittest import mock
 from zoneinfo import ZoneInfo
 
@@ -657,3 +657,72 @@ class DatabaseregelTest(RegistreringTestBase):  # FR-16: reglene gjelder også u
             with self.subTest(fornoydhet=verdi), self.assertRaises(IntegrityError):
                 self.lag(fornoydhet=verdi)
         self.assertEqual(Registrering.objects.count(), 0)
+
+
+class HistorikkPagineringTest(RegistreringTestBase):  # FR-17, NFR-8
+    def lag_mange(self, antall, bruker=None):
+        Registrering.objects.bulk_create(
+            Registrering(
+                bruker=bruker or self.ola,
+                tur_id=TUR,
+                dato=date(2026, 1, 1) + timedelta(days=nr),
+                brukt_tid_min=110,
+                vanskelighet="lett",
+                fornoydhet=5,
+            )
+            for nr in range(antall)
+        )
+
+    def rader(self, svar):
+        return svar.content.decode().count("<tr>") - 1  # minus tabellhodet
+
+    def test_en_side_uten_sidevelger(self):
+        self.lag_mange(20)
+        svar = self.client.get("/historikk/")
+        self.assertEqual(self.rader(svar), 20)
+        self.assertNotContains(svar, "Sider i historikken")
+
+    def test_flere_sider_nyeste_først_og_sidevelger(self):
+        self.lag_mange(45)
+        første = self.client.get("/historikk/")
+        self.assertEqual(self.rader(første), 20)
+        self.assertContains(første, "Side 1 av 3")
+        self.assertContains(første, 'href="?side=2" rel="next">Neste side</a>')
+        self.assertNotContains(første, "Forrige side")
+        self.assertContains(første, "<td>14. feb. 2026</td>")  # nyeste: 1. jan + 44 dager
+        self.assertNotContains(første, "<td>1. jan. 2026</td>")
+        midten = self.client.get("/historikk/?side=2")
+        self.assertEqual(self.rader(midten), 20)
+        self.assertContains(midten, "Side 2 av 3")
+        self.assertContains(midten, 'href="?side=1" rel="prev">Forrige side</a>')
+        self.assertContains(midten, 'href="?side=3" rel="next">Neste side</a>')
+        siste = self.client.get("/historikk/?side=3")
+        self.assertEqual(self.rader(siste), 5)
+        self.assertContains(siste, "<td>1. jan. 2026</td>")
+        self.assertNotContains(siste, "Neste side")
+
+    def test_ugyldig_sidenummer_gir_aldri_feil(self):
+        self.lag_mange(45)
+        for verdi, forventet in (
+            ("abc", "Side 1 av 3"),
+            ("0", "Side 1 av 3"),
+            ("-4", "Side 1 av 3"),
+            (" 2 ", "Side 2 av 3"),
+            ("", "Side 1 av 3"),
+            ("99", "Side 3 av 3"),
+            ("1e9", "Side 1 av 3"),
+            ("2" * 5000, "Side 3 av 3"),
+        ):
+            with self.subTest(side=verdi[:10]):
+                svar = self.client.get("/historikk/", {"side": verdi})
+                self.assertEqual(svar.status_code, 200)
+                self.assertContains(svar, forventet)
+
+    def test_sidene_viser_bare_egne_rader(self):
+        kari = Bruker.objects.create_user("kari@eksempel.no", PASSORD)
+        self.lag_mange(30, bruker=kari)
+        self.lag_mange(3)
+        svar = self.client.get("/historikk/?side=2")
+        self.assertEqual(svar.status_code, 200)
+        self.assertEqual(self.rader(svar), 3)
+        self.assertNotContains(svar, "Sider i historikken")
