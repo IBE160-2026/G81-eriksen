@@ -439,3 +439,63 @@ class KontoSlettingTest(TestCase):  # FR-15, AR-9, NFR-5, NFR-8, UX-DR30
         self.assertEqual(Registrering.objects.count(), 2)
         self.assertEqual(Innloggingsforsok.objects.filter(epost=EPOST).count(), 1)
         self.assertIn("_auth_user_id", self.client.session)
+
+
+class AdminInnloggingsgrenseTest(TestCase):  # NFR-8, AR-9: samme grense som /logg-inn/
+    ADMIN = "admin@eksempel.no"
+
+    def setUp(self):
+        Bruker.objects.create_superuser(self.ADMIN, PASSORD)
+
+    def logg_inn(self, epost=ADMIN, passord=PASSORD):
+        return self.client.post(
+            "/admin/login/", {"username": epost, "password": passord, "next": "/admin/"}
+        )
+
+    def antall(self, epost=ADMIN):
+        return Innloggingsforsok.objects.filter(epost=epost).count()
+
+    def test_riktig_passord_logger_inn(self):
+        svar = self.logg_inn()
+        self.assertRedirects(svar, "/admin/", fetch_redirect_response=False)
+        self.assertEqual(self.antall(), 0)
+
+    def test_feil_forsok_telles_med_sma_bokstaver(self):
+        svar = self.logg_inn("ADMIN@Eksempel.no", "feil-passord")
+        self.assertEqual(svar.status_code, 200)
+        self.assertEqual(self.antall(), 1)
+
+    def test_sjette_forsok_sperres_selv_med_riktig_passord(self):
+        for _ in range(5):
+            self.logg_inn(passord="feil-passord")
+        self.assertEqual(self.antall(), 5)
+        svar = self.logg_inn()
+        self.assertContains(svar, SPERRE)
+        self.assertNotIn("_auth_user_id", self.client.session)
+        self.assertEqual(self.antall(), 5)  # sperrede forsøk lagres ikke
+
+    def test_grensen_deles_med_vanlig_innlogging(self):
+        for _ in range(5):
+            self.client.post("/logg-inn/", {"epost": self.ADMIN, "passord": "feil-passord"})
+        svar = self.logg_inn()
+        self.assertContains(svar, SPERRE)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_vellykket_innlogging_nullstiller_teller(self):
+        for _ in range(3):
+            self.logg_inn(passord="feil-passord")
+        self.logg_inn()
+        self.assertEqual(self.antall(), 0)
+
+    def test_sperren_gjelder_bare_den_ene_e_posten(self):
+        andre = Bruker.objects.create_superuser("annen@eksempel.no", PASSORD)
+        for _ in range(5):
+            self.logg_inn(passord="feil-passord")
+        svar = self.logg_inn(andre.email)
+        self.assertRedirects(svar, "/admin/", fetch_redirect_response=False)
+
+    def test_vanlig_bruker_uten_tilgang_avvises(self):
+        Bruker.objects.create_user("ola@eksempel.no", PASSORD)
+        svar = self.logg_inn("ola@eksempel.no")
+        self.assertEqual(svar.status_code, 200)
+        self.assertNotIn("_auth_user_id", self.client.session)
