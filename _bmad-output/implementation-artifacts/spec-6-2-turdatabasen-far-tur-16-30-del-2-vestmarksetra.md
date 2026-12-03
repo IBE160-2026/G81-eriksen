@@ -2,7 +2,7 @@
 title: 'Turdatabasen får tur 16–30, del 2: Vestmarksetra, Ellingsrud og Lauvtjern'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 baseline_commit: '17a4d114061e3838627bd5019cf6f5018e9fbb70'
 route: 'dispatch'
 review_loop_iteration: 0

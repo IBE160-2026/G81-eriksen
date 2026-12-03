@@ -7,7 +7,7 @@ paradigm: 'Lagdelt server-rendret monolitt (Django) med ren domenekjerne og adap
 scope: 'Your Next Adventure v1: hele systemet (nettside, turdatabase og byggeskript, KI, vær, konto, historikk, personalisering og publisering på Vercel)'
 status: final
 created: '2026-11-07'
-updated: '2026-11-22'
+updated: '2026-12-03'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-17.1, FR-18, FR-19, FR-20, FR-21, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8, NFR-9, NFR-10]
 sources:
   - _bmad-output/planning-artifacts/prds/prd-G81-eriksen-2026-10-29/prd.md
@@ -229,7 +229,7 @@ Pilene viser hvem som får importere hvem. `domene/` importerer aldri Django, `t
 | SQLite | 3.37 eller nyere (følger med Python) |
 | anthropic (Python-SDK) | 2.6.0 |
 | KI-modell | `claude-haiku-5-5` |
-| httpx2 (HTTP-klient, følger med anthropic) | 2.16.0 |
+| httpx2 (HTTP-klient, følger med anthropic og brukes direkte av MET-kallet) | 2.16.2 |
 | python-dotenv | 1.2.4 |
 | Leaflet | 1.9.4 |
 | Kartverket topo WMTS | v1, WMTS 1.0.0 |

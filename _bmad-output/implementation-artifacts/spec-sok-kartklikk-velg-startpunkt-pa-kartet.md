@@ -2,7 +2,7 @@
 title: 'Søk: velg startpunkt ved å klikke på kartet'
 type: 'feature'
 created: '2026-12-01'
-status: 'in-review'
+status: 'done'
 baseline_commit: '251a990b408108c2fa1537a235400ab47bc8143c'
 route: 'dispatch'
 review_loop_iteration: 0

@@ -2,7 +2,7 @@
 title: 'Turdatabasen får tur 16–30, del 1: Lutvann og Sognsvann-midtpunktet'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'e9f802b514335161a000c6211343f9fbb820e68f'
 route: 'dispatch'
 review_loop_iteration: 0
