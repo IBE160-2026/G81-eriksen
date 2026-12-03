@@ -929,6 +929,22 @@ class EndringsforslagTest(TestCase):
         self.assertNotContains(svar, 'name="felt"')
         self.assertContains(svar, "Endre søk", count=1)
 
+    def test_endring_etter_midnatt_bruker_dagens_dato(self, _):  # FR-4, FR-8
+        Tur.objects.all().delete()
+        turdata.lagre_turer([lag_tur("uten-type", "brate", turtyper=())])
+        adresse = self.sok("720", turtype="marka", startpunkt="brate")  # dato 2026-11-28
+        self.assertEqual(self.tilstand(adresse)["sok"]["dato"], "2026-11-28")
+        for i_dag, forventet in (
+            (date(2026, 11, 29), "2026-11-29"),  # passert dato byttes ut med i dag
+            (date(2026, 11, 28), "2026-11-28"),  # datoen er i dag: uendret
+            (date(2026, 11, 27), "2026-11-28"),  # datoen er frem i tid: uendret
+        ):
+            with self.subTest(i_dag=i_dag):
+                with mock.patch("django.utils.timezone.localdate", return_value=i_dag):
+                    svar = self.endre(adresse, "turtype", "")
+                self.assertEqual(svar.status_code, 302)
+                self.assertEqual(self.tilstand(svar["Location"])["sok"]["dato"], forventet)
+
     def test_trykk_alle_turtyper(self, _):  # FR-8
         Tur.objects.all().delete()
         turdata.lagre_turer([lag_tur("uten-type", "brate", turtyper=())])

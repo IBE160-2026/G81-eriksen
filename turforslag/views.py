@@ -151,7 +151,9 @@ def endre(request, sok_id):  # FR-8, NFR-2
         return _utilgjengelig(request)
     felt, verdi = request.POST.get("felt"), request.POST.get("verdi")
     ny = (
-        sokflyt.endre_sok(tilstand, felt, verdi, request.user, request.session)
+        sokflyt.endre_sok(
+            tilstand, felt, verdi, request.user, request.session, timezone.localdate()
+        )
         if felt is not None and verdi is not None
         else None
     )

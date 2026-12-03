@@ -57,6 +57,7 @@ Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; d
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-12-ola-far-hjelp-nar-ingen-tur-passer.md`
   summary: Endringsforslag gjenbruker `dato` fra det lagrede søket uten å sjekke mot dagens dato.
   evidence: En fane som står åpen over midnatt kan gi et søk med dato i fortiden; ikke verifisert om `Sok` avviser det.
+  AVSLUTTET 2026-12-03 (`implementering/endret-sok-dato`): `endre_sok` bytter en passert dato med dagens dato (`i_dag` fra viewet); `Sok` avviste ikke datoen selv, siden domenet ikke leser klokka.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-12-ola-far-hjelp-nar-ingen-tur-passer.md`
   summary: `foresla_endringer` kjører `velg_turer` opptil ~25 ganger per visning av Tilstandspanelet.
   evidence: Ikke et problem med 15 turer; kan måles og caches om turdatabasen vokser.
