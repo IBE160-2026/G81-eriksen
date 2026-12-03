@@ -709,8 +709,7 @@ def historikkrad(
 
 
 # Fremgangslinjen i Historikk (FR-17.1). Godkjent 2026-11-28, Mikrotekst: målet nådd og
-# underveis med teller 2 («Etter én til»). IKKE godkjent: «Etter to til» ved teller 1, som er
-# [ASSUMPTION] til produkteier har godkjent den (PRD §10).
+# underveis med teller 2 («Etter én til»). «Etter to til» ved teller 1 er godkjent 2026-12-03.
 FREMGANG_MALET_NADD_FOR = "{antall} {niva} turer som føltes lette – godt gått!"
 FREMGANG_MALET_NADD_PYNT = "🎉"
 FREMGANG_MALET_NADD_ETTER = "Neste gang kan du få {neste} turer."
