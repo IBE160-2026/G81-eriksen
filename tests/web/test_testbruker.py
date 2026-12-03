@@ -147,9 +147,17 @@ class LastinnTestbrukerTest(TestCase):
         self.assertFalse(Bruker.objects.filter(email=EPOST).exists())
 
     def test_med_fil_og_testbruker_laster_oppgitt_fil(self):
-        sti = self.fil_med(FIL.read_text(encoding="utf-8").replace(EPOST, "annen@example.com"))
+        sti = self.fil_med(FIL.read_text(encoding="utf-8").replace(PASSORD_TEST, "Annet2026pass"))
         self.lastinn("--fil", str(TURFIL), "--testbruker", str(sti))
-        self.assertTrue(Bruker.objects.filter(email="annen@example.com").exists())
+        bruker = Bruker.objects.get(email=EPOST)
+        self.assertTrue(bruker.check_password("Annet2026pass"))
+
+    def test_annen_epost_enn_den_reserverte_avvises_og_rører_ingen_konto(self):
+        ekte = Bruker.objects.create_user("ekte@example.com", PASSORD)
+        sti = self.fil_med(FIL.read_text(encoding="utf-8").replace(EPOST, "ekte@example.com"))
+        with self.assertRaisesRegex(CommandError, "reservert"):
+            self.lastinn("--fil", str(TURFIL), "--testbruker", str(sti))
+        self.assertTrue(Bruker.objects.filter(pk=ekte.pk).exists())
 
     def test_ugyldige_filer_endrer_ingenting_heller_ikke_turene(self):  # NFR-2
         ok = FIL.read_text(encoding="utf-8")
