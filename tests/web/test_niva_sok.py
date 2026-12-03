@@ -7,6 +7,7 @@ from django.test import Client, TestCase
 
 from tests.web.test_registrering import PASSORD
 from tests.web.testturer import lagre_testturer
+from turforslag import registrering
 from turforslag.models import Bruker, Registrering, Tur
 
 I_DAG = date(2026, 11, 27)
@@ -291,3 +292,38 @@ class BegrunnelseTest(NivaSokBase):
         self.assertContains(svar, f'data-tittel="{tittel} – Your Next Adventure"')
         self.assertContains(svar, f"<title>{tittel} – Your Next Adventure</title>", html=True)
         self.assertContains(svar, f'<h1 class="headline-lg" tabindex="-1">{tittel}</h1>', html=True)
+
+
+class AtomiskHevingTest(NivaSokBase):  # AD-11: samtidige søk gir bare én heving
+    def status(self, bruker):
+        _, status = registrering.vurder_bruker(bruker)
+        return status
+
+    def test_bare_ett_av_to_samtidige_sok_far_hevingen(self):
+        self.blatt_grunnniva()
+        a = Bruker.objects.get(pk=self.ola.pk)  # begge har lest brukt_heving = 0
+        b = Bruker.objects.get(pk=self.ola.pk)
+        status = self.status(a)
+        self.assertEqual(status.antall_hevinger, 1)
+        self.assertIs(registrering.avgjor_nivaheving(a, status), True)
+        self.assertIs(registrering.avgjor_nivaheving(b, status), False)
+        self.assertEqual(self.brukt(), 1)
+        self.assertEqual(b.brukt_heving, 1)
+
+    def test_hevingen_gis_igjen_etter_en_ny_heving(self):
+        self.blatt_grunnniva()
+        a = Bruker.objects.get(pk=self.ola.pk)
+        self.assertIs(registrering.avgjor_nivaheving(a, self.status(a)), True)
+        for dag in (4, 5, 6):
+            self.lag(self.ola, "bla-marka", dag=dag)
+        a = Bruker.objects.get(pk=self.ola.pk)
+        status = self.status(a)
+        self.assertEqual(status.antall_hevinger, 2)
+        self.assertIs(registrering.avgjor_nivaheving(a, status), True)
+        self.assertEqual(self.brukt(), 2)
+
+    def test_uten_endring_skrives_ingenting(self):
+        a = Bruker.objects.get(pk=self.ola.pk)
+        status = self.status(a)  # uten historikk: antall_hevinger = 0 = brukt_heving
+        with self.assertNumQueries(0):
+            self.assertIs(registrering.avgjor_nivaheving(a, status), False)
