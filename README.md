@@ -185,6 +185,7 @@ G81-eriksen/
   _bmad/                 BMAD-rammeverket og konfigurasjonen
   .claude/skills/        BMAD-skills og egen sesjonslogg-skill for Claude Code
   .logs/                 logger fra KI-øktene og åpne punkter
+  .github/workflows/     README-testen i rent miljø på macOS og Ubuntu (startes for hånd)
 ```
 
 **Stiler:** designtokens fra DESIGN.md ligger som CSS-variabler i `turforslag/static/css/tokens.css` (den eneste fila med fargeverdier), og grunnoppsett og felles komponenter i `turforslag/static/css/side.css`.
