@@ -117,7 +117,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Knapper på turforslaget | «Nytt forslag», «Registrer gjennomført tur» | PRD |
 | Knapp, turforslag fra historikken | «Finn en ny tur» | PRD (FR-17) |
 | ut.no-lenke | «Se turen på ut.no ↗», skjult tillegg «(åpnes på ut.no)» | Godkjent (mock) |
-| Kildelenke (turer uten ut.no-lenke, samme plass og stil) | «Se rutedataene hos Kartverket ↗», skjult tillegg «(åpnes hos Kartverket)»; for OSM-turer «Se rutedataene hos OpenStreetMap ↗» | [ASSUMPTION], spec ut-no-og-kildelenker-pa-turene (2026-11-30) |
+| Kildelenke (turer uten ut.no-lenke, samme plass og stil) | «Se rutedataene hos Kartverket ↗», skjult tillegg «(åpnes hos Kartverket)»; for OSM-turer «Se rutedataene hos OpenStreetMap ↗» | Godkjent av Hannah 2026-12-03, spec ut-no-og-kildelenker-pa-turene (2026-11-30) |
 | Begrunnelse (reservemalen) | «Turen tar ca. 2 t og har utsikt, som du ba om» | PRD (addendum, eksempel på reservemalen, FR-13) |
 | Begrunnelse (KI, eksempel fra UJ-1) | KI skriver «Turen tar {tid}, så den passer innenfor {varighet}. Den har utsikt, som du ba om, og er {nivå}, som passer når du er ny.» Systemet setter inn tallene og nivået, så brukeren ser «Turen tar ca. 1 t 35 min, så den passer innenfor 2 timer. Den har utsikt, som du ba om, og er grønn, som passer når du er ny.» | Godkjent (mock), rettet etter PRD FR-12: plassholderne `{tid}`, `{varighet}`, `{lengde}` og `{nivå}` settes inn av systemet |
 | Begrunnelse (personalisering) | «Du får en blå tur fordi de tre siste grønne turene var lette for deg.» (personaliseringssetning fra setningsmalen, lagt til av systemet i første søk etter en heving) | PRD (FR-12) |
@@ -128,7 +128,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | KI-merke / malmerke | «✦ Skrevet med KI» / «Begrunnelse fra mal» | PRD (FR-12) |
 | Forklaringspanel | Utløser «Slik lager jeg forslaget». Innholdet står under Forklaringspanel i Component Patterns. | Utløser: PRD (FR-12). Ordlyden i innholdet: Godkjent (memlog) |
 | Forklaringspanel, setning 3 uten fritekst | «KI skriver begrunnelsen, og den kan ta feil.» (brukes til fritekstfeltet finnes, og hvis FR-11 kuttes) | [ASSUMPTION]. Laget av setning 3 i Component Patterns (PRD §7.1) |
-| Fritekst ignorert | «Jeg kunne ikke ta hensyn til ønsket ditt denne gangen» | PRD-budskap (FR-13) |
+| Fritekst ignorert | «Jeg kunne ikke ta hensyn til ønsket ditt denne gangen» | PRD-budskap (FR-13). Ordlyd godkjent av Hannah 2026-12-03 |
 | Topptur passer ikke | «Ingen topptur passer søket ditt» | Beslutning 2026-11-26 (Story 1.8, FR-8): gjelder uansett grunn |
 | Topptur passer ikke, merke | «Utsikt i stedet for topptur» | [ASSUMPTION] |
 | Nivåtak, tittel | «Ingen grønne turer passer søket» | [ASSUMPTION] |
@@ -140,7 +140,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Alle forslag er vist | «Du har sett alle turene som passer søket» | PRD-budskap (FR-7) |
 | Alle forslag er vist, ingress | «Det var fire turer med utsikt som passer 2 timer.» / «Vil du prøve noe annet?» | Første: Godkjent (mock, Turkort). Andre: [ASSUMPTION] |
 | Endringsforslag | «Prøv 3 timer», «Velg startpunkt», «Prøv marka», «Start fra første forslag igjen» | Godkjent (mock, Turkort) |
-| Endringsforslag, konkrete (F1) | «Prøv fra Vettakollen stasjon», «Prøv uten startpunkt», «Prøv marka (1 t 20 min)» | [ASSUMPTION] til Hannah godkjenner |
+| Endringsforslag, konkrete (F1) | «Prøv fra Vettakollen stasjon», «Prøv uten startpunkt», «Prøv marka (1 t 20 min)» | Godkjent av Hannah 2026-12-03 |
 | Endringsforslag, halvtimer og alle turtyper | «Prøv 2,5 timer» (halvtimer med komma), «Prøv alle turtyper» | [ASSUMPTION] |
 | Bekledningstips | De seks tipsene i FR-9, ordrett, for eksempel «Gode sko og litt mat og drikke» | PRD |
 | Grunnlag for tips | «Etter værvarselet for startpunktet kl. 10–16.» | Godkjent (mock) |
@@ -166,9 +166,9 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | E-posten finnes fra før | «Kunne ikke lage konto – prøv å logge inn» | PRD-budskap (FR-14) |
 | Feil i kontofelt | «Skriv inn e-postadressen din», «E-postadressen må ha med @, for eksempel ola@eksempel.no», «Passordet må ha minst 8 tegn» | [ASSUMPTION] |
 | Innlogging utløpt | Tas ut av v1 (story 2.5): systemet skiller ikke utløpt innlogging fra «aldri innlogget», så brukeren får vanlig Logg inn (eller «Logg inn for å registrere») uten egen melding. | Avgjort |
-| Registreringsskjema | «Alle fire felt er påkrevd.», «Bare turer du har gått: i dag eller tidligere» (var «I dag eller tidligere», utvidet 2026-12-01 etter F2), «10 min–24 t» | Godkjent (wireframe), hintet [ASSUMPTION] |
+| Registreringsskjema | «Alle fire felt er påkrevd.», «Bare turer du har gått: i dag eller tidligere» (var «I dag eller tidligere», utvidet 2026-12-01 etter F2), «10 min–24 t» | Godkjent (wireframe), hintet godkjent av Hannah 2026-12-03 (F2) |
 | Fornøydhet, forklaring | «1 = ikke fornøyd, 5 = svært fornøyd» | [ASSUMPTION] |
-| Feil ved registrering | «Velg datoen du gikk turen», «Du kan bare registrere turer du har gått. Velg i dag eller en tidligere dato.», «Brukt tid må være mellom 10 minutter og 24 timer», «Velg hvor vanskelig turen føltes», «Velg hvor fornøyd du var» | [ASSUMPTION] |
+| Feil ved registrering | «Velg datoen du gikk turen», «Du kan bare registrere turer du har gått. Velg i dag eller en tidligere dato.», «Brukt tid må være mellom 10 minutter og 24 timer», «Velg hvor vanskelig turen føltes», «Velg hvor fornøyd du var» | F2-feilen godkjent av Hannah 2026-12-03. Resten: [ASSUMPTION] |
 | Registreringsknapper | «Registrer gjennomført tur», «Avbryt» | «Registrer gjennomført tur»: PRD. «Avbryt»: [ASSUMPTION] |
 | Etter registrering | «Turen er registrert i historikken din.» (tittel i Melding (suksess), uten brødtekst) | Godkjent (mock) |
 | Historikk, handlinger | «Åpne som turforslag», «Registrer gjennomført tur» | PRD |
@@ -177,7 +177,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Historikktabell, formater | Dato «7. nov. 2026» (år lagt til 2026-12-03 så turer fra ulike år ikke blandes, godkjent av Hannah 2026-12-03), brukt tid «1 t 50 min» med «estimert ca. 1 t 35 min» under, vanskelighet «Lett» / «Moderat» / «Vanskelig», fornøydhet «5 av 5» | Godkjent (mock) |
 | Historikk, sidevelger | 20 turer per side. Under tabellen: «Forrige side», «Side 2 av 3», «Neste side» (vanlige lenker, vises bare når det er mer enn én side; `<nav aria-label="Sider i historikken">`) | Godkjent av Hannah 2026-12-03 |
 | Fremgang (valgfri), underveis | «Du har gått 2 av 3 grønne turer som føltes lette. Etter én til foreslår jeg blå turer først neste gang du søker.» (tallet følger historikken) | Godkjent (memlog). Krav: PRD FR-17.1 |
-| Fremgang (valgfri), underveis, teller 1 | «Du har gått 1 av 3 grønne turer som føltes lette. Etter to til foreslår jeg blå turer først neste gang du søker.» | «Etter to til»: [ASSUMPTION] til produkteier har godkjent den (6.4). Krav: PRD FR-17.1 |
+| Fremgang (valgfri), underveis, teller 1 | «Du har gått 1 av 3 grønne turer som føltes lette. Etter to til foreslår jeg blå turer først neste gang du søker.» | «Etter to til»: godkjent av Hannah 2026-12-03 (6.4). Krav: PRD FR-17.1 |
 | Fremgang (valgfri), målet nådd | «Tre grønne turer som føltes lette – godt gått! 🎉 Neste gang kan du få blå turer.» | Godkjent (memlog). Krav: PRD FR-17.1 |
 | Tom historikk | «Du har ikke registrert noen turer ennå.» og «Finn tur» | [ASSUMPTION] |
 | Personvern på Konto | «Jeg lagrer bare e-postadressen din, passordet ditt i sikret form og turene du registrerer. Jeg sporer ikke hvor du er, og KI-tjenesten får aldri e-posten din eller historikken din. Ønsket du skriver i søket, sendes til KI.» | Innhold: Godkjent (memlog). Siste setning godkjent 2026-12-03 (KI-åpenhet). Resten av ordlyden: [ASSUMPTION] |
@@ -187,9 +187,9 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Kvittering etter sletting | «Kontoen din er slettet.» | [ASSUMPTION] |
 | Sletting feilet | «Kontoen ble ikke slettet. Prøv igjen.» (Melding (feil), uten egen knapp: «Slett kontoen» er selve «Prøv igjen») | [ASSUMPTION]. Story 2.6 |
 | Kreditering (på kartet) | «© Kartverket · © OpenStreetMap contributors» | PRD (NFR-7) |
-| Bildetekst for Turillustrasjon | «Rundtur. Laveste punkt 180 moh, høyeste 310 moh.» eller «Tur-retur. Laveste punkt … moh, høyeste … moh.» (tallene som i «Kartet i tekst») | [ASSUMPTION] |
-| Kreditering under kartet på Søk | «Kart: © OpenStreetMap contributors» (lenke til openstreetmap.org/copyright, `lang="en"` på lenketeksten) | [ASSUMPTION] |
-| Kreditering for turillustrasjon uten kart | «Rute: © Kartverket» eller «Rute: © OpenStreetMap contributors», etter turens kilde | [ASSUMPTION] |
+| Bildetekst for Turillustrasjon | «Rundtur. Laveste punkt 180 moh, høyeste 310 moh.» eller «Tur-retur. Laveste punkt … moh, høyeste … moh.» (tallene som i «Kartet i tekst») | Godkjent av Hannah 2026-12-03 |
+| Kreditering under kartet på Søk | «Kart: © OpenStreetMap contributors» (lenke til openstreetmap.org/copyright, `lang="en"` på lenketeksten) | Godkjent av Hannah 2026-12-03 |
+| Kreditering for turillustrasjon uten kart | «Rute: © Kartverket» eller «Rute: © OpenStreetMap contributors», etter turens kilde | Godkjent av Hannah 2026-12-03 |
 
 ## Component Patterns
 

@@ -35,7 +35,7 @@ Søkeoppsummeringen står over panelet uten egen lenke, så «Endre søk» bare 
     <ul class="tilstandspanel-valg">
       {% for forslag in visning.endringsforslag %}
         <li>
-          {# Godkjent 2026-11-28, Mikrotekst («Endringsforslag, halvtimer og alle turtyper») for «Prøv 2,5 timer» og «Prøv alle turtyper». «Prøv fra <sted>» og «Prøv <turtype> (<tid>)»: [ASSUMPTION] (F1). #}
+          {# Godkjent 2026-11-28, Mikrotekst («Endringsforslag, halvtimer og alle turtyper») for «Prøv 2,5 timer» og «Prøv alle turtyper». «Prøv fra <sted>» og «Prøv <turtype> (<tid>)»: godkjent 2026-12-03 (F1). #}
           <form method="post" action="{% url 'turforslag:endre' sok_id=sok_id %}">
             {% csrf_token %}
             <input type="hidden" name="felt" value="{{ forslag.felt }}">
