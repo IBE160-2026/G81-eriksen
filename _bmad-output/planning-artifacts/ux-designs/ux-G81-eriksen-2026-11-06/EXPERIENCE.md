@@ -108,7 +108,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Søkeoppsummering | «Lørdag 7. nov. · 2 t · Utsikt» og «Endre søk» | Godkjent (mock) |
 | Turforslag fra historikken | «Fra historikken din» | PRD (FR-17) |
 | Turforslag fra historikken, over nivåtaket | «Denne turen er over nivået jeg foreslår for deg nå.» | PRD-budskap (FR-17) |
-| Lasting | «Finner en tur med utsikt som passer 2 timer …», «Kart lastes …» | [ASSUMPTION] |
+| Lasting | «Kart lastes …» | Godkjent av Hannah 2026-12-04. «Finner en tur med utsikt som passer 2 timer …» er ikke levert og strøket 2026-12-04 (story 1.11: Søk-siden har ingen lasteblokk) |
 | Lasting, nytt forslag | «Finner et nytt forslag …» | Godkjent av Hannah 2026-12-04 |
 | Startpunkt i Infokolonne | «Start: Granvannet p-plass» | Godkjent (memlog) |
 | Turtype-treff | «{Turtype} – som du ba om», for eksempel «Utsikt – som du ba om» | Godkjent (mock) |
@@ -130,13 +130,13 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Forklaringspanel, setning 3 uten fritekst | «KI skriver begrunnelsen, og den kan ta feil.» (brukes til fritekstfeltet finnes, og hvis FR-11 kuttes) | Godkjent av Hannah 2026-12-04. Laget av setning 3 i Component Patterns (PRD §7.1) |
 | Fritekst ignorert | «Jeg kunne ikke ta hensyn til ønsket ditt denne gangen» | PRD-budskap (FR-13). Ordlyd godkjent av Hannah 2026-12-03 |
 | Topptur passer ikke | «Ingen topptur passer søket ditt» | Beslutning 2026-11-26 (Story 1.8, FR-8): gjelder uansett grunn |
-| Topptur passer ikke, merke | «Utsikt i stedet for topptur» | [ASSUMPTION] |
+| Topptur passer ikke, merke og melding | «Utsikt i stedet for topptur» (merke) og «Ingen topptur passer søket ditt» (melding) | Godkjent av Hannah 2026-12-04. Ordlyden i meldingen: PRD v1.14 |
 | Nivåtak, tittel | «Ingen grønne turer passer søket» | Godkjent av Hannah 2026-12-04 |
 | Nivåtak, tittel (nivåtak over grønt) | «Ingen turer opp til blått nivå passer søket» (med nivåtaket) | Godkjent av Hannah 2026-12-04 |
 | Nivåtak (gjest) | «Som ny bruker får du grønne turer. Lag konto og vurder turene dine, så tilpasser jeg forslagene etter hvordan turene kjentes for deg.» | PRD-budskap (FR-8) |
 | Nivåtak (innlogget uten historikk) | «Som ny bruker får du grønne turer. Registrer og vurder turene du går, så tilpasser jeg forslagene etter hvordan turene kjentes for deg.» | Godkjent av Hannah 2026-12-04. Budskapet står i PRD FR-8, og ordlyden er foreløpig (PRD §10). |
 | Nivåtak (bruker med historikk) | «Akkurat nå foreslår jeg turer opp til grønt nivå, og ingen av dem passer søket.» | Godkjent av Hannah 2026-12-04 |
-| Ingen treff | «Jeg fant ingen tur som passer søket ditt», «Prøv å endre søket:» | [ASSUMPTION] |
+| Ingen treff | «Jeg fant ingen tur som passer søket ditt», «Prøv å endre søket:» | Godkjent av Hannah 2026-12-04 |
 | Alle forslag er vist | «Du har sett alle turene som passer søket» | PRD-budskap (FR-7) |
 | Alle forslag er vist, ingress | «Det var fire turer med utsikt som passer 2 timer.» / «Vil du prøve noe annet?» | Første: Godkjent (mock, Turkort). Andre: Godkjent av Hannah 2026-12-04 |
 | Endringsforslag | «Prøv 3 timer», «Velg startpunkt», «Prøv marka», «Start fra første forslag igjen» | Godkjent (mock, Turkort) |
@@ -147,11 +147,11 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Kreditering for værdata | «Data fra MET Norge» (lenke til MET Norge), rett etter grunnlagslinjen | PRD (NFR-7). MET-formen: Godkjent (memlog) |
 | Uten værvarsel, for langt frem | «Jeg har ikke værvarsel for lørdag 28. november ennå, så jeg kan ikke gi bekledningstips. Varselet kommer omtrent 9–10 dager før.» | Godkjent 2026-11-29 |
 | Uten værvarsel, MET svarer ikke | «Jeg får ikke hentet værvarselet akkurat nå, så jeg kan ikke gi bekledningstips.» | Godkjent 2026-11-29 |
-| Kartfliser feiler | «Kartet kunne ikke lastes. Ruten er beskrevet i "Kartet i tekst".» og «Prøv igjen» | [ASSUMPTION] |
-| Kart på berøringsskjerm | «Bruk to fingre for å flytte kartet» | [ASSUMPTION] |
+| Kartfliser feiler | «Kartet kunne ikke lastes. Ruten er beskrevet i "Kartet i tekst".» og «Prøv igjen» | Godkjent av Hannah 2026-12-04 |
+| Kart på berøringsskjerm | «Bruk to fingre for å flytte kartet» | Godkjent av Hannah 2026-12-04 |
 | Kartknapper og lenke på kartet | «Zoom inn», «Zoom ut» (synlig som + og −), «Vis hele ruten», lenken «Kartet i tekst» | Godkjent (mock) |
-| Uventet feil | «Noe gikk galt, og jeg fikk ikke hentet et forslag. Prøv igjen.» og «Prøv igjen» / «Endre søk» | [ASSUMPTION] |
-| Forslaget finnes ikke lenger | «Turforslaget er ikke lenger tilgjengelig. Søk på nytt for å få et forslag.» | [ASSUMPTION] |
+| Uventet feil | Ikke levert som egen tekst, strøket 2026-12-04. Feil på serveren dekkes av 500-siden (se Feilside 500). | Avgjort |
+| Forslaget finnes ikke lenger | «Turforslaget er ikke lenger tilgjengelig. Søk på nytt for å få et forslag.» | Godkjent av Hannah 2026-12-04 |
 | Feilside 404 | Overskrift «Jeg fant ikke siden», tekst «Adressen finnes ikke, eller siden er flyttet.» og lenken «Gå til Søk» | [ASSUMPTION]. Beslutning i story 1.1 (2026-11-22) |
 | Feilside CSRF (403) | Overskrift «Skjemaet kunne ikke sendes», tekst «Skjemaet var for gammelt, eller nettleseren blokkerte en informasjonskapsel. Gå til Søk og prøv igjen.» og lenken «Gå til Søk» | [ASSUMPTION]. Beslutning i story 1.1 (2026-11-22) |
 | Feilside 500 | Overskrift «Noe gikk galt», tekst «Noe gikk galt hos meg. Prøv igjen om litt.» og lenken «Gå til Søk» | [ASSUMPTION]. Beslutning i story 1.1 (2026-11-22) |
