@@ -57,7 +57,7 @@ Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og m
 ### Kjente begrensninger
 
 - 14 av 24 turer har lenke til ut.no (bare der ut.no følger samme rute, se `docs/kontroll-turdatabasen.md`). De øvrige 10 har «Se rutedataene hos Kartverket ↗» til Turrutebasen på Geonorge.
-- **Testet:** README er fulgt i en fersk klone på Windows (ca. 40 s til appen kjører), og på Ubuntu (WSL) stoppet det på manglende `python3-venv`, som nå står i README ([rent-miljø-test](docs/rent-miljo-test.md)). Kjerneflyten er kjørt automatisk i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)), og UU er målt i Chrome med axe ([resultat](docs/uu-og-mobil-resultat.md)).
+- **Testet:** README er fulgt i en fersk klone på Windows (ca. 40 s til appen kjører), og på Ubuntu (WSL) stoppet det på manglende `python3-venv`, som nå står i README. Kommandoene for macOS og Linux er kjørt på rene maskiner i GitHub Actions (macOS 26 og Ubuntu 26.04, 12–18 s til appen kjører, 1207 tester og kodestil bestått; [rent-miljø-test](docs/rent-miljo-test.md)). Kjerneflyten er kjørt automatisk i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)), og UU er målt i Chrome med axe ([resultat](docs/uu-og-mobil-resultat.md)).
 - **Ikke testet ennå:** ekte mobil og skjermleser (NVDA, VoiceOver, TalkBack), Safari (Mac og iOS), Chrome på Android, forrige nettleserversjoner, README på macOS eller Linux uten utviklingsmiljø, og Lighthouse. Resultatene kommer i `docs/` når de er gjort.
 - Åpne punkter og utsatt arbeid står i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md).
 
@@ -185,6 +185,7 @@ G81-eriksen/
   _bmad/                 BMAD-rammeverket og konfigurasjonen
   .claude/skills/        BMAD-skills og egen sesjonslogg-skill for Claude Code
   .logs/                 logger fra KI-øktene og åpne punkter
+  .github/workflows/     README-testen i rent miljø på macOS og Ubuntu (startes for hånd)
 ```
 
 **Stiler:** designtokens fra DESIGN.md ligger som CSS-variabler i `turforslag/static/css/tokens.css` (den eneste fila med fargeverdier), og grunnoppsett og felles komponenter i `turforslag/static/css/side.css`.

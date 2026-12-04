@@ -2315,7 +2315,7 @@ slik at jeg kan vurdere appen og prosessen uten avvik.
 **Når** den er merget til `main`
 **Så** består alle testene, og det automatiske UU-verktøyet finner ingen nye feil på Søk, Turforslag og Historikk (NFR-4, SM-2)
 
-> **Status (2026-12-03): delvis levert, oppdateres når 6.8 er ferdig.** README, rotmappe og kutt er ført (se PRD §9 og `docs/historikk-og-sporbarhet.md`). **Nettlesermatrisen** (`docs/nettlesermatrise.md`) er gjort for Chrome 154, Edge 155 og Firefox 161. Ikke testet, krever ekte utstyr: Safari (Mac og iOS), Chrome på Android og forrige versjon av Chrome og Edge. **README i rent miljø på et annet OS** (macOS eller Linux) og den siste test- og axe-runden på sluttcommit gjenstår (`docs/rent-miljo-test.md`, `docs/mac-test-howto.md`). Resten av kriteriene er dokumentert i `docs/` eller `deferred-work.md`.
+> **Status (2026-12-03): delvis levert, oppdateres når 6.8 er ferdig.** README, rotmappe og kutt er ført (se PRD §9 og `docs/historikk-og-sporbarhet.md`). **Nettlesermatrisen** (`docs/nettlesermatrise.md`) er gjort for Chrome 154, Edge 155 og Firefox 161. Ikke testet, krever ekte utstyr: Safari (Mac og iOS), Chrome på Android og forrige versjon av Chrome og Edge. **README i rent miljø:** kommandoene for macOS og Linux er kjørt på rene maskiner i GitHub Actions 2026-12-04 (macOS 26 og Ubuntu 26.04: 12–18 s til appen kjører, 1207 tester og kodestil bestått, se `docs/rent-miljo-test.md`). Kjerneflyten i Safari og med VoiceOver (`docs/mac-test-howto.md`) og den siste test- og axe-runden på sluttcommit gjenstår. Resten av kriteriene er dokumentert i `docs/` eller `deferred-work.md`.
 
 ## Tillegg utenfor planen
 

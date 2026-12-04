@@ -1,0 +1,78 @@
+# Kjører README-stegene for «macOS og Linux» på rene maskiner (story 6.8 del 2, NFR-1, AR-20).
+# Startes for hånd (Actions › README i rent miljø › Run workflow). Resultatet står i docs/rent-miljo-test.md.
+# Hver maskin starter helt tom: ingen venv, ingen .env og ingen database. Stegene er de samme
+# som i README, i samme rekkefølge, og hvert steg måles. Ingen nøkler eller hemmeligheter brukes.
+name: README i rent miljø
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Maskinen
+        run: |
+          uname -a
+          if command -v sw_vers >/dev/null; then sw_vers; else cat /etc/os-release | head -3; fi
+          python3 --version
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: README, steg 1 til 6 (som i «macOS og Linux»)
+        run: |
+          tid() { local s=$(date +%s); "$@"; local e=$?; echo "TID $(( $(date +%s) - s )) s: $*" | tee -a tider.txt; return $e; }
+          tid python3 -m venv venv
+          source venv/bin/activate
+          tid pip install -r requirements.txt
+          tid cp .env.example .env
+          tid python manage.py migrate
+          tid python manage.py lastinn
+          echo "SUM_TIL_KLAR $(( $(date +%s) - START )) s" | tee -a tider.txt
+
+      - name: README, steg 7 (runserver) og sjekk av sidene
+        run: |
+          source venv/bin/activate
+          python manage.py runserver 127.0.0.1:8000 > runserver.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8000/ && break; sleep 1; done
+          for sti in / /logg-inn/ /static/kart.js /static/css/side.css; do
+            echo "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000$sti) $sti" | tee -a sider.txt
+          done
+          curl -s http://127.0.0.1:8000/ | grep -o '<title>[^<]*</title>' | tee -a sider.txt
+          kill "$SERVER_PID" || true
+
+      - name: Tester og kodestil (som i README)
+        run: |
+          source venv/bin/activate
+          pip install -r requirements-dev.txt
+          python manage.py test 2>&1 | tee test.log | tail -5
+          ruff check .
+          ruff format --check .
+
+      - name: Oppsummering
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.os }}"
+            echo '```text'
+            cat tider.txt sider.txt 2>/dev/null
+            tail -4 test.log 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
