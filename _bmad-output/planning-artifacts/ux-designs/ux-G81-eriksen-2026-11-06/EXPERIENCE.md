@@ -58,7 +58,7 @@ Kart over skjermer, ruter og tilgang: [wireframes/ia-2026-11-06.excalidraw](wire
 
 **Toppmeny:** Gjest ser logo og «Logg inn». Innlogget ser logo, «Finn tur», «Historikk» og «Konto». «Logg ut» står på Konto, ikke i menyen. Logoen fører alltid til Søk.
 
-**Logg inn / Lag konto** er én rute med to visninger [ASSUMPTION]: «Logg inn» (standard) med lenken «Har du ikke konto? Lag konto», og «Lag konto» med lenken tilbake. Hver visning har én primærknapp: «Logg inn» eller «Lag konto og fortsett». Kontoopprettelse heter «Lag konto» i grensesnittet, så den ikke forveksles med «Registrer gjennomført tur» [ASSUMPTION].
+**Logg inn / Lag konto** er én rute med to visninger (godkjent av Hannah 2026-12-04): «Logg inn» (standard) med lenken «Har du ikke konto? Lag konto», og «Lag konto» med lenken tilbake. Hver visning har én primærknapp: «Logg inn» eller «Lag konto og fortsett». Kontoopprettelse heter «Lag konto» i grensesnittet, så den ikke forveksles med «Registrer gjennomført tur» (godkjent av Hannah 2026-12-04).
 
 **Ruter som krever konto:**
 
@@ -89,7 +89,7 @@ Tabellen er hjemmet for all tekst i grensesnittet. Kolonnen Kilde sier hvor teks
 - «PRD-budskap»: PRD-en beskriver budskapet, og ordlyden står bare her. Endres ordlyden, må budskapet fortsatt stemme med PRD-en. Tekstene var ordrett i PRD-en til v1.7 og er godkjent.
 - «PRD, jeg-form»: PRD-teksten er skrevet om etter stemmen, og originalen står i samme celle.
 - «Godkjent (wireframe)», «Godkjent (mock)» og «Godkjent (memlog)»: teksten kommer fra en godkjent wireframe, mock eller memlog (beslutningsloggen fra UX-arbeidet). «Godkjent (mock, Turkort)» viser til den eldre retningsmocken Turkort.
-- [ASSUMPTION]: teksten er en plassholder.
+- [ASSUMPTION]: teksten er en plassholder. Alle brukertekster i tabellen er godkjent av Hannah (siste runde 2026-12-04), så ingen rader har merket lenger.
 
 Har en rad flere tekster med ulik kilde, står kilden per tekst.
 
@@ -152,15 +152,15 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Kartknapper og lenke på kartet | «Zoom inn», «Zoom ut» (synlig som + og −), «Vis hele ruten», lenken «Kartet i tekst» | Godkjent (mock) |
 | Uventet feil | Ikke levert som egen tekst, strøket 2026-12-04. Feil på serveren dekkes av 500-siden (se Feilside 500). | Avgjort |
 | Forslaget finnes ikke lenger | «Turforslaget er ikke lenger tilgjengelig. Søk på nytt for å få et forslag.» | Godkjent av Hannah 2026-12-04 |
-| Feilside 404 | Overskrift «Jeg fant ikke siden», tekst «Adressen finnes ikke, eller siden er flyttet.» og lenken «Gå til Søk» | [ASSUMPTION]. Beslutning i story 1.1 (2026-11-22) |
-| Feilside CSRF (403) | Overskrift «Skjemaet kunne ikke sendes», tekst «Skjemaet var for gammelt, eller nettleseren blokkerte en informasjonskapsel. Gå til Søk og prøv igjen.» og lenken «Gå til Søk» | [ASSUMPTION]. Beslutning i story 1.1 (2026-11-22) |
-| Feilside 500 | Overskrift «Noe gikk galt», tekst «Noe gikk galt hos meg. Prøv igjen om litt.» og lenken «Gå til Søk» | [ASSUMPTION]. Beslutning i story 1.1 (2026-11-22) |
+| Feilside 404 | Overskrift «Jeg fant ikke siden», tekst «Adressen finnes ikke, eller siden er flyttet.» og lenken «Gå til Søk» | Godkjent av Hannah 2026-12-04. Beslutning i story 1.1 (2026-11-22) |
+| Feilside CSRF (403) | Overskrift «Skjemaet kunne ikke sendes», tekst «Skjemaet var for gammelt, eller nettleseren blokkerte en informasjonskapsel. Gå til Søk og prøv igjen.» og lenken «Gå til Søk» | Godkjent av Hannah 2026-12-04. Beslutning i story 1.1 (2026-11-22) |
+| Feilside 500 | Overskrift «Noe gikk galt», tekst «Noe gikk galt hos meg. Prøv igjen om litt.» og lenken «Gå til Søk» | Godkjent av Hannah 2026-12-04. Beslutning i story 1.1 (2026-11-22) |
 | Feil i søket | «Velg varighet» | Godkjent (mock) |
 | Feil i søket, andre felt | «Velg en dato fra i dag til {dato om 30 dager}», «Ønsket kan ha høyst 200 tegn. Nå har det {n}.» | Godkjent (dato 2026-11-28, ønske 2026-11-29) |
-| Feil i søket, manipulert turtype/startpunkt | «Velg en turtype fra listen», «Velg et startpunkt fra listen» | [ASSUMPTION]. Beslutning 2026-11-26 (story 1.9) |
+| Feil i søket, manipulert turtype/startpunkt | «Velg en turtype fra listen», «Velg et startpunkt fra listen» | Godkjent av Hannah 2026-12-04. Beslutning 2026-11-26 (story 1.9) |
 | Krav om konto | «Logg inn for å registrere», «Turforslaget er tatt vare på.», lenken «Tilbake til turforslaget» | Godkjent av Hannah 2026-12-04 |
-| Knapper i Logg inn / Lag konto | «Logg inn», «Lag konto og fortsett» | «Logg inn»: Godkjent (memlog). «Lag konto og fortsett»: [ASSUMPTION] |
-| Passordhjelp | «Minst 8 tegn», bryter «Vis passord» | «Minst 8 tegn»: Godkjent (wireframe). «Vis passord»: [ASSUMPTION] |
+| Knapper i Logg inn / Lag konto | «Logg inn», «Lag konto og fortsett» | «Logg inn»: Godkjent (memlog). «Lag konto og fortsett»: Godkjent av Hannah 2026-12-04 |
+| Passordhjelp | «Minst 8 tegn», bryter «Vis passord» | «Minst 8 tegn»: Godkjent (wireframe). «Vis passord»: Godkjent av Hannah 2026-12-04 |
 | Feil innlogging | «Feil e-post eller passord» | PRD-budskap (FR-14) |
 | For mange innloggingsforsøk | «Det har vært for mange forsøk på å logge inn med denne e-postadressen. Vent 15 minutter, og prøv igjen.» | Godkjent av Hannah 2026-12-04. Budskapet står i PRD NFR-8 |
 | E-posten finnes fra før | «Kunne ikke lage konto – prøv å logge inn» | PRD-budskap (FR-14) |
@@ -180,8 +180,8 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Fremgang (valgfri), underveis, teller 1 | «Du har gått 1 av 3 grønne turer som føltes lette. Etter to til foreslår jeg blå turer først neste gang du søker.» | «Etter to til»: godkjent av Hannah 2026-12-03 (6.4). Krav: PRD FR-17.1 |
 | Fremgang (valgfri), målet nådd | «Tre grønne turer som føltes lette – godt gått! 🎉 Neste gang kan du få blå turer.» | Godkjent (memlog). Krav: PRD FR-17.1 |
 | Tom historikk | «Du har ikke registrert noen turer ennå.» og «Finn tur» | Godkjent av Hannah 2026-12-04 |
-| Personvern på Konto | «Jeg lagrer bare e-postadressen din, passordet ditt i sikret form og turene du registrerer. Jeg sporer ikke hvor du er, og KI-tjenesten får aldri e-posten din eller historikken din. Ønsket du skriver i søket, sendes til KI.» | Innhold: Godkjent (memlog). Siste setning godkjent 2026-12-03 (KI-åpenhet). Resten av ordlyden: [ASSUMPTION] |
-| Logget ut | «Du er logget ut.» | [ASSUMPTION] |
+| Personvern på Konto | «Jeg lagrer bare e-postadressen din, passordet ditt i sikret form og turene du registrerer. Jeg sporer ikke hvor du er, og KI-tjenesten får aldri e-posten din eller historikken din. Ønsket du skriver i søket, sendes til KI.» | Innhold: Godkjent (memlog). Siste setning godkjent 2026-12-03 (KI-åpenhet). Resten av ordlyden: Godkjent av Hannah 2026-12-04 |
+| Logget ut | «Du er logget ut.» | Godkjent av Hannah 2026-12-04 |
 | Bekreft sletting | Overskrift «Vil du slette kontoen?», tekst «All historikken din slettes for godt, og det kan ikke angres.» | Godkjent (memlog) |
 | Sletteknapper | «Slett kontoen», «Avbryt» | Godkjent av Hannah 2026-12-04 |
 | Kvittering etter sletting | «Kontoen din er slettet.» | Godkjent av Hannah 2026-12-04 |
@@ -230,15 +230,15 @@ Her står hvordan komponentene oppfører seg. Det visuelle står i `DESIGN.md` u
 | Felt | Kontroll | Tastatur og regler |
 |---|---|---|
 | Varighet | `<select>` med «Velg» og 1–12 t i halvtimessteg | Vanlig tastaturoppførsel for nedtrekksliste. Tom ved start (wireframe). |
-| Dato (Søk) | `<select>` med de 31 aktuelle dagene, for eksempel «Lørdag 7. november» [ASSUMPTION] | I dag er forvalgt. Ingen egen kalenderwidget. |
+| Dato (Søk) | `<select>` med de 31 aktuelle dagene, for eksempel «Lørdag 7. november» (godkjent av Hannah 2026-12-04) | I dag er forvalgt. Ingen egen kalenderwidget. |
 | Turtype | Radiogruppe (Turtypekort) | Piltaster. «Alle turtyper» er forvalgt. |
-| Startpunkt | `<select>` med «Alle startpunkt» først [ASSUMPTION] | Vanlig tastaturoppførsel for nedtrekksliste. |
+| Startpunkt | `<select>` med «Alle startpunkt» først (godkjent av Hannah 2026-12-04) | Vanlig tastaturoppførsel for nedtrekksliste. |
 | Fritekstønske | `<textarea>` med teller | Feltet stopper ikke inntastingen ved 200 tegn. Telleren viser «{n} / 200 tegn», og over 200 gir feil ved innsending. At grensen er passert, meldes én gang i en live-region med `aria-live="polite"`, ikke for hvert tastetrykk. Kuttes FR-11, se kuttrekkefølgen i Foundation. |
-| Dato (registrering) | `<input type="date">` med `max` = i dag [ASSUMPTION] | I dag er forvalgt. |
-| Brukt tid | `fieldset` «Brukt tid» med to tallfelt, «Timer» og «Minutter» (`inputmode="numeric"`) [ASSUMPTION] | Hjelpetekst «10 min–24 t». |
+| Dato (registrering) | `<input type="date">` med `max` = i dag (godkjent av Hannah 2026-12-04) | I dag er forvalgt. |
+| Brukt tid | `fieldset` «Brukt tid» med to tallfelt, «Timer» og «Minutter» (`inputmode="numeric"`) (godkjent av Hannah 2026-12-04) | Hjelpetekst «10 min–24 t». |
 | Opplevd vanskelighet, Fornøydhet | Radiogrupper (Valggruppe) | Piltaster. |
 | E-post | `type="email"`, `autocomplete="email"` | |
-| Passord | `type="password"`, `autocomplete="current-password"` ved innlogging og `new-password` ved ny konto | Bryteren «Vis passord» [ASSUMPTION]. |
+| Passord | `type="password"`, `autocomplete="current-password"` ved innlogging og `new-password` ved ny konto | Bryteren «Vis passord» (godkjent av Hannah 2026-12-04). |
 
 **Kart – oppførsel.**
 
@@ -357,7 +357,7 @@ Alle tilstandene fra PRD §6 er dekket. Hver tilstand viser enten et turforslag 
 - **Ett forslag om gangen.** «Nytt forslag» bytter innholdet på stedet uten å laste siden på nytt. Fokus og opplesing står i Accessibility Floor › Sidetitler og fokus. Ingen lister med mange turer, ingen karuseller og ingen uendelig rulling.
 - **Sider fremfor dialoger.** Registrer gjennomført tur og Bekreft sletting er egne sider. Det finnes ingen modale dialoger i kjerneflyten.
 - **Ingen bekreftelse unntatt ved sletting.** Bare sletting av konto spør «er du sikker?».
-- **Nettleserens tilbakeknapp** virker mellom alle visninger (fokus: se Accessibility Floor). «Endre søk» gir det samme som Tilbake fra Turforslag [ASSUMPTION].
+- **Nettleserens tilbakeknapp** virker mellom alle visninger (fokus: se Accessibility Floor). «Endre søk» gir det samme som Tilbake fra Turforslag (godkjent av Hannah 2026-12-04; testet i Chrome 2026-12-04, Safari testes i Mac-runden).
 - **Bevegelse** er rolig og kort. Alt slås av ved `prefers-reduced-motion`.
 - **Ikke lov:** informasjon som bare finnes ved hover, fokusfeller eller rullefeller i kartet, toasts som forsvinner før de er lest, og automatiske omdirigeringer med tidsur.
 
@@ -378,7 +378,7 @@ Her står kravene til oppførsel. Listen er sjekklisten for SM-4. Kontrastmålen
 - **Bevegelse:** `prefers-reduced-motion` respekteres, også i kartet.
 - **Andre steder:** språk (`lang`) står i Foundation og Kreditering, glyfer og lenker til andre nettsteder i Voice and Tone, og Turillustrasjon i Component Patterns.
 
-**Overskrifter og landemerker.** Hver visning har `header` med `nav` (Toppmeny) og én `main` som rommer hele visningen, også kart og Infokolonne. Turforslaget er ikke `aside`. Kartet er `region`. `h1` per skjerm står i IA-tabellen. `h2` finnes bare på Turforslag («Begrunnelse», «Bekledningstips for {dag}», «Kartet i tekst») og Konto («Personvern» [ASSUMPTION]).
+**Overskrifter og landemerker.** Hver visning har `header` med `nav` (Toppmeny) og én `main` som rommer hele visningen, også kart og Infokolonne. Turforslaget er ikke `aside`. Kartet er `region`. `h1` per skjerm står i IA-tabellen. `h2` finnes bare på Turforslag («Begrunnelse», «Bekledningstips for {dag}», «Kartet i tekst») og Konto («Personvern», godkjent av Hannah 2026-12-04).
 
 ## Key Flows
 
@@ -507,5 +507,5 @@ Disse avvikene fra PRD v1.0 ble tatt inn i PRD v1.1 (2026-11-07). Listen står i
 | **Finne igjen favoritter** i Historikk (sortering eller markering etter fornøydhet). | UX | – |
 | **Navn på turer.** 41 av 186 ruter heter «Ukjent» i kildedataene, og vi trenger en regel for turnavn. **Løst 2026-11-08:** turnavnet skrives for hånd i kurateringslista og hentes aldri fra kilden (AD-3). | Arkitektur: [ARCHITECTURE-SPINE.md](../../architecture/architecture-G81-eriksen-2026-11-07/ARCHITECTURE-SPINE.md) | – |
 | **Turillustrasjon uten reserve.** Den bærer klimakset i UJ-1. Hva vises hvis den må kuttes? **Løst 2026-11-12:** Turillustrasjon er P2 og nr. 3 i kuttrekkefølgen (PRD v1.6 §7.1). Uten den viser Turforslag fortsatt Kart og Kartbeskrivelse, og Søk og Turoppsummering vises uten illustrasjon (se Foundation). | PRD | – |
-| **Tekster merket [ASSUMPTION]** i Mikrotekst må godkjennes, særlig nivåtak, sperre, personvern, feilmeldinger og tilstandene uten værvarsel. | UX | Ferdig mikrotekst |
+| **Tekster merket [ASSUMPTION]** i Mikrotekst må godkjennes. | UX | Ferdig 2026-12-04: Hannah har godkjent alle brukertekstene (se «Godkjent av Hannah» i tabellen) |
 | **Mykere statusflater** for Melding, og **ikonstil** for turtypekort, bekledningstips, meldinger og Nivåmerke. | UX (DESIGN.md) | – |
