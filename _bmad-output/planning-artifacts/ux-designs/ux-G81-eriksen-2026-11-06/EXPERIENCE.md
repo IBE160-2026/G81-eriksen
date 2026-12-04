@@ -108,7 +108,7 @@ Har en rad flere tekster med ulik kilde, står kilden per tekst.
 | Søkeoppsummering | «Lørdag 7. nov. · 2 t · Utsikt» og «Endre søk» | Godkjent (mock) |
 | Turforslag fra historikken | «Fra historikken din» | PRD (FR-17) |
 | Turforslag fra historikken, over nivåtaket | «Denne turen er over nivået jeg foreslår for deg nå.» | PRD-budskap (FR-17) |
-| Lasting | «Finner en tur med utsikt som passer 2 timer …», «Kart lastes …» | [ASSUMPTION] |
+| Lasting | «Kart lastes …» | Godkjent av Hannah 2026-12-04. «Finner en tur med utsikt som passer 2 timer …» er ikke levert og strøket 2026-12-04 (story 1.11: Søk-siden har ingen lasteblokk) |
 | Lasting, nytt forslag | «Finner et nytt forslag …» | Godkjent av Hannah 2026-12-04 |
 | Startpunkt i Infokolonne | «Start: Granvannet p-plass» | Godkjent (memlog) |
 | Turtype-treff | «{Turtype} – som du ba om», for eksempel «Utsikt – som du ba om» | Godkjent (mock) |
