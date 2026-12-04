@@ -149,3 +149,4 @@ Oppryddet 2026-12-01. Oppføringene under er skrevet underveis og endres ikke; d
 - source_spec: `_bmad-output/implementation-artifacts/spec-ut-no-og-kildelenker-pa-turene.md`
   summary: Krav fra Hannah 2026-11-30 til story 6.2 (tur 16–30): hver ny tur skal stemme overens med et turforslag på ut.no (samme start og mål, i hovedsak samme rute, lengde innen ±15 %), og få `ut_no_url` fra starten. Kandidater velges fra ut.no-forslag som finnes i Turrutebasen.
   evidence: Hannah godkjente ut.no-/kildelenke-spec-en og sa at de neste turene MÅ stemme med ut.no. Kontrollmåte som i `docs/kontroll-turdatabasen.md`.
+  DELVIS AVSLUTTET 2026-12-04 (`implementering/js-sjekk`): tegntellingen i `forbedring.js` har en automatisk test med Node (`tests/js/`, delt tilfellesfil med Python). Resten (fokus, fragmentbytte, kartoppførsel) trenger ekte nettleser og er dekket av den faste sjekklisten i `docs/js-sjekkliste.md`.

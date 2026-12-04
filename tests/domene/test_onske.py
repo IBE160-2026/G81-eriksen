@@ -1,5 +1,7 @@
 """Rensing og lengde for fritekstønsket (FR-4, NFR-8)."""
 
+import json
+from pathlib import Path
 from unittest import TestCase
 
 from domene.onske import MAKS_ONSKE, lengde_onske, rens_onske
@@ -36,3 +38,13 @@ class LengdeOnskeTest(TestCase):
 
     def test_lengden_regnes_etter_rensing(self):  # FR-4
         self.assertEqual(lengde_onske("  abc  "), 3)
+
+    def test_felles_tilfeller_med_javascript(self):  # FR-4, AR-18
+        """Samme tilfeller som `tests/js/forbedring.test.cjs`, så tegntelleren i nettleseren og
+        serveren er enige."""
+        fil = Path(__file__).resolve().parents[1] / "fixtures" / "onske_tegn.json"
+        tilfeller = json.loads(fil.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(tilfeller), 20)
+        for tilfelle in tilfeller:
+            with self.subTest(tekst=tilfelle["tekst"][:20]):
+                self.assertEqual(lengde_onske(tilfelle["tekst"]), tilfelle["forventet"])

@@ -1,0 +1,102 @@
+[
+ {
+  "tekst": "",
+  "forventet": 0
+ },
+ {
+  "tekst": "abc",
+  "forventet": 3
+ },
+ {
+  "tekst": "  abc  ",
+  "forventet": 3
+ },
+ {
+  "tekst": "a\r\nb",
+  "forventet": 3
+ },
+ {
+  "tekst": "a\rb",
+  "forventet": 3
+ },
+ {
+  "tekst": "\n\nabc\n",
+  "forventet": 3
+ },
+ {
+  "tekst": "\ud83d\ude00",
+  "forventet": 1
+ },
+ {
+  "tekst": "\ud83d\ude00\ud83d\ude00",
+  "forventet": 2
+ },
+ {
+  "tekst": "a\ud83d\ude00b",
+  "forventet": 3
+ },
+ {
+  "tekst": "\u00a0abc\u00a0",
+  "forventet": 3
+ },
+ {
+  "tekst": "\u3000abc\u3000",
+  "forventet": 3
+ },
+ {
+  "tekst": "\u200babc",
+  "forventet": 4
+ },
+ {
+  "tekst": "\u001fabc\u001f",
+  "forventet": 3
+ },
+ {
+  "tekst": "\u0085abc",
+  "forventet": 3
+ },
+ {
+  "tekst": "a b  c",
+  "forventet": 6
+ },
+ {
+  "tekst": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "forventet": 200
+ },
+ {
+  "tekst": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "forventet": 201
+ },
+ {
+  "tekst": "\u00e9",
+  "forventet": 1
+ },
+ {
+  "tekst": "e\u0301",
+  "forventet": 2
+ },
+ {
+  "tekst": "\tabc\t",
+  "forventet": 3
+ },
+ {
+  "tekst": "a\n\nb",
+  "forventet": 4
+ },
+ {
+  "tekst": "\u2028abc\u2029",
+  "forventet": 3
+ },
+ {
+  "tekst": "\u202fabc\u205f",
+  "forventet": 3
+ },
+ {
+  "tekst": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+  "forventet": 5
+ },
+ {
+  "tekst": "\u1680abc",
+  "forventet": 3
+ }
+]

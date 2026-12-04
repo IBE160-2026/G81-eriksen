@@ -276,6 +276,11 @@
     }
   }
 
+  // Bare for testene i tests/js/: i Node finnes «module», i nettleseren gjør dette ingenting.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { antallTegn: antallTegn };
+  }
+
   document.addEventListener("submit", vedInnsending);
   window.addEventListener("pageshow", vedVisning);
   giFokus();
