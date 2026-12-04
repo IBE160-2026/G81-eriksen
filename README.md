@@ -65,7 +65,7 @@ Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og m
 
 Dette er avgjort å ikke gjøre i første versjon, og er ikke glemt (detaljer i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md)):
 
-- JavaScript-tester utover tegntelleren: `forbedring.js` (fokus, fragmentbytte, dobbeltklikk-sperre) og `kart.js` trenger en ekte nettleser, og repoet har ingen JS-avhengigheter. De er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)); tegntelleren har en automatisk test (`tests/js/`).
+- JavaScript-tester utover tegntelleren: `forbedring.js` (fokus, fragmentbytte, dobbeltklikk-sperre) og `kart.js` trenger en ekte nettleser, og repoet har ingen JS-avhengigheter. De er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)) og har en fast sjekkliste ([js-sjekkliste](docs/js-sjekkliste.md)); tegntelleren har en automatisk test (`tests/js/`).
 - Planlagte turer (registrere frem i tid): bare gjennomførte turer kan registreres, fordi nivåreglene leser alle registreringer (brukertest F2, se PR #113).
 - Flere startpunkter og turer enn 24, andre regioner og andre brukergrupper enn nybegynnere (se product brief).
 - Delt KI-grense (20 KI-kall per time for både tolking og begrunnelse): venter på produkteier. Advarselen mot personopplysninger i fritekstfeltet er på plass.
