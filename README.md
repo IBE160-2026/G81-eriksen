@@ -65,7 +65,7 @@ Tur 16–30 (6.2) står utenfor kuttrekkefølgen i PRD §7.1. Story 6.6 (UU og m
 
 Dette er avgjort å ikke gjøre i første versjon, og er ikke glemt (detaljer i [deferred-work.md](_bmad-output/implementation-artifacts/deferred-work.md)):
 
-- JavaScript-tester: det finnes ingen JS-runner i repoet. `forbedring.js` og `kart.js` er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)).
+- JavaScript-tester utover tegntelleren: `forbedring.js` (fokus, fragmentbytte, dobbeltklikk-sperre) og `kart.js` trenger en ekte nettleser, og repoet har ingen JS-avhengigheter. De er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)); tegntelleren har en automatisk test (`tests/js/`).
 - Planlagte turer (registrere frem i tid): bare gjennomførte turer kan registreres, fordi nivåreglene leser alle registreringer (brukertest F2, se PR #113).
 - Flere startpunkter og turer enn 24, andre regioner og andre brukergrupper enn nybegynnere (se product brief).
 - Delt KI-grense (20 KI-kall per time for både tolking og begrunnelse): venter på produkteier. Advarselen mot personopplysninger i fritekstfeltet er på plass.
@@ -109,7 +109,7 @@ python manage.py runserver
 
 **Miljøvariabler:** `.env.example` virker uten endring. Mangler `.env`, eller er `DJANGO_SECRET_KEY` tom, stopper appen med en melding om å kopiere `.env.example` til `.env`.
 
-**Tester og kodestil:** Testene trenger ikke nett. Ruff ligger i `requirements-dev.txt`, som også installerer `requirements.txt`.
+**Tester og kodestil:** Testene trenger ikke nett. Finnes Node (20 eller nyere) på maskinen, kjører `python manage.py test` også JavaScript-testen i `tests/js/` (tegntelleren i `forbedring.js`, med Nodes innebygde testkjører og uten pakker). Uten Node hoppes den over. Ruff ligger i `requirements-dev.txt`, som også installerer `requirements.txt`.
 
 ```text
 pip install -r requirements-dev.txt
