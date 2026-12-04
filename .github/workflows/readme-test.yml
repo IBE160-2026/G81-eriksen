@@ -1,11 +1,10 @@
 # Kjører README-stegene for «macOS og Linux» på rene maskiner (story 6.8 del 2, NFR-1, AR-20).
+# Startes for hånd (Actions › README i rent miljø › Run workflow). Resultatet står i docs/rent-miljo-test.md.
 # Hver maskin starter helt tom: ingen venv, ingen .env og ingen database. Stegene er de samme
 # som i README, i samme rekkefølge, og hvert steg måles. Ingen nøkler eller hemmeligheter brukes.
 name: README i rent miljø
 
 on:
-  push:
-    branches: [ci/readme-macos-test]
   workflow_dispatch:
 
 permissions:
