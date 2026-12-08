@@ -97,7 +97,11 @@ Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet 
 
 ### 3.2 Samarbeidsutfordringer
 
-Prosjektet ble i praksis gjort av én person, så det finnes ingen dokumenterte konflikter eller rollefordeling `[DIN REFLEKSJON: var dette bevisst, og hvordan opplevde du å jobbe alene? Hvis andre har bidratt, skriv hva og hvordan.]`. Samarbeid som er belagt: faglærers tilbakemelding på brief og PRD, som ble fulgt opp punkt for punkt (`docs/tilbakemelding-product-brief.md`, L991), og en brukertest med tre nybegynnere 28.11 (`docs/brukertest-resultat.md`) som ga funn som ble rettet (F1 og F2 i PR #114 og #113).
+Prosjektet ble i praksis gjort av én person, så det finnes ingen dokumenterte konflikter eller rollefordeling.
+
+Jeg jobbet alene fordi det var et alternativ. Jeg syntes også det var vanskelig å opprette en god dialog med noen andre, siden dette er et nettbasert fag. Det ble derfor lettest for meg å stå i det alene og gjøre så godt jeg kunne med ressursene og tiden jeg hadde. Jeg tror likevel at jeg hadde lært enda mer i en gruppe med flere, fordi det krever en annen styring og en tydeligere fremdriftsplan. Da hadde det også vært mulig å snakke sammen og vurdere fremdrift, beslutninger og mer.
+
+Samarbeid som er belagt: faglærers tilbakemelding på brief og PRD, som ble fulgt opp punkt for punkt (`docs/tilbakemelding-product-brief.md`, L991), og en brukertest med tre nybegynnere 28.11 (`docs/brukertest-resultat.md`) som ga funn som ble rettet (F1 og F2 i PR #114 og #113).
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -110,7 +114,7 @@ Ni dokumenterte tilfeller står i `docs/ki-styring.md`, med commit, PR og logg f
 - **Review-funn som selv var feil:** 7 av 17 funn i story 1.7 ble avvist med begrunnelse.
 
 I tillegg, utenfor det dokumentet:
-- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. `[DIN REFLEKSJON: hva betyr det for hvilke rettigheter jeg gir en agent, og for hvordan jeg logger underveis?]`
+- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. Jeg synes dette er noe skremmende, siden jeg ikke selv husker det og det ikke er sporet. Neste gang vil jeg være mer oppmerksom og gi tydeligere begrensninger.
 - Auto-modus nektet push uten at jeg ba om det. Jeg valgte at push og PR bare skjer på min forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
 - KI skrev tre påstander i README som var feil, og rettet dem før commit (L992). README-statusen var også utdatert flere ganger, sist rettet i PR #115.
 
