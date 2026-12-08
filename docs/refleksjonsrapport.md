@@ -72,7 +72,7 @@ Hver story gikk gjennom samme steg: (1) ny gren fra `main`, (2) `bmad-build` med
 - **Epic 6** (28.11 – 01.12): brukertest (#77–#79), UU, mobil og nettlesermatrise (#81–#91), design og kart (#102–#112) og oppfølging av brukertest (#113, #114).
 - **Sluttspurt** (01.12): README, KI-styring, opprydding og PRD-avstemming (#115–#119).
 
-Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet av Claude Code og subagenter etter spec. Jeg godkjente spec, tekster og kravendringer, bestemte kuttrekkefølge og avviste forslag (eksempler i 3.3 og i `docs/ki-styring.md`). `[MANGLER KILDE: bruk av bmad-retrospective er ikke funnet i loggene.]`
+Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet av Claude Code og subagenter etter spec. Jeg godkjente spec, tekster og kravendringer, bestemte kuttrekkefølge og avviste forslag (eksempler i 3.3 og i `docs/ki-styring.md`). Jeg brukte ikke bmad-retrospective, som er valgfri i BMAD-metoden.
 
 ---
 
@@ -222,7 +222,7 @@ Jeg kan dessverre ikke svare på om KI-skrevet kode eller min egen kode er enkle
 
 ### 6.2 Standarder og beste praksis
 
-Belegg: KI-forslag som ikke fulgte beste praksis: validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst, og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene `[MANGLER KILDE]`.
+Belegg: KI-forslag som ikke fulgte beste praksis: validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst, og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene.
 Jeg har hatt et ønske om å verifisere selv der det har vært større prosesser, der det har handlet om personopplysninger, eller der det har handlet om flyten i applikasjonen.
 
 ### 6.3 Fremtidig utvikling
@@ -249,6 +249,8 @@ Jeg ville oppdatert README oftere og unngått at åpne issues hopet seg opp. Det
 Jeg ville kanskje også utsatt brukertesten til de siste endringene var gjennomført. Fordi jeg var usikker på hvor lang tid alle stegene ville ta, ønsket jeg å få den fullført. Ulempen er at ikke alle funksjonene var ferdig bygget da brukertestene ble gjennomført, så ikke alle funksjonene ble testet og evaluert av en tredjepart.
 
 Jeg ville også brukt mer tid på pensum for å forstå prosessene og hva de ulike stegene betyr for sluttproduktet.
+
+Jeg brukte heller ikke de valgfrie retrospektivene i BMAD. Jeg tror det ville hjulpet meg å fange utdatert status og hopning av åpne punkter tidligere.
 
 ### 7.3 Anbefalinger
 
