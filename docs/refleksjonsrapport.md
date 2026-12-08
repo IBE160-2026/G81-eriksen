@@ -186,7 +186,9 @@ Jeg mener at KI-bruk absolutt bør være tydelig kommunisert. Det har betydning 
 
 **Ferdigheter jeg utviklet:** Jeg har lært mye om hvor viktig det er å være tydelig fra start og ha en klar plan for hva jeg vil bygge. Å være presis og tydelig har jeg sett er avgjørende for å unngå mye frem og tilbake og store endringer underveis som tar mye tid. Jeg har også lært at jeg må fortelle KI nøyaktig hva jeg vil ha, og at det hjelper å skrive enkelt, uten for mye kontekst.
 
-**Effektivitet og læring:** Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg inn i pensum. Jeg har i stor grad sett videoer og bare tidvis sett i læreboken, og det har nok ikke vært tilstrekkelig for å oppnå full måloppnåelse når det gjelder læring. Samtidig er jeg veldig fornøyd med det jeg leverer, gitt forutsetningene mine. Jeg kunne ingenting om programmering fra før, og jeg hadde heller ikke brukt særlig mye KI. Læringskurven har derfor vært svært bratt, men jeg sitter igjen med en mye større forståelse for hva KI faktisk kan brukes til.
+**Effektivitet og læring:** Jeg brukte videoene og gjennomgangene til faglærer for å lære hvordan det skulle gjøres. Parallelt satt jeg i VS Code og programmerte, og mens jeg så neste steg i videoen, kunne KI jobbe videre. Det sparte meg tid. Jeg synes også at party mode fungerte godt for å få mer informasjon om beslutningene og vurderingene uten å måtte bruke mye tid på å lese meg opp eller sette meg inn i alt selv.
+
+Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg inn i pensum. Jeg har i stor grad sett videoer og bare tidvis sett i læreboken, og det har nok ikke vært tilstrekkelig for å oppnå full måloppnåelse når det gjelder læring. Samtidig er jeg veldig fornøyd med det jeg leverer, gitt forutsetningene mine. Jeg kunne ingenting om programmering fra før, og jeg hadde heller ikke brukt særlig mye KI. Læringskurven har derfor vært svært bratt, men jeg sitter igjen med en mye større forståelse for hva KI faktisk kan brukes til.
 
 ### 5.4 Arbeidsmarkedet
 
