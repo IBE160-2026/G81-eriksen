@@ -221,16 +221,18 @@ Belegg:
 ### 6.1 Kodekvalitet og vedlikehold
 
 Belegg: domenelogikken er gjort uavhengig av Django og dekket av tester, mappestrukturen følger arkitekturdokumentet, og `ruff` kjøres grønt. KI-kode var ofte tilstrekkelig, men hadde hull som tester og review måtte finne, for eksempel `lastinn` som bare fanget én feiltype og en nivåheving som ikke er atomisk (`deferred-work.md`).
-`[DIN REFLEKSJON: er KI-skrevet kode like lett å forstå og feilsøke som din egen? Hva ville vært vanskelig å vedlikeholde?]`
+Jeg kan dessverre ikke svare på om KI-skrevet kode eller min egen kode er enklest å forstå og feilsøke. Jeg kan ikke koding fra før, og jeg har ikke brukt mye tid på å lære meg å kode selv, så det er vanskelig for meg å vite om det ene eller det andre er bedre å feilsøke eller jobbe med.
 
 ### 6.2 Standarder og beste praksis
 
 Belegg: KI-forslag som ikke fulgte beste praksis: validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst, og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene `[MANGLER KILDE]`.
-`[DIN REFLEKSJON: hvor ville du ikke stolt på KI uten å validere?]`
+Jeg har hatt et ønske om å verifisere selv der det har vært større prosesser, der det har handlet om personopplysninger, eller der det har handlet om flyten i applikasjonen.
 
 ### 6.3 Fremtidig utvikling
 
-`[DIN REFLEKSJON: hvordan tror du KI endrer programvareutvikling, hvilke ferdigheter blir viktigere, og hva er dine råd?]`
+Jeg tror KI fører til at man trenger å kunne koding fullstendig selv i mindre grad. KI legger i større grad til rette for at man kan gi instrukser og retning, for deretter å følge opp at resultatet blir som ønsket. Derfor tror jeg bruken av KI og prosessutvikling blir viktigere enn selve kodingen.
+
+Med bakgrunn i dette anbefaler jeg andre å lære mer om hva KI har å tilby, og hvordan KI kan brukes som en ressurs i arbeidsoppgavene og i prosessutviklingen.
 
 ---
 
