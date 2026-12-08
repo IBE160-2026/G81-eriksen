@@ -9,7 +9,7 @@
 
 (Bård Pettersen står med 6 commits i git, men er faglærer og ikke gruppemedlem: han la inn oppsettet av repoet, sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.)
 
-**Dato:** 01.12.2026 (utkast)
+**Dato:** 08.12.2026
 
 ---
 
@@ -319,6 +319,6 @@ Skrivefeil står som i originalen.
 
 ---
 
-**Ordantall:** [fylles ut til slutt]
+**Ordantall:** ca. 5220 (ca. 5810 med vedlegg)
 
 **Forventet lengde:** 3000-5000 ord (avhengig av gruppestørrelse og prosjektets kompleksitet)
