@@ -260,7 +260,15 @@ Til nye studenter vil jeg si at det er lurt å starte tidlig og ha en tydelig pl
 ### 7.4 Personlig refleksjon (individuelt)
 
 **Hannah Eriksen:**
-`[DIN REFLEKSJON: personlig refleksjon over egen læring og utvikling. Skrives av deg alene.]`
+Gjennom arbeidet med dette prosjektet har jeg måttet tilegne meg mye ny kunnskap. Det hele startet med å sette opp egen PC for oppgaven. Bare det å få lastet ned alt og forstå hvordan jeg skulle bruke systemene og KI var utfordrende. Det skal sies at når dette var gjort, opplevde jeg mestring. Spesielt når jeg merget for første gang på GitHub. Sett tilbake i tid, synes jeg fortsatt det er litt artig at dette var en såpass stor utfordring. Samtidig er det ikke unaturlig, når jeg ikke er spesielt dyktig når det kommer til oppsett av datamaskiner og programvarer.
+
+Når jeg skulle velge hva slags applikasjon jeg ønsket å bygge, tenkte jeg at det må være noe jeg synes er artig i tillegg til at det kan ha en praktisk funksjon. Ettersom jeg er glad i tur og friluftsliv, tenkte jeg at en litt smartere tur-app kunne være min løsning. Jeg skulle ønske at jeg var tydeligere på hva jeg ønsket og hadde mer innsikt i prosessene fra start. Det hadde nok gjort det lettere å styre prosjektet i en rettere linje.
+
+Jeg tror faktisk ikke jeg følte at dette «funker faktisk» før mye av arkitekturen og byggingen var på plass. Når nettsiden fungerte og det var mulig å trykke seg rundt, kjente jeg på en stor mestring. Det gjorde det også mulig å gjøre endringer på designet og enkelte deler av oppsettet. Jeg skulle ønske at jeg opplevde dette tidligere slik at applikasjonen kunne blitt enda bedre. Uavhengig av dette er jeg svært fornøyd med at jeg opplevde denne mestringen og klarte å gjøre tilpasninger som gjorde produktet bedre, i mine øyne.
+
+Når det kommer til bruken av KI hadde jeg store forventinger og håper veldig på at den skulle fikse det meste. Dette har vist seg å stemme ganske godt, så lenge den følges opp og får tydeligere føringer. Jeg har derfor lært mye om KI sine kapasiteter og hva jeg kan bruke det til.
+
+For tiden ønsker jeg å lære mer om hvordan KI kan brukes til å lage andre type verktøy og applikasjoner. Jeg ser absolutt nytten av å kunne lage og programmere egne verktøy som kan løse spesifikke utfordringer på egen arbeidsplass.
 
 ---
 
