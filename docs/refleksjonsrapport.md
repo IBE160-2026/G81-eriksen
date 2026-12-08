@@ -212,7 +212,7 @@ Belegg:
 
 **Hva jeg gjorde selv:** Da nøkkelen skulle legges inn, måtte jeg stole blindt på KI. Jeg valgte derfor å legge den inn selv, og den ble aldri skrevet i chat. For brukerne var det viktig for meg å være åpen om bruken av KI og at personopplysninger ikke lagres lenger enn nødvendig. Jeg ville også ha på plass en løsning slik at brukeren selv kan slette kontoen og opplysningene sine. Fritekstfeltet uten advarsel mot personopplysninger hadde jeg ikke tenkt på.
 
-**Neste gang:** Nå som jeg kjenner til flere av disse utfordringene, ville jeg vært mer fremme og prøvd å sikre bedre rutiner fra starten.
+**Neste gang:** Nå som jeg kjenner til flere av disse utfordringene, ville jeg vært mer forberedt og prøvd å sikre bedre rutiner fra starten.
 
 ---
 
@@ -240,15 +240,22 @@ Med bakgrunn i dette anbefaler jeg andre å lære mer om hva KI har å tilby, og
 
 ### 7.1 Viktigste lærdommer
 
-`[DIN REFLEKSJON: 3–5 lærdommer.]` Utgangspunkter fra prosjektet: spec og godkjenning før kode, at regler (ikke KI) eier det som må være riktig, at ekte-modell-test og brukertest finner det review ikke finner, og at sporbarhet må bygges underveis.
+1. **Sette seg inn i stegene.** Jeg burde brukt mer tid på å sette meg inn i de ulike stegene og hva de betyr for meg.
+2. **Vite hva som skal dobbeltsjekkes.** Underveis har det vært vanskelig å bestemme hva som skal dobbeltsjekkes og hva som er godt nok, på grunn av manglende erfaring.
+3. **Flere tester underveis.** Jeg ville gjennomført flere tester underveis for å sikre at det er riktig, og at jeg er fornøyd med applikasjonen og modellen.
+4. **Regler gir sporbarhet.** Jeg har lært hvor nyttig det er å ha regler, for eksempel for logging av sesjonene og for å opprette egne brancher. Det gir sporbarhet og et ryddig arbeidstre.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-`[DIN REFLEKSJON: tekniske valg, bruk av KI, organisering.]` Utgangspunkter: KI-testplanen mot ekte modell ble kjørt først etter at 4.5 var merget, UU- og mobiltest på ekte utstyr ble liggende til slutten, og noen README-påstander ble utdatert fordi statusen ikke ble oppdatert underveis.
+Jeg ville oppdatert README oftere og unngått at åpne issues hopet seg opp. Dette burde jeg tatt tak i og fulgt opp oftere.
+
+Jeg ville kanskje også utsatt brukertesten til de siste endringene var gjennomført. Fordi jeg var usikker på hvor lang tid alle stegene ville ta, ønsket jeg å få den fullført. Ulempen er at ikke alle funksjonene var ferdig bygget da brukertestene ble gjennomført, så ikke alle funksjonene ble testet og evaluert av en tredjepart.
+
+Jeg ville også brukt mer tid på pensum for å forstå prosessene og hva de ulike stegene betyr for sluttproduktet.
 
 ### 7.3 Anbefalinger
 
-`[DIN REFLEKSJON: råd til andre studenter, fallgruver og beste praksis.]`
+Til nye studenter vil jeg si at det er lurt å starte tidlig og ha en tydelig plan. Det er også viktig å sette seg inn i rammene og prosessene, slik at det blir lettere å gjøre tilpasninger og følge opp KI underveis. Jeg vil også anbefale å bruke party mode mer, fordi det gir en god forståelse for prosessen og for ulike sider av utfordringene og beslutningene som skal tas.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
