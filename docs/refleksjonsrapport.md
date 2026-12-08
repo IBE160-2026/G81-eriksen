@@ -1,17 +1,15 @@
 # Refleksjonsrapport - Programmering med KI
 
-> **Utkast 2026-12-01.** Faktadelene (1, 2, 3 og 8) er skrevet fra loggene, git og repoet, og hver faktaopplysning har en kilde i parentes (L### er sesjonsloggen `.logs/hannah-eriksen/###-*.md`, PR er pull request i GitHub). Vurderingene i 4, 5, 6 og 7 er studentens egne. Der står belegg og eksempler, og `[DIN REFLEKSJON: …]` viser hvor din egen mening skal inn. `[MANGLER KILDE: …]` viser opplysninger repoet ikke kan svare på. Fjern dette notatet før innlevering.
-
 ## 1. Gruppeinformasjon
 
 **Gruppenavn:** G81
 
 **Gruppemedlemmer:**
-- Hannah Eriksen - [DIN INFO: student-ID/e-post]
+- Hannah Eriksen - student-ID 231222, haeri5883@himolde.no
 
 (Bård Pettersen står med 6 commits i git, men er faglærer og ikke gruppemedlem: han la inn oppsettet av repoet, sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.)
 
-**Dato:** 01.12.2026 (utkast)
+**Dato:** 08.12.2026
 
 ---
 
@@ -25,26 +23,25 @@ Hovedmålet var å vise at KI kan brukes til å tolke et ønske og forklare et f
 
 ### 2.2 Arbeidsmetodikk
 
-Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 71 sesjonslogger pluss `issues.md`), og i git står jeg, Hannah Eriksen, for 471 av 477 commits (352 under ett navn og 119 under en annen git-identitet, som er GitHubs merge-commits av mine egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen: oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD. Rollefordeling, møter og samarbeidsverktøy utenom Git og GitHub har ingen kilde i repoet `[MANGLER KILDE: samarbeid med andre, hvis noe]`.
+Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 79 sesjonslogger pluss `issues.md`), og i git står jeg, Hannah Eriksen, for 569 av 575 commits (419 under ett navn og 150 under en annen git-identitet, som er GitHubs merge-commits av mine egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen: oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.
 
 Arbeidet fulgte BMAD-metoden og et fast mønster, slik det står i sesjonsloggene og i `CLAUDE.md`:
 - **Plan før kode.** Hver story fikk en spec (`_bmad-output/implementation-artifacts/spec-*.md`) med akseptkriterier, «Never»-regler og åpne spørsmål. Jeg godkjente spec og svarte på åpne spørsmål før noe ble implementert.
 - **KI skriver, jeg styrer.** Claude Code skrev kode, tester og dokumenter. Kartlegging og research gikk til subagenter, selve implementeringen til en egen subagent, og tre review-lag (Blind Hunter, Edge Case Hunter og Verification Gap) gikk gjennom resultatet. Funn ble rettet, utsatt eller avvist med begrunnelse i spec-filas «Review Triage Log».
 - **Én gren og én PR per story.** Push og PR skjedde bare når jeg ba om det, og jeg merget selv. Etter merge ble stories satt til ferdig i en egen status-PR.
 - **Sesjonslogg etter hver økt** (skillen `sesjonslogg`): Oppgave, Plan, Resultat og åpne punkter, med åpne punkter også i `issues.md`.
-- **Jeg som produkteier:** jeg godkjente kravlister, brukertekster ([ASSUMPTION]-merkene i koden gjelder tekster jeg ikke hadde godkjent ennå) og alle kravendringer.
+- **Jeg som produkteier:** jeg godkjente kravlister, brukertekster og alle kravendringer.
 
-Tall (git, 01.12.2026): 477 commits mellom 07.09 og 01.12.2026, 119 PR-er, 339 av commitsene etter at implementeringen startet 22.11, og flest på én dag 27.11 (94). Antall tester gikk fra 47 (story 1.1) til 1186 (siste kjøring).
+Tall (git, 08.12.2026): 575 commits mellom 07.09 og 08.12.2026, 150 PR-er, 437 av commitsene etter at implementeringen startet 22.11, og flest på én dag 27.11 (94). Antall tester gikk fra 47 (story 1.1) til 1207 (siste kjøring).
 
 ### 2.3 Teknologi og verktøy
 
 - **Frontend:** Djangos maler med HTML og CSS (design-tokens, mørk modus), liten JavaScript-fil for progressiv forbedring. Kart: Leaflet 1.9.4 (lagt i repoet) og Kartverkets topografiske fliser. Ingen JS-rammeverk, og alt virker uten JavaScript.
 - **Backend:** Python 3.12–3.15 med Django 6.1.3 som monolitt. Domenelogikk (nivå, tid, utvalg, validering av KI-tekst) ligger i `domene/` uten Django-avhengighet.
 - **Database:** SQLite lokalt og Neon Postgres på Vercel, med en egen Neon-gren per forhåndsvisning (PR).
-- **KI-verktøy i utviklingen:** Claude Code med BMAD-skills (bmad-prd, bmad-ux, bmad-architecture, bmad-create-epics-and-stories, bmad-build, bmad-correct-course m.fl.) og subagenter. Claude in Chrome ble brukt til å sjekke ferdig bygget UI.
+- **KI-verktøy i utviklingen:** Claude Code (i VS Code) med BMAD-skills (bmad-prd, bmad-ux, bmad-architecture, bmad-create-epics-and-stories, bmad-build, bmad-correct-course m.fl.) og subagenter. Claude in Chrome ble brukt til å sjekke ferdig bygget UI.
 - **KI i selve appen:** Anthropic `claude-haiku-5-5` som skriver begrunnelsen og tolker fritekstønsket. Alt KI sier valideres, og en reservemal brukes ved feil.
 - **Data og eksterne tjenester:** Kartverkets Turrutebasen og høyde-API (turdatabasen bygges av et skript), MET (via et mellomlager), OpenStreetMap til bakgrunnskartet på Søk.
-- **Utviklingsmiljø:** Claude i VS Code (utvidelsen/terminalen), sammen med verktøyene som ble brukt til å bygge prosjektet.
 - **Andre verktøy:** Git og GitHub, Vercel, Neon, Ruff (linter og formatter), axe-core og Puppeteer for UU-testing.
 
 ### 2.4 Utviklingsfaser
@@ -52,30 +49,30 @@ Tall (git, 01.12.2026): 477 commits mellom 07.09 og 01.12.2026, 119 PR-er, 339 a
 **Fase 1: Planlegging (07.09 – 22.11.2026)**
 
 Kronologi (L### og commit fra git/loggene):
-1. **Product brief** (engelsk, 17.09) og faglærers tilbakemelding 06.10. Jeg fulgte den opp 19.10 (norsk versjon, avgrenset til nybegynnere i Oslo-området, kuratert turdatabase, lærende personalisering flyttet til visjon) etter en egen endringsplan (`docs/endringsplan-product-brief.md`; commit f2966a6, 4d6b90c, 58ed9ef). Faglærer foreslo Molde-regionen, men jeg valgte Oslo-området: jeg bor rett utenfor Oslo og er kjent i området, så det ville vært unaturlig å velge Molde. Jeg brukte Claude i VS Code til å skrive, men ga tydelige rammer og styrte prosessen. Endringene var et resultat av tilbakemeldingen og anbefalingene i den, og Claude tolket og sammenlignet anbefalingene med briefen. `[MANGLER KILDE: ordrette prompter. Loggene starter først 27.10.]`
+1. **Product brief** (engelsk, 17.09) og faglærers tilbakemelding 06.10. Jeg fulgte den opp 19.10 (norsk versjon, avgrenset til nybegynnere i Oslo-området, kuratert turdatabase, lærende personalisering flyttet til visjon) etter en egen endringsplan (`docs/endringsplan-product-brief.md`; commit f2966a6, 4d6b90c, 58ed9ef). Faglærer foreslo Molde-regionen, men jeg valgte Oslo-området: jeg bor rett utenfor Oslo og er kjent i området, så det ville vært unaturlig å velge Molde. Jeg brukte Claude i VS Code til å skrive, men ga tydelige rammer og styrte prosessen. Endringene var et resultat av tilbakemeldingen og anbefalingene i den, og Claude tolket og sammenlignet anbefalingene med briefen. Ordrette prompter fra denne perioden er ikke bevart (se vedlegg 8).
 2. **BMAD installert** 27.10 (L999, v6.12.4, 29 skills).
-3. **Teknisk research** 29.10 med `bmad-deep-recon` (L997): kan en kuratert database med 20–30 nybegynnerturer bygges fra åpne data? Valg: Turrutebasen fremfor OSM, og Kartverkets høyde-API. Ingen kilde hadde brukbar gradering, så turnivå settes av egne regler. Av 8 påstander var 3 verifisert, 4 uverifisert og 1 motbevist.
+3. **Teknisk research** 29.10 med `bmad-deep-recon` (L997): kan en kuratert database med 20–30 nybegynnerturer bygges fra åpne data? Valg: Turrutebasen fremfor OSM, og Kartverkets høyde-API. Ingen kilde hadde brukbar gradering, så turnivå settes av egne regler.
 4. **PRD** 29.10 – 07.11 med `bmad-prd` (L996): uttrekk av kilder med tre subagenter, coaching gjennom brukerreisene, verifisering av graderingen mot Merkehåndboka, tre review-runder og mine triage-beslutninger. Resultat: 21 krav og 8 ikke-funksjonelle krav (v1.0).
-5. **UX** 06.11 med `bmad-ux` (L995): fargetemaer i to runder (Granskog, så Mosegrønn), tre designretninger, wireframes og mockups, 78 beslutninger i `.memlog.md`. Wireframes ble gjort om til SVG 13.11 (L990).
+5. **UX** 06.11 med `bmad-ux` (L995): fargetemaer i to runder (Granskog, så Mosegrønn), tre designretninger, wireframes og mockups, 78 beslutninger i `.memlog.md`.
 6. **Arkitektur** 08.11 med `bmad-architecture` (L993) og fire gjennomganger: Django-monolitt med SQLite, Leaflet og Kartverkets fliser, Claude Haiku. Forkastet: FastAPI med React, Next.js, Flask, OSM-fliser og Gemini gratis.
 7. **Faglærers tilbakemelding på PRD** 12.11 og oppfølging samme dag, ett punkt per commit (L991, PRD v1.4–v1.9): sperre og heving i nivåreglene, KI-grense og logging, 15 turer i P1 og 16–30 i P2, kuttrekkefølge.
 8. **Publisering på Vercel** 15.11 (L988), etter at faglærer krevde at appen må være publisert for å vurderes: Neon via Vercel, testbruker på nett, en Neon-gren per PR (PRD v1.10, AD-15). Samme dag ble `technology.md` verifisert (L989).
-9. **Epics og stories** 15.11 (L987): seks epics og 41 stories, skrevet delvis av subagenter og validert i to runder (fire blokkerende funn i første runde, ingen i andre).
+9. **Epics og stories** 15.11 (L987): seks epics og 41 stories, skrevet delvis av subagenter og validert i to runder.
 10. **Readiness-sjekk** 22.11 (L986) med `bmad-sprint-planning` og `bmad-correct-course`: 82 rettinger i åtte filer (`sprint-change-proposal-2026-11-22.md`), og jeg valgte å rette planen før implementeringen startet.
 
-Hvordan KI ble brukt: Claude Code kjørte BMAD-workflowene i dialog med meg, og subagenter leste kilder, gjorde research og skrev utkast. Jeg svarte på åpne spørsmål og avgjorde. Loggene har bare sammendrag av oppgaven, ikke ordrette prompter `[MANGLER KILDE: ordrette prompter]`.
+Hvordan KI ble brukt: Claude Code kjørte BMAD-workflowene i dialog med meg, og subagenter leste kilder, gjorde research og skrev utkast. Jeg svarte på åpne spørsmål og avgjorde. Loggene har bare sammendrag av oppgaven. Ordrette prompter fra 5. november er hentet ut i vedlegg 8, og tidligere prompter er ikke bevart.
 
 **Fase 2: Utvikling (22.11 – 01.12.2026)**
 
 Hver story gikk gjennom samme steg: (1) ny gren fra `main`, (2) `bmad-build` med epic-kontekst og spec, (3) jeg godkjenner spec og tekster, (4) implementering i subagent, (5) tre review-lag og triage, (6) tester, `ruff` og sjekk i Chrome, (7) commit og sesjonslogg, (8) push og PR når jeg ber om det, (9) merge og en egen status-PR. Tidslinjen (PR-nummer):
-- **Epic 1** (22.–26.11): appen starter lokalt (#24), publisering (#25), turnivå og tid (#27), byggeskriptet og turdatabasen (#28–#30), utvalg og første forslag (#31, #34), kart (#35), nytt forslag og hjelp ved ingen treff (#37, #39). `bmad-correct-course` 26.11 ga varighet 1–12 timer (#32, L977).
-- **Epic 2 og 3** (27.11): konto, registrering, historikk og sletting (#42–#52), nivåregler, begrunnelse, testbruker og turtypepreferanse (#54–#62).
-- **Epic 4** (27.–30.11): KI-tjenesten, validering, logging og grense (#66–#72), KI skriver begrunnelsen (#74), prompt-justering (#76), fritekstønske (#98, #100).
+- **Epic 1** (22.–26.11): appen starter lokalt og publiseres (#24, #25), og nivå og tid, turdatabase, utvalg, kart og nytt forslag (#27–#39). `bmad-correct-course` 26.11 ga varighet 1–12 timer (#32, L977).
+- **Epic 2 og 3** (27.11): konto, registrering, historikk, sletting, nivåregler, begrunnelse og testbruker (#42–#62).
+- **Epic 4** (27.–30.11): KI-tjenesten med validering, logging og grense, KI-begrunnelse og fritekstønske (#66–#76, #98, #100).
 - **Epic 5** (29.11): bekledningstips fra MET (#92–#96).
-- **Epic 6** (28.11 – 01.12): brukertest med tre nybegynnere (#77–#79), UU og mobil i Chrome (#82), README i rent miljø og nettlesermatrise (#81–#91), turillustrasjon, mørk modus og fremgangslinje (#102–#106), turer 16–24 (#110, #111), klikkbart kart (#112) og oppfølging av brukertest (#113, #114).
+- **Epic 6** (28.11 – 01.12): brukertest (#77–#79), UU, mobil og nettlesermatrise (#81–#91), design og kart (#102–#112) og oppfølging av brukertest (#113, #114).
 - **Sluttspurt** (01.12): README, KI-styring, opprydding og PRD-avstemming (#115–#119).
 
-Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet av Claude Code og subagenter etter spec. Jeg godkjente spec, tekster og kravendringer, bestemte kuttrekkefølge og avviste forslag (eksempler i 3.3 og i `docs/ki-styring.md`). `[MANGLER KILDE: bruk av bmad-retrospective er ikke funnet i loggene.]`
+Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet av Claude Code og subagenter etter spec. Jeg godkjente spec, tekster og kravendringer, bestemte kuttrekkefølge og avviste forslag (eksempler i 3.3 og i `docs/ki-styring.md`). Jeg brukte ikke bmad-retrospective, som er valgfri i BMAD-metoden.
 
 ---
 
@@ -100,7 +97,11 @@ Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet 
 
 ### 3.2 Samarbeidsutfordringer
 
-Prosjektet ble i praksis gjort av én person, så det finnes ingen dokumenterte konflikter eller rollefordeling `[DIN REFLEKSJON: var dette bevisst, og hvordan opplevde du å jobbe alene? Hvis andre har bidratt, skriv hva og hvordan.]`. Samarbeid som er belagt: faglærers tilbakemelding på brief og PRD, som ble fulgt opp punkt for punkt (`docs/tilbakemelding-product-brief.md`, L991), og en brukertest med tre nybegynnere 28.11 (`docs/brukertest-resultat.md`) som ga funn som ble rettet (F1 og F2 i PR #114 og #113).
+Prosjektet ble i praksis gjort av én person, så det finnes ingen dokumenterte konflikter eller rollefordeling.
+
+Jeg jobbet alene fordi det var et alternativ. Jeg syntes også det var vanskelig å opprette en god dialog med noen andre, siden dette er et nettbasert fag. Det ble derfor lettest for meg å stå i det alene og gjøre så godt jeg kunne med ressursene og tiden jeg hadde. Jeg tror likevel at jeg hadde lært enda mer i en gruppe med flere, fordi det krever en annen styring og en tydeligere fremdriftsplan. Da hadde det også vært mulig å snakke sammen og vurdere fremdrift, beslutninger og mer.
+
+Samarbeid som er belagt: faglærers tilbakemelding på brief og PRD, som ble fulgt opp punkt for punkt (`docs/tilbakemelding-product-brief.md`, L991), og en brukertest med tre nybegynnere 28.11 (`docs/brukertest-resultat.md`) som ga funn som ble rettet (F1 og F2 i PR #114 og #113).
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -113,7 +114,7 @@ Ni dokumenterte tilfeller står i `docs/ki-styring.md`, med commit, PR og logg f
 - **Review-funn som selv var feil:** 7 av 17 funn i story 1.7 ble avvist med begrunnelse.
 
 I tillegg, utenfor det dokumentet:
-- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. `[DIN REFLEKSJON: hva betyr det for hvilke rettigheter jeg gir en agent, og for hvordan jeg logger underveis?]`
+- En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. Jeg synes dette er noe skremmende, siden jeg ikke selv husker det og det ikke er sporet. Neste gang vil jeg være mer oppmerksom og gi tydeligere begrensninger.
 - Auto-modus nektet push uten at jeg ba om det. Jeg valgte at push og PR bare skjer på min forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
 - KI skrev tre påstander i README som var feil, og rettet dem før commit (L992). README-statusen var også utdatert flere ganger, sist rettet i PR #115.
 
@@ -124,7 +125,7 @@ I tillegg, utenfor det dokumentet:
 ### 4.1 Fordeler med KI-assistanse
 
 **Effektivitet og produktivitet:**
-- Belegg: 477 commits, 119 PR-er og en publisert app med 24 turer, konto, nivåregler, KI-begrunnelse, bekledningstips og 1186 tester på tre måneder, utviklet av én person. 94 commits og 14 stories ble merget 27.11.
+- Belegg: 575 commits, 150 PR-er og en publisert app med 24 turer, konto, nivåregler, KI-begrunnelse, bekledningstips og 1207 tester på tre måneder, utviklet av én person. 94 commits og 14 stories ble merget 27.11.
 - Jeg var veldig usikker på selve byggingen av stories i forkant. Jeg ble først litt bekymret for kapasitet og for hvor lang tid det kom til å ta. Da jeg først kom i gang, gikk det overraskende raskt, og det var veldig positivt. Det ga også rom til å gjøre mindre endringer i design og uttrykk, slik at helhetsinntrykket ble bedre.
 - Belegg for det siste: egne designendringer sent i løpet, blant annet toppmeny i grønt og komprimert Søk (PR #120, L929) og ny høydeprofil-illustrasjon (PR #122, L928).
 
@@ -135,8 +136,8 @@ I tillegg, utenfor det dokumentet:
 - Et konkret eksempel er Story 1.8 (L978, PR #31). I party-runden om de åpne spørsmålene i spec-en oppdaget Mary at den svarte og den røde turen (580 og 575 minutter) aldri kunne foreslås med maks varighet på 8 timer. Jeg valgte da 12 timer (valg 4B), og det endret PRD-en fra «1–8 t» til «1–12 t», valglista for Varighet i EXPERIENCE.md og epics.md. Jeg valgte også at Ola alltid får en tur når det finnes en, og at meldingen skal si «passer søket ditt». Etter at saken var diskutert i party mode ble jeg i større grad klar over problematikken. Jeg tenkte at en grense med god margin ville hindre liknende problemer senere hvis det kom flere lengre turer. Tanken var å spare meg for ekstraarbeid, i stedet for å sette den nye grensen akkurat på den lengste turen.
 
 **Kvalitet på koden:**
-- Belegg: tre review-lag på hver story, 1186 tester, `ruff`, og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
-- `[DIN REFLEKSJON: hva ville du ellers ikke ha fanget?]`
+- Belegg: tre review-lag på hver story, 1207 tester, `ruff`, og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
+- Jeg tror ikke jeg ville oppdaget feil hvis de ikke hadde blitt synliggjort av testing, KI eller review.
 
 ### 4.2 Begrensninger og ulemper
 
@@ -225,7 +226,7 @@ Jeg kan dessverre ikke svare på om KI-skrevet kode eller min egen kode er enkle
 
 ### 6.2 Standarder og beste praksis
 
-Belegg: KI-forslag som ikke fulgte beste praksis: validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst, og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene `[MANGLER KILDE]`.
+Belegg: KI-forslag som ikke fulgte beste praksis: validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst, og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene.
 Jeg har hatt et ønske om å verifisere selv der det har vært større prosesser, der det har handlet om personopplysninger, eller der det har handlet om flyten i applikasjonen.
 
 ### 6.3 Fremtidig utvikling
@@ -253,6 +254,8 @@ Jeg ville kanskje også utsatt brukertesten til de siste endringene var gjennomf
 
 Jeg ville også brukt mer tid på pensum for å forstå prosessene og hva de ulike stegene betyr for sluttproduktet.
 
+Jeg brukte heller ikke de valgfrie retrospektivene i BMAD. Jeg tror det ville hjulpet meg å fange utdatert status og hopning av åpne punkter tidligere.
+
 ### 7.3 Anbefalinger
 
 Til nye studenter vil jeg si at det er lurt å starte tidlig og ha en tydelig plan. Det er også viktig å sette seg inn i rammene og prosessene, slik at det blir lettere å gjøre tilpasninger og følge opp KI underveis. Jeg vil også anbefale å bruke party mode mer, fordi det gir en god forståelse for prosessen og for ulike sider av utfordringene og beslutningene som skal tas.
@@ -260,7 +263,15 @@ Til nye studenter vil jeg si at det er lurt å starte tidlig og ha en tydelig pl
 ### 7.4 Personlig refleksjon (individuelt)
 
 **Hannah Eriksen:**
-`[DIN REFLEKSJON: personlig refleksjon over egen læring og utvikling. Skrives av deg alene.]`
+Gjennom arbeidet med dette prosjektet har jeg måttet tilegne meg mye ny kunnskap. Det hele startet med å sette opp egen PC for oppgaven. Bare det å få lastet ned alt og forstå hvordan jeg skulle bruke systemene og KI var utfordrende. Det skal sies at når dette var gjort, opplevde jeg mestring. Spesielt når jeg merget for første gang på GitHub. Sett tilbake i tid, synes jeg fortsatt det er litt artig at dette var en såpass stor utfordring. Samtidig er det ikke unaturlig, når jeg ikke er spesielt dyktig når det kommer til oppsett av datamaskiner og programvarer.
+
+Når jeg skulle velge hva slags applikasjon jeg ønsket å bygge, tenkte jeg at det må være noe jeg synes er artig i tillegg til at det kan ha en praktisk funksjon. Ettersom jeg er glad i tur og friluftsliv, tenkte jeg at en litt smartere tur-app kunne være min løsning. Jeg skulle ønske at jeg var tydeligere på hva jeg ønsket og hadde mer innsikt i prosessene fra start. Det hadde nok gjort det lettere å styre prosjektet i en rettere linje.
+
+Jeg tror faktisk ikke jeg følte at dette «funker faktisk» før mye av arkitekturen og byggingen var på plass. Når nettsiden fungerte og det var mulig å trykke seg rundt, kjente jeg på en stor mestring. Det gjorde det også mulig å gjøre endringer på designet og enkelte deler av oppsettet. Jeg skulle ønske at jeg opplevde dette tidligere slik at applikasjonen kunne blitt enda bedre. Uavhengig av dette er jeg svært fornøyd med at jeg opplevde denne mestringen og klarte å gjøre tilpasninger som gjorde produktet bedre, i mine øyne.
+
+Når det kommer til bruken av KI hadde jeg store forventinger og håper veldig på at den skulle fikse det meste. Dette har vist seg å stemme ganske godt, så lenge den følges opp og får tydeligere føringer. Jeg har derfor lært mye om KI sine kapasiteter og hva jeg kan bruke det til.
+
+For tiden ønsker jeg å lære mer om hvordan KI kan brukes til å lage andre type verktøy og applikasjoner. Jeg ser absolutt nytten av å kunne lage og programmere egne verktøy som kan løse spesifikke utfordringer på egen arbeidsplass.
 
 ---
 
@@ -268,16 +279,46 @@ Til nye studenter vil jeg si at det er lurt å starte tidlig og ha en tydelig pl
 
 - GitHub: <https://github.com/IBE160-2026/G81-eriksen>
 - Publisert app: <https://your-next-adventure.vercel.app>
-- Sesjonslogger: `.logs/hannah-eriksen/` (71 filer, nummerert nedover fra 999 = 27.10.2026), åpne punkter i `issues.md`
+- Sesjonslogger: `.logs/hannah-eriksen/` (79 filer, nummerert nedover fra 999 = 27.10.2026), åpne punkter i `issues.md`
 - KI-styring med ti eksempler: `docs/ki-styring.md`
 - Spec og review-logger: `_bmad-output/implementation-artifacts/spec-*.md`
 - Planlegging: `_bmad-output/planning-artifacts/` (research, PRD, UX, arkitektur, epics)
 - Testresultater: `docs/brukertest-resultat.md`, `docs/uu-og-mobil-resultat.md`, `docs/nettlesermatrise.md`, `docs/rent-miljo-test.md`
 - Skjermbilder: `docs/skjermbilder/`
-- Promptlogg: KI-prompter i appen i `tjenester/ki/prompt.py` og `tjenester/ki/prompt_tolking.py`. `[MANGLER KILDE: ordrette prompter fra utviklingsøktene finnes ikke, bare sammendrag i sesjonsloggene.]`
+- Promptlogg: KI-prompter i appen i `tjenester/ki/prompt.py` og `tjenester/ki/prompt_tolking.py`. Mine egne prompter til Claude Code er hentet ordrett fra de lagrede øktene på maskinen min (622 meldinger fra 5. november til 8. desember 2026, i 34 økter). Åtte utvalgte prompter står under. Øktene fra september og oktober (product brief og tidlig planlegging) er ikke bevart, så det finnes bare sammendrag av dem i sesjonsloggene.
+
+### Utvalgte prompter (ordrett)
+
+**1. PRD, 5. november 2026.** Jeg avgjør en prioriteringsregel for kjernelogikken:
+> 1: nivåtaket er en hard grense, ved likt treff vinner den som utnytter tiden best (best måloppnåelse). 2: enig. 3: legg til påslag for nybegynnere. Rette direkte: enig.
+
+**2. UX, 6. november 2026.** Min egen visuelle visjon:
+> 1: bruk alle kildene som listet opp, men ikke project brief engelsk. Jeg synes UT.no har en ganske fin og ryddig layout. Jeg ser for meg en forenkling av dette, uten å kopiere dem. 2: i første omgang på nettsiden fungere på PC. Jeg ønsker at det skal være en "rolig" nettside, med ikke for skjærende farger. Fargene skal være duse, gjerne i samme farger som en fin solnedgang på vinteren. Det vil si blått, rosa, oransj (duse farger) i tillegg til grønt fra skogen. 3: veiledet vei
+
+**3. Arkitektur, 7. november 2026.** Et krav om hva brukeren skal se når ingenting passer:
+> 10: hvis jeg ikke har valgt turer i ønsket kommune, hva skjer da? Jeg ønsker at det da kommer en melding om at dette ikke er tilgjengelig
+
+**4. Utvikling og testing, 27. november 2026.** Min egen feilrapport etter å ha testet i nettleseren:
+> når jeg åpner et turforslag får jeg ikke opp link til UT.no. i tillegg henger scrolle-funksjonen slik at teksten under kartet forsvinner under kartet.
+
+**5. Avgjørelse, 30. november 2026.** Et kvalitetskrav som bandt resten av arbeidet:
+> godkjenn og fortsett, MEN da MÅ de neste turene stemme overens med turer hos UT.NO
+
+**6. Utvikling, 30. november 2026.** Min idé om en illustrasjon over Oslo-marka, og presiseringen i neste melding:
+> vil det være mye jobb å ha en ilustrasjon over oslo marka og markert startpunktene som man kan velge for turer? Det vil si et bilde/illustrasjon på høyre siden av søkemotoren
+
+> 1 men ikke med turene da det skal bli flere. Vi bruker kun startpunktene og markerer disse
+
+**7. Avgjørelse, 2. desember 2026.** Begrunnelsen for grensen på 12 timer etter party mode (Story 1.8, se 4.1):
+> Kommentar til 1.8: Etter at saken ble diskutert i party mode ble jeg i større grad klar over problematikken. Jeg tenkte også at ved å sette en grense som gir god margin ville vi unngå liknende problemer senere hvis det skulle legges inn flere lengre turer. Tanken var da at jeg ville spare meg for ekstraarbeid ved å sette ny grense akkurat på den lengste turen
+
+**8. Sluttspurt, 3. desember 2026.** En arbeidsregel for hva KI kan gjøre uten å spørre. Den innebar at spec-status kan settes til «done» uten spørsmål når det er bevist at pull requesten (PR) er merget:
+> godkjent, del C kan gjøres uten godkjenning så lenge det er bevist at PR er merget
+
+Skrivefeil står som i originalen.
 
 ---
 
-**Ordantall:** [fylles ut til slutt]
+**Ordantall:** ca. 5220 (ca. 5810 med vedlegg)
 
 **Forventet lengde:** 3000-5000 ord (avhengig av gruppestørrelse og prosjektets kompleksitet)
