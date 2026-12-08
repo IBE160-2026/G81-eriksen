@@ -198,6 +198,8 @@ Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg i
 
 **Utsikter fremover:** Jeg tror KI er kommet for å bli, og at den vil bli mer synlig på alle arbeidsplasser og i flere funksjoner enn i dag. Innenfor logistikk, for eksempel, tror jeg mer kan bli automatisert og styrt av KI-agenter. Likevel mener jeg at menneskelig oppfølging og styring er nøkkelen til effektiv og god utnyttelse av ressursen.
 
+**Hva det betyr for min karriere:** Derfor tror jeg også at det vi har lært i dette faget vil være svært nyttig i videre karriere. Siden KI mest sannsynlig blir mer fremtredende i tiden som kommer, er det nyttig å kjenne til hva KI kan gjøre, og hvordan vi kan bruke KI til for eksempel å bygge verktøy som kan brukes på arbeidsplassen.
+
 ### 5.5 Datasikkerhet og personvern
 
 Belegg:
