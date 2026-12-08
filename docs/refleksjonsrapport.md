@@ -192,7 +192,11 @@ Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg i
 
 ### 5.4 Arbeidsmarkedet
 
-`[DIN REFLEKSJON: hvordan tror du KI påvirker IT-jobber, hvilke roller blir viktigere, og hva betyr det for din karriere?]`
+**Hvordan KI påvirker IT-jobber:** Jeg tror KI kan gjøre IT-jobber mer automatisert, og at det potensielt kan føre til mindre arbeid. Samtidig har jeg selv sett hvor viktig det er at en person godkjenner prosessene og styrer arbeidet. På sikt kan det hende at dette behovet minsker, fordi KI utvikler seg og kan bli bedre. Jeg tror de rendyrkede programmeringsjobbene endres noe, fordi arbeidet i større grad blir å lede KI og bruke KI til å utføre arbeidsoppgavene.
+
+**Roller og ferdigheter som blir viktigere:** I forlengelse av dette tror jeg ledelse av KI blir viktigere, sammen med evnen til å forstå hvordan KI kan brukes for å utnytte prosessene best mulig. Det kan bidra til mer effektivitet og mer komplekse prosesser.
+
+**Utsikter fremover:** Jeg tror KI er kommet for å bli, og at den vil bli mer synlig på alle arbeidsplasser og i flere funksjoner enn i dag. Innenfor logistikk, for eksempel, tror jeg mer kan bli automatisert og styrt av KI-agenter. Likevel mener jeg at menneskelig oppfølging og styring er nøkkelen til effektiv og god utnyttelse av ressursen.
 
 ### 5.5 Datasikkerhet og personvern
 
