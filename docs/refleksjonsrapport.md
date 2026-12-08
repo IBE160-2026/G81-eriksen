@@ -182,7 +182,11 @@ Jeg mener at KI-bruk absolutt bør være tydelig kommunisert. Det har betydning 
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-`[DIN REFLEKSJON: hvilke ferdigheter risikerer man å ikke utvikle, og hvordan balanserte du effektivitet og læring?]`
+**Ferdigheter jeg ikke fikk utviklet:** Jeg fikk ikke utviklet forståelse for hele oppbyggingen og de ulike systemene og programmene som brukes når man bygger en applikasjon. Jeg har fått en god forståelse for hva som skal være med, men ikke nødvendigvis for hvordan det fungerer. KI kom med forslag og leste stegene, og det gjorde det mulig å få alt på plass i henhold til planen, men det gjorde også at jeg ikke selv måtte forstå hvordan delene henger sammen. Dette samsvarer med det jeg skrev i 4.2 om at jeg kunne forklare brukerflyten, men svært lite om koden bak.
+
+**Ferdigheter jeg utviklet:** Jeg har lært mye om hvor viktig det er å være tydelig fra start og ha en klar plan for hva jeg vil bygge. Å være presis og tydelig har jeg sett er avgjørende for å unngå mye frem og tilbake og store endringer underveis som tar mye tid. Jeg har også lært at jeg må fortelle KI nøyaktig hva jeg vil ha, og at det hjelper å skrive enkelt, uten for mye kontekst.
+
+**Effektivitet og læring:** Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg inn i pensum. Jeg har i stor grad sett videoer og bare tidvis sett i læreboken, og det har nok ikke vært tilstrekkelig for å oppnå full måloppnåelse når det gjelder læring. Samtidig er jeg veldig fornøyd med det jeg leverer, gitt forutsetningene mine. Jeg kunne ingenting om programmering fra før, og jeg hadde heller ikke brukt særlig mye KI. Læringskurven har derfor vært svært bratt, men jeg sitter igjen med en mye større forståelse for hva KI faktisk kan brukes til.
 
 ### 5.4 Arbeidsmarkedet
 
