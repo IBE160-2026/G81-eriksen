@@ -7,7 +7,7 @@
 **Gruppenavn:** G81
 
 **Gruppemedlemmer:**
-- Hannah Eriksen - [DIN INFO: student-ID/e-post]
+- Hannah Eriksen - student-ID 231222, haeri5883@himolde.no
 
 (Bård Pettersen står med 6 commits i git, men er faglærer og ikke gruppemedlem: han la inn oppsettet av repoet, sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.)
 
