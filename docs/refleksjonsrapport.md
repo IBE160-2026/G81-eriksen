@@ -182,21 +182,37 @@ Jeg mener at KI-bruk absolutt bør være tydelig kommunisert. Det har betydning 
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-`[DIN REFLEKSJON: hvilke ferdigheter risikerer man å ikke utvikle, og hvordan balanserte du effektivitet og læring?]`
+**Ferdigheter jeg ikke fikk utviklet:** Jeg fikk ikke utviklet forståelse for hele oppbyggingen og de ulike systemene og programmene som brukes når man bygger en applikasjon. Jeg har fått en god forståelse for hva som skal være med, men ikke nødvendigvis for hvordan det fungerer. KI kom med forslag og leste stegene, og det gjorde det mulig å få alt på plass i henhold til planen, men det gjorde også at jeg ikke selv måtte forstå hvordan delene henger sammen. Dette samsvarer med det jeg skrev i 4.2 om at jeg kunne forklare brukerflyten, men svært lite om koden bak.
+
+**Ferdigheter jeg utviklet:** Jeg har lært mye om hvor viktig det er å være tydelig fra start og ha en klar plan for hva jeg vil bygge. Å være presis og tydelig har jeg sett er avgjørende for å unngå mye frem og tilbake og store endringer underveis som tar mye tid. Jeg har også lært at jeg må fortelle KI nøyaktig hva jeg vil ha, og at det hjelper å skrive enkelt, uten for mye kontekst.
+
+**Effektivitet og læring:** Jeg brukte videoene og gjennomgangene til faglærer for å lære hvordan det skulle gjøres. Parallelt satt jeg i VS Code og programmerte, og mens jeg så neste steg i videoen, kunne KI jobbe videre. Det sparte meg tid. Jeg synes også at party mode fungerte godt for å få mer informasjon om beslutningene og vurderingene uten å måtte bruke mye tid på å lese meg opp eller sette meg inn i alt selv.
+
+Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg inn i pensum. Jeg har i stor grad sett videoer og bare tidvis sett i læreboken, og det har nok ikke vært tilstrekkelig for å oppnå full måloppnåelse når det gjelder læring. Samtidig er jeg veldig fornøyd med det jeg leverer, gitt forutsetningene mine. Jeg kunne ingenting om programmering fra før, og jeg hadde heller ikke brukt særlig mye KI. Læringskurven har derfor vært svært bratt, men jeg sitter igjen med en mye større forståelse for hva KI faktisk kan brukes til.
 
 ### 5.4 Arbeidsmarkedet
 
-`[DIN REFLEKSJON: hvordan tror du KI påvirker IT-jobber, hvilke roller blir viktigere, og hva betyr det for din karriere?]`
+**Hvordan KI påvirker IT-jobber:** Jeg tror KI kan gjøre IT-jobber mer automatisert, og at det potensielt kan føre til mindre arbeid. Samtidig har jeg selv sett hvor viktig det er at en person godkjenner prosessene og styrer arbeidet. På sikt kan det hende at dette behovet minsker, fordi KI utvikler seg og kan bli bedre. Jeg tror de rendyrkede programmeringsjobbene endres noe, fordi arbeidet i større grad blir å lede KI og bruke KI til å utføre arbeidsoppgavene.
+
+**Roller og ferdigheter som blir viktigere:** I forlengelse av dette tror jeg ledelse av KI blir viktigere, sammen med evnen til å forstå hvordan KI kan brukes for å utnytte prosessene best mulig. Det kan bidra til mer effektivitet og mer komplekse prosesser.
+
+**Utsikter fremover:** Jeg tror KI er kommet for å bli, og at den vil bli mer synlig på alle arbeidsplasser og i flere funksjoner enn i dag. Innenfor logistikk, for eksempel, tror jeg mer kan bli automatisert og styrt av KI-agenter. Likevel mener jeg at menneskelig oppfølging og styring er nøkkelen til effektiv og god utnyttelse av ressursen.
+
+**Hva det betyr for min karriere:** Derfor tror jeg også at det vi har lært i dette faget vil være svært nyttig i videre karriere. Siden KI mest sannsynlig blir mer fremtredende i tiden som kommer, er det nyttig å kjenne til hva KI kan gjøre, og hvordan vi kan bruke KI til for eksempel å bygge verktøy som kan brukes på arbeidsplassen.
 
 ### 5.5 Datasikkerhet og personvern
 
 Belegg:
 - **Delt med KI i utviklingen:** kode, spec, logger og offentlige turdata. Personopplysninger i repoet er bare navn og e-post i git og loggene.
-- **Hemmeligheter:** `.env`, `.env.*` og `.vercel/` er ignorert, og `git ls-files` viser bare `.env.example`. En kontroll av hele historikken 29.11 fant ingen nøkler, `.env` eller databasefiler (`docs/historikk-og-sporbarhet.md`). API-nøkkelen ligger bare i `.env` og i Vercel Production og skrives aldri i chat. `[MANGLER KILDE: om KI-agentene har lest `.env` under øktene kan ikke avgjøres fra repoet.]`
+- **Hemmeligheter:** `.env`, `.env.*` og `.vercel/` er ignorert, og `git ls-files` viser bare `.env.example`. En kontroll av hele historikken 29.11 fant ingen nøkler, `.env` eller databasefiler (`docs/historikk-og-sporbarhet.md`). API-nøkkelen ligger bare i `.env` og i Vercel Production og skrives aldri i chat. Om KI-agentene har lest `.env` under øktene kan ikke avgjøres fra repoet. Jeg har bedt KI verifisere at nøkkelen ligger på riktig plass, og KI svarte at filen ikke er lest eller logget. Jeg har stolt på det svaret, men det er KI sitt eget utsagn, og jeg kan ikke kontrollere det selv.
 - **Delt med KI i appen:** bare søket, turen og et renset fritekstønske, aldri e-post eller bruker-ID. Forkastede svar logges uten personopplysninger, og loggen slettes etter 30 dager.
-- **Kjente risikoer:** fritekstfeltet advarer ikke mot personopplysninger (utsatt til produkteier), og testbrukeren i produksjon har et offentlig passord (følger kravet om en testbruker for sensor).
+- **Kjente risikoer:** fritekstfeltet advarer ikke mot personopplysninger. Dette ble utsatt som en avgrenset oppgave uten at jeg vurderte risikoen. Testbrukeren i produksjon har et offentlig passord (følger kravet om en testbruker for sensor).
 
-`[DIN REFLEKSJON: hvordan bør man tenke på sikkerhet når man bruker KI-verktøy med tilgang til koden din?]`
+**Hvordan man bør tenke på sikkerhet:** Jeg tror det meste handler om bevissthet, at man vet at det kan være en utfordring. Med min kompetanse vet jeg ikke hvordan det skulle vært unngått, så jeg har vært nødt til å stole på at KI bare gjør det jeg ber den om.
+
+**Hva jeg gjorde selv:** Da nøkkelen skulle legges inn, måtte jeg stole blindt på KI. Jeg valgte derfor å legge den inn selv, og den ble aldri skrevet i chat. For brukerne var det viktig for meg å være åpen om bruken av KI og at personopplysninger ikke lagres lenger enn nødvendig. Jeg ville også ha på plass en løsning slik at brukeren selv kan slette kontoen og opplysningene sine. Fritekstfeltet uten advarsel mot personopplysninger hadde jeg ikke tenkt på.
+
+**Neste gang:** Nå som jeg kjenner til flere av disse utfordringene, ville jeg vært mer fremme og prøvd å sikre bedre rutiner fra starten.
 
 ---
 
