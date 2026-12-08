@@ -1,7 +1,5 @@
 # Refleksjonsrapport - Programmering med KI
 
-> **Utkast 2026-12-01.** Faktadelene (1, 2, 3 og 8) er skrevet fra loggene, git og repoet, og hver faktaopplysning har en kilde i parentes (L### er sesjonsloggen `.logs/hannah-eriksen/###-*.md`, PR er pull request i GitHub). Vurderingene i 4, 5, 6 og 7 er studentens egne. Der står belegg og eksempler, og `[DIN REFLEKSJON: …]` viser hvor din egen mening skal inn. `[MANGLER KILDE: …]` viser opplysninger repoet ikke kan svare på. Fjern dette notatet før innlevering.
-
 ## 1. Gruppeinformasjon
 
 **Gruppenavn:** G81
@@ -136,7 +134,7 @@ I tillegg, utenfor det dokumentet:
 
 **Kvalitet på koden:**
 - Belegg: tre review-lag på hver story, 1186 tester, `ruff`, og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
-- `[DIN REFLEKSJON: hva ville du ellers ikke ha fanget?]`
+- Jeg tror ikke jeg ville oppdaget feil hvis de ikke hadde blitt synliggjort av testing, KI eller review.
 
 ### 4.2 Begrensninger og ulemper
 
