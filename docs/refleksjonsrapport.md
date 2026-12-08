@@ -280,7 +280,37 @@ For tiden ønsker jeg å lære mer om hvordan KI kan brukes til å lage andre ty
 - Planlegging: `_bmad-output/planning-artifacts/` (research, PRD, UX, arkitektur, epics)
 - Testresultater: `docs/brukertest-resultat.md`, `docs/uu-og-mobil-resultat.md`, `docs/nettlesermatrise.md`, `docs/rent-miljo-test.md`
 - Skjermbilder: `docs/skjermbilder/`
-- Promptlogg: KI-prompter i appen i `tjenester/ki/prompt.py` og `tjenester/ki/prompt_tolking.py`. `[MANGLER KILDE: ordrette prompter fra utviklingsøktene finnes ikke, bare sammendrag i sesjonsloggene.]`
+- Promptlogg: KI-prompter i appen i `tjenester/ki/prompt.py` og `tjenester/ki/prompt_tolking.py`. Mine egne prompter til Claude Code er hentet ordrett fra de lagrede øktene på maskinen min (622 meldinger fra 5. november til 8. desember 2026, i 34 økter). Åtte utvalgte prompter står under. Øktene fra september og oktober (product brief og tidlig planlegging) er ikke bevart, så det finnes bare sammendrag av dem i sesjonsloggene.
+
+### Utvalgte prompter (ordrett)
+
+**1. PRD, 5. november 2026.** Jeg avgjør en prioriteringsregel for kjernelogikken:
+> 1: nivåtaket er en hard grense, ved likt treff vinner den som utnytter tiden best (best måloppnåelse). 2: enig. 3: legg til påslag for nybegynnere. Rette direkte: enig.
+
+**2. UX, 6. november 2026.** Min egen visuelle visjon:
+> 1: bruk alle kildene som listet opp, men ikke project brief engelsk. Jeg synes UT.no har en ganske fin og ryddig layout. Jeg ser for meg en forenkling av dette, uten å kopiere dem. 2: i første omgang på nettsiden fungere på PC. Jeg ønsker at det skal være en "rolig" nettside, med ikke for skjærende farger. Fargene skal være duse, gjerne i samme farger som en fin solnedgang på vinteren. Det vil si blått, rosa, oransj (duse farger) i tillegg til grønt fra skogen. 3: veiledet vei
+
+**3. Arkitektur, 7. november 2026.** Et krav om hva brukeren skal se når ingenting passer:
+> 10: hvis jeg ikke har valgt turer i ønsket kommune, hva skjer da? Jeg ønsker at det da kommer en melding om at dette ikke er tilgjengelig
+
+**4. Utvikling og testing, 27. november 2026.** Min egen feilrapport etter å ha testet i nettleseren:
+> når jeg åpner et turforslag får jeg ikke opp link til UT.no. i tillegg henger scrolle-funksjonen slik at teksten under kartet forsvinner under kartet.
+
+**5. Avgjørelse, 30. november 2026.** Et kvalitetskrav som bandt resten av arbeidet:
+> godkjenn og fortsett, MEN da MÅ de neste turene stemme overens med turer hos UT.NO
+
+**6. Utvikling, 30. november 2026.** Min idé om en illustrasjon over Oslo-marka, og presiseringen i neste melding:
+> vil det være mye jobb å ha en ilustrasjon over oslo marka og markert startpunktene som man kan velge for turer? Det vil si et bilde/illustrasjon på høyre siden av søkemotoren
+
+> 1 men ikke med turene da det skal bli flere. Vi bruker kun startpunktene og markerer disse
+
+**7. Avgjørelse, 2. desember 2026.** Begrunnelsen for grensen på 12 timer etter party mode (Story 1.8, se 4.1):
+> Kommentar til 1.8: Etter at saken ble diskutert i party mode ble jeg i større grad klar over problematikken. Jeg tenkte også at ved å sette en grense som gir god margin ville vi unngå liknende problemer senere hvis det skulle legges inn flere lengre turer. Tanken var da at jeg ville spare meg for ekstraarbeid ved å sette ny grense akkurat på den lengste turen
+
+**8. Sluttspurt, 3. desember 2026.** En arbeidsregel for hva KI kan gjøre uten å spørre. Den innebar at spec-status kan settes til «done» uten spørsmål når det er bevist at pull requesten (PR) er merget:
+> godkjent, del C kan gjøres uten godkjenning så lenge det er bevist at PR er merget
+
+Skrivefeil står som i originalen.
 
 ---
 
