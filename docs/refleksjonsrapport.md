@@ -204,11 +204,15 @@ Hvis jeg skulle gjort noe annerledes, ville jeg brukt mer tid på å sette meg i
 
 Belegg:
 - **Delt med KI i utviklingen:** kode, spec, logger og offentlige turdata. Personopplysninger i repoet er bare navn og e-post i git og loggene.
-- **Hemmeligheter:** `.env`, `.env.*` og `.vercel/` er ignorert, og `git ls-files` viser bare `.env.example`. En kontroll av hele historikken 29.11 fant ingen nøkler, `.env` eller databasefiler (`docs/historikk-og-sporbarhet.md`). API-nøkkelen ligger bare i `.env` og i Vercel Production og skrives aldri i chat. `[MANGLER KILDE: om KI-agentene har lest `.env` under øktene kan ikke avgjøres fra repoet.]`
+- **Hemmeligheter:** `.env`, `.env.*` og `.vercel/` er ignorert, og `git ls-files` viser bare `.env.example`. En kontroll av hele historikken 29.11 fant ingen nøkler, `.env` eller databasefiler (`docs/historikk-og-sporbarhet.md`). API-nøkkelen ligger bare i `.env` og i Vercel Production og skrives aldri i chat. Om KI-agentene har lest `.env` under øktene kan ikke avgjøres fra repoet. Jeg har bedt KI verifisere at nøkkelen ligger på riktig plass, og KI svarte at filen ikke er lest eller logget. Jeg har stolt på det svaret, men det er KI sitt eget utsagn, og jeg kan ikke kontrollere det selv.
 - **Delt med KI i appen:** bare søket, turen og et renset fritekstønske, aldri e-post eller bruker-ID. Forkastede svar logges uten personopplysninger, og loggen slettes etter 30 dager.
 - **Kjente risikoer:** fritekstfeltet advarer ikke mot personopplysninger (utsatt til produkteier), og testbrukeren i produksjon har et offentlig passord (følger kravet om en testbruker for sensor).
 
-`[DIN REFLEKSJON: hvordan bør man tenke på sikkerhet når man bruker KI-verktøy med tilgang til koden din?]`
+**Hvordan man bør tenke på sikkerhet:** Jeg tror det meste handler om bevissthet, at man vet at det kan være en utfordring. Med min kompetanse vet jeg ikke hvordan det skulle vært unngått, så jeg har vært nødt til å stole på at KI bare gjør det jeg ber den om.
+
+**Hva jeg gjorde selv:** Da nøkkelen skulle legges inn, måtte jeg stole blindt på KI. Jeg valgte derfor å legge den inn selv, og den ble aldri skrevet i chat. For brukerne var det viktig for meg å være åpen om bruken av KI og at personopplysninger ikke lagres lenger enn nødvendig. Jeg ville også ha på plass en løsning slik at brukeren selv kan slette kontoen og opplysningene sine. Fritekstfeltet uten advarsel mot personopplysninger hadde jeg ikke tenkt på.
+
+**Neste gang:** Nå som jeg kjenner til flere av disse utfordringene, ville jeg vært mer fremme og prøvd å sikre bedre rutiner fra starten.
 
 ---
 
