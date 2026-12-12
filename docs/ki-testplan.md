@@ -17,7 +17,7 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 | # | Varighet | Turtype | Startpunkt | Merke (✦ Skrevet med KI / Begrunnelse fra mal) | Nevnte begrunnelsen varigheten? | Nevnte den turtypen? | Ser teksten naturlig ut? |
 |---|----------|---------|------------|-----------------------------------------------|--------------------------------|----------------------|--------------------------|
 | 1 | 1 time | ingen | ingen | ✦ Skrevet med KI | ja | ikke relevant | delvis: gjentar seg og «grønn nivå», se funn K1 og K2 |
-| 2 | 1,5 timer | Marka | ingen | | | | |
+| 2 | 1,5 timer | Marka | ingen | ✦ Skrevet med KI | ja | ja («om marka») | delvis: «valg på grønn» mangler et ord, «rolig» har ikke belegg, se K3 og K4 |
 | 3 | 2 timer | Utsikt | ingen | | | | |
 | 4 | 2,5 timer | ingen | velg ett | | | | |
 | 5 | 3 timer | Marka | ingen | | | | |
@@ -135,7 +135,11 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 |---|---|---|---|---|
 | K1 | 1 (1 time, ingen turtype, tur «Til Lutvann») | Teksten sier «grønn nivå». Riktig norsk er «grønt nivå» (nivå er intetkjønn). | Språk | `{nivå}` settes alltid inn i hankjønn (`nivaord(tur.turniva)` i `domene/ki_validering.py`, `"hankjonn"` som standard), men KI plasserer den foran ordet «nivå». Forslag: be KI skrive «{nivå} tur» (en grønn tur) i `tjenester/ki/prompt.py`, eller la validatoren avvise «{nivå} nivå». |
 | K2 | 1 | Teksten gjentar seg: «passer innenfor de 1 time du har satt av» og «Turen passer søket fordi den er kort nok til tidsrammen din» sier det samme to ganger. «de 1 time» er også stivt. | Gjentakelse og stil | Prompten kan be om kortere tekst uten gjentakelse, og et eksempel på en god begrunnelse kan hjelpe. Prompten kan justeres uten å endre kriteriene i `domene/ki_validering.py`. |
+| K3 | 2 (1,5 timer, Marka, tur «Langs Frognervassdraget») | «et rolig valg på grønn» mangler et ord («grønn tur» eller «grønt nivå»). Samme rotårsak som K1: `{nivå}` settes inn som «grønn» (hankjønn), og KI bruker den som om den kunne stå alene. | Språk | Se K1. Å be KI skrive «{nivå} tur» løser både K1 og K3. |
+| K4 | 2 | «et rolig valg» er en vurdering som ikke står i turdataene (bare nivå, lengde og tid er gitt). Den kan ikke kontrolleres. «søket ditt om marka» er også stivt. | Innhold og stil | Prompten kan si at begrunnelsen bare skal bruke det som er gitt (tid, lengde, nivå, turtype), uten egne vurderinger som «rolig». Vurderes mot hva som er et rimelig krav (FR-12). |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
 Funnene er ført underveis og vurderes samlet etter alle søkene.
+
+Hele begrunnelsen i søk 2 (✦ Skrevet med KI): «Turen passer søket ditt om marka med 1,5 timer avsatt. Den er 4,4 km lang og tar ca. 1 t 30 min å gå, og er et rolig valg på grønn.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
