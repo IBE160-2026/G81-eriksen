@@ -99,7 +99,7 @@ Fremgangsmåte og skjema: [iphone-test-howto.md](iphone-test-howto.md) og [iphon
 |---|---|
 | A: vanlig bruk i Safari | Ingen funn |
 | B: berøring og kart (to fingre, sidevelger) | Ingen funn |
-| C: tekststørrelse | iOS-innstillingen endrer ikke teksten på nettsiden (forventet for nettsider). Forstørring med aA og knip-zoom opptil 200 % ser bra ut. Liggende retning og mørkt utseende er ikke særskilt rapportert |
+| C: tekststørrelse | iOS-innstillingen endrer ikke teksten på nettsiden (forventet for nettsider). Forstørring med aA og knip-zoom opptil 200 % ser bra ut. Liggende retning og mørkt utseende: ingen funn |
 | D: VoiceOver på iOS | **Ikke gjennomført.** Skjermleser er derfor fortsatt ikke testet |
 
 Safari og VoiceOver på macOS er ikke testet (mangler utstyr).

@@ -16,7 +16,7 @@ Fremgangsmåte: [iphone-test-howto.md](iphone-test-howto.md). Testplan: [uu-og-m
 |---|---|---|
 | A: Vanlig bruk i Safari | Ingen funn | |
 | B: Berøring og kart | Ingen funn | |
-| C: Retning, tekststørrelse og mørk modus | Ingen funn i appen | iOS-innstillingen for tekststørrelse endrer ikke teksten på nettsiden. Det er normalt for nettsider i Safari (appen bruker px-størrelser og ikke «Dynamisk skrift»). Forstørring med **aA** i adressefeltet (opptil 200 %) og knip-zoom ser bra ut. Liggende retning og mørkt utseende er ikke særskilt rapportert |
+| C: Retning, tekststørrelse og mørk modus | Ingen funn i appen | iOS-innstillingen for tekststørrelse endrer ikke teksten på nettsiden. Det er normalt for nettsider i Safari (appen bruker px-størrelser og ikke «Dynamisk skrift»). Forstørring med **aA** i adressefeltet (opptil 200 %) og knip-zoom ser bra ut. Liggende retning og mørkt utseende: ingen funn |
 | D: VoiceOver | **Ikke gjennomført ennå** | Tas senere |
 
 ## Funn
