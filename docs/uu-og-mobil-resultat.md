@@ -103,3 +103,21 @@ Fremgangsmåte og skjema: [iphone-test-howto.md](iphone-test-howto.md) og [iphon
 | D: VoiceOver på iOS | Ingen funn. Ingen avvikende opplesing er notert |
 
 Safari og VoiceOver på macOS er ikke testet (mangler utstyr).
+
+## 8. Siste axe-runde (2026-12-12)
+
+Kjørt mot den publiserte siden etter at all kode og alle tekster var merget (main på `a86ef5d`, deretter bare dokumentasjon). Verktøy: axe-core 4.10.2 (tagger wcag2a, wcag2aa, wcag21a, wcag21aa) i Chrome via Playwright, med CSP slått av i testnettleseren (`bypassCSP`), så axe kunne legges inn. Ingenting ble endret på serveren. Testskriptet ligger utenfor repoet.
+
+| Oppsett | Skjermer og tilstander | Brudd |
+|---|---|---|
+| Lys modus, 1280 px | Søk (første visning og med feil), Turforslag, Søk med 1 t og topptur, Logg inn (vanlig og med feil), Lag konto, Historikk (testbruker), Konto, 404 | 0 |
+| Lys modus, 360 px | Samme | 0 |
+| Mørk modus, 1280 px | Samme | 0 |
+
+Totalt 30 kombinasjoner, 0 brudd. Fargekontrast står som «incomplete» på Søk ved 1280 px (11 elementer, kartet og tekst over kartflaten) og ved 360 px (1 element). axe kan ikke avgjøre kontrasten mot bakgrunnsbilder, og det er den samme merknaden som i seksjon 4.
+
+**Ikke dekket i denne runden:**
+- **Sidevelgeren i Historikk.** Testbrukeren har bare 5 registreringer, så det finnes ingen side 2. Sidevelgeren trenger mer enn 20 registreringer, og jeg la ikke inn data på produksjon.
+- **Mørk modus ved 360 px** og **tilstandspanelet «ingen treff»**. Søket med 1 t og topptur ga et vanlig forslag på de publiserte dataene, så panelet kom ikke opp.
+- **Skjermleser, tastatur og kartets prikker:** Det dekker ikke axe (se seksjon 7 for VoiceOver på iPhone).
+
