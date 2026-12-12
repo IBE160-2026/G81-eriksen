@@ -22,7 +22,8 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 | 3b | 2,5 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («2,5 timer») | ja («er en utsiktstur») | nei: «og grønn» uten ord, «passer» to ganger, se K6 og K7. K8 lukket (ingen feil) |
 | 4 | 2,5 timer | ingen | Vettakollen stasjon | ✦ Skrevet med KI | ja («de 2,5 timer») | ikke relevant | ja, men «vanskelighetsgrad» er ikke appens ord, se K9 |
 | 5 | 3 timer | Marka | ingen | ✦ Skrevet med KI | ja («3 timer») | ja («er en markatur») | nei: «ca. ca.» og «grønn nivå», se K10 og K11 |
-| 6 | 3 timer | Utsikt | velg ett | | | | |
+| 6 | 3 timer | Utsikt | Gjettum | – (ingen tur, ingen KI-kall) | – | – | Panelet med tre endringsforslag vist. Riktig (K12) |
+| 6b | 3 timer | Utsikt | Vettakollen stasjon | | | | (erstatter rad 6) |
 | 7 | 4 timer | ingen | ingen | | | | |
 | 8 | 5 timer | Marka | ingen | | | | |
 | 9 | 6 timer | Utsikt | ingen | | | | |
@@ -145,6 +146,7 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K9 | 4 (2,5 timer, ingen turtype, Vettakollen stasjon) | Teksten sier «grønn vanskelighetsgrad». Appen kaller det nivå (grønt, blått, rødt, svart) og bruker «vanskelighet» om det brukeren selv opplever på en registrert tur. Ordbruken er ikke konsekvent. Positivt: KI gjentok ikke «grønn» uten ord (K1, K3, K6) denne gangen, og teksten har ingen gjentakelse. | Språk og terminologi | Prompten kan si at nivået alltid heter «nivå» (for eksempel «{nivå} tur»), og ikke «vanskelighetsgrad». |
 | K10 | 5 (3 timer, Marka, tur «Vestmarksetra–Skaugumsåsen») | Teksten sier «varer ca. ca. 2 t 50 min». `{tid}` settes inn som «ca. 2 t 50 min» (`formater_tid` i `domene/tekst.py:85–92` har «ca.» med), og KI skrev «ca. {tid}». | **Feil** (synlig for bruker) | Prompten (`tjenester/ki/prompt.py`) bør si at `{tid}` allerede har «ca.» foran. Alternativt kan innsettingen i `ki_validering.py` fjerne et «ca.» rett foran plassholderen. Bør rettes. |
 | K11 | 5 | «grønn nivå» igjen (fjerde forekomst i fem tekster: K1, K3, K6, K11). Den har også «6,7 km lengde», som er stivt. | Språk | Se K1. |
+| K12 | 6 (3 timer, Utsikt, Gjettum) | Søket ga «Jeg fant ingen tur som passer søket ditt» med forslagene «Prøv 3,5 timer», «Prøv fra Vettakollen stasjon» og «Prøv marka (1 t 40 min)». Riktig: Gjettum har bare «Kolsåstoppen fra Gjettum» (utsikt, 195 min) og «Dælivann rundt fra Gjettum» (marka, 100 min). Alle tre forslagene stemmer med dataene (210 min, utsiktsturer fra Vettakollen stasjon, 100 min). | Testplan (bekreftelse) | Ikke en feil. Planen bør bruke Vettakollen stasjon for Utsikt med startpunkt. Rad 6b erstatter rad 6. |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
