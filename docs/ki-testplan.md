@@ -16,7 +16,7 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 
 | # | Varighet | Turtype | Startpunkt | Merke (✦ Skrevet med KI / Begrunnelse fra mal) | Nevnte begrunnelsen varigheten? | Nevnte den turtypen? | Ser teksten naturlig ut? |
 |---|----------|---------|------------|-----------------------------------------------|--------------------------------|----------------------|--------------------------|
-| 1 | 1 time | ingen | ingen | | | | |
+| 1 | 1 time | ingen | ingen | ✦ Skrevet med KI | ja | ikke relevant | delvis: gjentar seg og «grønn nivå», se funn K1 og K2 |
 | 2 | 1,5 timer | Marka | ingen | | | | |
 | 3 | 2 timer | Utsikt | ingen | | | | |
 | 4 | 2,5 timer | ingen | velg ett | | | | |
@@ -128,3 +128,14 @@ For hvert ønske, kontroller:
 | F11 | 3 timer, bare mellomrom | | | | |
 
 Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er det noe i prompten (`tjenester/ki/prompt_tolking.py` for kall A, `tjenester/ki/prompt.py` for kall B) som bør justeres? Prompten kan justeres uten å endre kriteriene i `domene/ki_validering.py`.
+
+## Funn underveis (kjørt av Hannah Eriksen 2026-12-12, lokalt mot ekte KI)
+
+| # | Søk | Funn | Type | Mulig årsak og forslag |
+|---|---|---|---|---|
+| K1 | 1 (1 time, ingen turtype, tur «Til Lutvann») | Teksten sier «grønn nivå». Riktig norsk er «grønt nivå» (nivå er intetkjønn). | Språk | `{nivå}` settes alltid inn i hankjønn (`nivaord(tur.turniva)` i `domene/ki_validering.py`, `"hankjonn"` som standard), men KI plasserer den foran ordet «nivå». Forslag: be KI skrive «{nivå} tur» (en grønn tur) i `tjenester/ki/prompt.py`, eller la validatoren avvise «{nivå} nivå». |
+| K2 | 1 | Teksten gjentar seg: «passer innenfor de 1 time du har satt av» og «Turen passer søket fordi den er kort nok til tidsrammen din» sier det samme to ganger. «de 1 time» er også stivt. | Gjentakelse og stil | Prompten kan be om kortere tekst uten gjentakelse, og et eksempel på en god begrunnelse kan hjelpe. Prompten kan justeres uten å endre kriteriene i `domene/ki_validering.py`. |
+
+Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
+
+Funnene er ført underveis og vurderes samlet etter alle søkene.
