@@ -34,7 +34,7 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 
 ### Hva som ikke er gjort (gjenstår i 6.8 del 4)
 
-- **Safari (macOS og iOS) og Chrome på Android** er ikke testet. Safari og mobil krever ekte utstyr. Må gjøres av Hannah eller en annen, med de samme 9 stegene. Gjør steg 7 før andre innloggede søk (se «Bivirkning» under).
+- **Safari på macOS og Chrome på Android** er ikke testet (mangler utstyr). Safari på iOS er testet på en iPhone (se raden over), men ikke med de 9 stegene i rekkefølge. Ønskes de 9 stegene i Safari og Chrome på Android, må de gjøres av Hannah eller en annen. Gjør steg 7 før andre innloggede søk (se «Bivirkning» under).
 - **«De to nyeste versjonene»:** bare den nyeste versjonen av Chrome og Edge er testet. Forrige versjon er ikke testet.
 - **Fremgangsmåte:** Chrome, Edge og Firefox ble kjørt automatisk (headless, `puppeteer-core` mot Chrome og Edge, og mot en Firefox 161 hentet med `@puppeteer/browsers` til en mappe utenfor repoet; skript utenfor repoet), ikke for hånd. Det viser at flyten og kartet virker, men ikke utseende. Skjermbilder er ikke tatt.
 - **Siste runde før innlevering** (alle tester og axe på Søk, Turforslag og Historikk, og kjerneflyten på nytt i alle nettlesere i matrisen) tas på slutten av prosjektet, når alt annet er bygget og merget, og gjøres på den siste commit som leveres. Chrome, Edge og Firefox kjøres da på nytt med samme skript, og Safari og mobil testes samtidig. Resultatene i tabellen over gjelder bare bygget som står i første avsnitt.
