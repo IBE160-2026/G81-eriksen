@@ -19,7 +19,7 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 | 1 | 1 time | ingen | ingen | ✦ Skrevet med KI | ja | ikke relevant | delvis: gjentar seg og «grønn nivå», se funn K1 og K2 |
 | 2 | 1,5 timer | Marka | ingen | ✦ Skrevet med KI | ja | ja («om marka») | delvis: «valg på grønn» mangler et ord, «rolig» har ikke belegg, se K3 og K4 |
 | 3 | 2 timer | Utsikt | ingen | – (ingen tur, ingen KI-kall) | – | – | Panelet «Jeg fant ingen tur som passer søket ditt» vist. Riktig: korteste utsiktstur er 130 min (K5) |
-| 3b | 2,5 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («2,5 timer») | ja («er en utsiktstur») | nei: «og grønn» uten ord, «passer» to ganger, se K6 og K7. Åpent spørsmål om startpunkt, se K8 |
+| 3b | 2,5 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («2,5 timer») | ja («er en utsiktstur») | nei: «og grønn» uten ord, «passer» to ganger, se K6 og K7. K8 lukket (ingen feil) |
 | 4 | 2,5 timer | ingen | velg ett | | | | |
 | 5 | 3 timer | Marka | ingen | | | | |
 | 6 | 3 timer | Utsikt | velg ett | | | | |
@@ -141,7 +141,7 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K5 | 3 (2 timer, Utsikt) | Søket ga «Jeg fant ingen tur som passer søket ditt». Det er riktig: den korteste utsiktsturen i databasen har estimert tid 130 min (Vettakollen fra Vettakollen stasjon), og ingen utsiktstur er kortere enn 2 timer. Raden kan derfor ikke gi en KI-begrunnelse. | Testplan | Ikke en feil i appen. Raden byttes med 2,5 timer Utsikt (rad 3b). Planen bør i en senere versjon bruke minst 2,5 timer for Utsikt. |
 | K6 | 3b (2,5 timer, Utsikt) | «tar ca. 2 t 10 min for 4,3 km og grønn» har igjen ingen substantiv etter «grønn». Tredje av tre KI-tekster med samme feil (K1, K3, K6). | Språk | Se K1. Mønsteret i alle tre tekstene styrker forslaget om å be KI skrive «{nivå} tur». |
 | K7 | 3b | «Turen passer søket fordi …» og «så turen passer tiden du har» bruker «passer» to ganger, og begge setningene sier at turen passer. Samme mønster som K2. | Gjentakelse | Se K2. |
-| K8 | 3b | Sammendraget over turen viste «2,5 t · Sognsvann», men Hannah sier hun ikke valgte startpunkt, og den eneste aktuelle turen (Vettakollen fra Vettakollen stasjon) starter ikke ved Sognsvann. **Må avklares:** var Sognsvann valgt i skjemaet, eller viser sammendraget feil? | Mulig feil | Avventer svar. |
+| K8 | 3b | Sammendraget ble først innlimt som «2,5 t · Sognsvann». Hannah avklarte at det skulle stått «2,5 t · Utsikt»: feil i innlimingen, ikke i appen. | Lukket (ingen feil) | Ingen handling. Turen var «Vettakollen fra Vettakollen stasjon», som stemmer med dataene. |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
