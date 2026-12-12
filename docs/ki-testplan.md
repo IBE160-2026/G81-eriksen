@@ -26,7 +26,7 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 | 6b | 3 timer | Utsikt | Vettakollen stasjon | ✦ Skrevet med KI | ja («3 timer») | ja («er en utsiktstur») | nei: nevner turnavnet (med startpunktet), «nivå grønn», se K13 og K14 |
 | 7 | 4 timer | ingen | ingen | ✦ Skrevet med KI | ja («de 4 timer») | ikke relevant | nei: «de 4 timer», «grønn nivå», nevner turnavnet, se K15–K17 |
 | 8 | 5 timer | Marka | ingen | ✦ Skrevet med KI | ja («5 timer») | ja («er en markatur») | nei: «Nivået er grønn», stive formuleringer, se K18. Nevner ikke turnavn |
-| 9 | 6 timer | Utsikt | ingen | | | | |
+| 9 | 6 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («de 6 timer») | ja («er en utsiktstur») | nei: «utsikt over Oslofjorden» står ikke i dataene (K19), «cirka ca.» (K20), «de 6 timer» (K16) |
 | 10 | 3 timer | Topptur (gruppe: se under) | ingen | | | | |
 | 11 | 4 timer | Topptur | ingen | | | | |
 | 12 | 2 timer | Topptur | ingen | | | | |
@@ -153,6 +153,8 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K16 | 1, 4 og 7 | «de 1 time», «de 2,5 timer» og «de 4 timer du har satt av»: KI skriver «de» foran `{varighet}`, som settes inn som «4 timer». «de» krever bestemt form: «de 4 timene». Tre av syv tekster. | Språk (grammatikk) | Prompten kan si at `{varighet}` ikke skal ha «de» foran, for eksempel «du har satt av {varighet}». Utvidelse av K2. |
 | K17 | 7 | «grønn nivå» igjen (K1) og «7,8 km lengde» er stivt (K11). | Språk | Se K1. |
 | K18 | 8 (5 timer, Marka, tur «Østmarksetra–Mariholtet») | «Nivået er grønn» skal være «grønt» (nivå er intetkjønn). Det er en ny variant av K1, nå som predikativ. «har en tur-retur-form med en tid på … og en lengde på 7,8 km» er stivt og omstendelig. Positivt: teksten nevner ikke turnavn eller startpunkt, og har ingen «de» + varighet. Utvalget er riktig: dette er den lengste grønne markaturen (210 min), og en gjest får bare grønne turer. | Språk | Se K1. Å be KI skrive «{nivå} tur» unngår også predikativet. |
+| K19 | 9 (6 timer, Utsikt, tur «Kolsåstoppen fra Gjettum») | Teksten sier «Turen er en tur-retur-rute med utsikt over Oslofjorden». «Oslofjorden» står ikke i turdataene (0 treff i `data/turer.geojson`, ingen treff i koden). Turen har bare turtypen `utsikt` og ingen beskrivelse av hva man ser. KI har lagt til en opplysning om stedet ut fra egen kunnskap, og valideringen fanget den ikke, så svaret fikk merket «✦ Skrevet med KI». | **Faktapåstand utenfor dataene** (høyere alvor) | Prompten kan si at KI bare skal bruke opplysningene den får (tid, lengde, nivå, turtype, form) og ikke nevne steder, landemerker eller hva man ser. Validatoren kan avvise svar med egennavn som ikke finnes i turdataene. Dette er i strid med prinsippet at regler og data eier det som må stemme (FR-12). Bør vurderes rettet. |
+| K20 | 9 | «tar cirka ca. 3 t 15 min»: KI skrev «cirka» foran `{tid}`, som allerede har «ca.». Variant av K10. | Feil (synlig) | Se K10. |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
@@ -171,3 +173,5 @@ Hele begrunnelsen i søk 6b (✦ Skrevet med KI, sammendrag «Lørdag 12. des. �
 Hele begrunnelsen i søk 7 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t», tur «Østmarksetra–Mariholtet»): «Turen Østmarksetra–Mariholtet er en tur-retur i marka som passer søket ditt. Den tar ca. 3 t 30 min og ligger innenfor de 4 timer du har satt av, med 7,8 km lengde og grønn nivå.» Under 300 tegn, nevner varigheten.
 
 Hele begrunnelsen i søk 8 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 5 t · Marka», tur «Østmarksetra–Mariholtet»): «Turen er en markatur som passer din tid på 5 timer, og den har en tur-retur-form med en tid på ca. 3 t 30 min og en lengde på 7,8 km. Nivået er grønn.» Under 300 tegn, nevner varigheten og turtypen.
+
+Hele begrunnelsen i søk 9 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 6 t · Utsikt», tur «Kolsåstoppen fra Gjettum»): «Turen passer søket fordi den er en utsiktstur som tar cirka ca. 3 t 15 min og er innenfor de 6 timer du har satt av. Turen er en tur-retur-rute med utsikt over Oslofjorden.» Under 300 tegn, nevner varigheten og turtypen. «Oslofjorden» står ikke i dataene (K19).
