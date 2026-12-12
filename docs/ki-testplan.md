@@ -16,19 +16,21 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 
 | # | Varighet | Turtype | Startpunkt | Merke (✦ Skrevet med KI / Begrunnelse fra mal) | Nevnte begrunnelsen varigheten? | Nevnte den turtypen? | Ser teksten naturlig ut? |
 |---|----------|---------|------------|-----------------------------------------------|--------------------------------|----------------------|--------------------------|
-| 1 | 1 time | ingen | ingen | | | | |
-| 2 | 1,5 timer | Marka | ingen | | | | |
-| 3 | 2 timer | Utsikt | ingen | | | | |
-| 4 | 2,5 timer | ingen | velg ett | | | | |
-| 5 | 3 timer | Marka | ingen | | | | |
-| 6 | 3 timer | Utsikt | velg ett | | | | |
-| 7 | 4 timer | ingen | ingen | | | | |
-| 8 | 5 timer | Marka | ingen | | | | |
-| 9 | 6 timer | Utsikt | ingen | | | | |
-| 10 | 3 timer | Topptur (gruppe: se under) | ingen | | | | |
-| 11 | 4 timer | Topptur | ingen | | | | |
-| 12 | 2 timer | Topptur | ingen | | | | |
-| 13 | 3 timer | ingen | ingen, **innlogget bruker med historikk** (testbrukeren) | | | | |
+| 1 | 1 time | ingen | ingen | ✦ Skrevet med KI | ja | ikke relevant | delvis: gjentar seg og «grønn nivå», se funn K1 og K2 |
+| 2 | 1,5 timer | Marka | ingen | ✦ Skrevet med KI | ja | ja («om marka») | delvis: «valg på grønn» mangler et ord, «rolig» har ikke belegg, se K3 og K4 |
+| 3 | 2 timer | Utsikt | ingen | – (ingen tur, ingen KI-kall) | – | – | Panelet «Jeg fant ingen tur som passer søket ditt» vist. Riktig: korteste utsiktstur er 130 min (K5) |
+| 3b | 2,5 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («2,5 timer») | ja («er en utsiktstur») | nei: «og grønn» uten ord, «passer» to ganger, se K6 og K7. K8 lukket (ingen feil) |
+| 4 | 2,5 timer | ingen | Vettakollen stasjon | ✦ Skrevet med KI | ja («de 2,5 timer») | ikke relevant | ja, men «vanskelighetsgrad» er ikke appens ord, se K9 |
+| 5 | 3 timer | Marka | ingen | ✦ Skrevet med KI | ja («3 timer») | ja («er en markatur») | nei: «ca. ca.» og «grønn nivå», se K10 og K11 |
+| 6 | 3 timer | Utsikt | Gjettum | – (ingen tur, ingen KI-kall) | – | – | Panelet med tre endringsforslag vist. Riktig (K12) |
+| 6b | 3 timer | Utsikt | Vettakollen stasjon | ✦ Skrevet med KI | ja («3 timer») | ja («er en utsiktstur») | nei: nevner turnavnet (med startpunktet), «nivå grønn», se K13 og K14 |
+| 7 | 4 timer | ingen | ingen | ✦ Skrevet med KI | ja («de 4 timer») | ikke relevant | nei: «de 4 timer», «grønn nivå», nevner turnavnet, se K15–K17 |
+| 8 | 5 timer | Marka | ingen | ✦ Skrevet med KI | ja («5 timer») | ja («er en markatur») | nei: «Nivået er grønn», stive formuleringer, se K18. Nevner ikke turnavn |
+| 9 | 6 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («de 6 timer») | ja («er en utsiktstur») | nei: «utsikt over Oslofjorden» står ikke i dataene (K19), «cirka ca.» (K20), «de 6 timer» (K16) |
+| 10 | 3 timer | Topptur (gruppe: se under) | ingen | Begrunnelse fra mal | ja (malen: «passer innenfor 3 timer») | ja (malen: «Den går til en topp, som du ba om») | ja, malteksten er korrekt. KI-svaret ble forkastet med årsaken `turtype`, se K21 |
+| 11 | 4 timer | Topptur | ingen | ✦ Skrevet med KI | ja («4 timer») | ja («er en topptur») | nei: «ca. ca.», «nivå grønn», se K22 |
+| 12 | 2 timer | Topptur | ingen | – (ingen tur, ingen KI-kall) | – | – | Panelet med to endringsforslag vist. Riktig (K23) |
+| 13 | 3 timer | ingen | ingen, innlogget testbruker | Begrunnelse fra mal | ja (malen: «passer innenfor 3 timer») | – | ja. KI-svaret ble forkastet med årsaken `for_lang`, se K24. Tekst med historikksetninger er under 300 tegn. Ingen e-post i `ki.log` |
 
 **Gruppen med topptur (rad 10–12):** Be om topptur med varigheter som ikke har noen topptur, så status blir «topptur erstattet» og turen er en utsiktstur. Begrunnelsen skal da si at turen er en utsiktstur og ikke kalle den topptur. Svar som mangler «utsikt», forkastes med årsaken `turtype`. Skriv ned hva du fikk.
 
@@ -46,11 +48,11 @@ Fyll ut etter alle søkene.
 
 | Mål | Antall |
 |-----|--------|
-| Søk gjort | |
-| Turer vist første gang (kall sendt) | |
-| «✦ Skrevet med KI» | |
-| «Begrunnelse fra mal» | |
-| Forkastede svar (linjer i `logs/ki.log`) | |
+| Søk gjort | 16 (13 av radene i planen, med 3b og 6b som erstatning for rad 3 og 6, og ett ekstra søk for sjekken «last på nytt»). 3 søk ga ingen tur (rad 3, 6 og 12). Del 2 (fritekstønsket) er ikke gjort ennå |
+| Turer vist første gang (kall sendt) | 13 |
+| «✦ Skrevet med KI» | 11 |
+| «Begrunnelse fra mal» | 2 (rad 10 og 13) |
+| Forkastede svar (linjer i `logs/ki.log`) | 3 (to fra radene 10 og 13, og ett fra «Nytt forslag» i sjekken «last på nytt»). Ingen `tidsavbrudd` eller `feil`, så ingen tekniske problemer med kallene. Ingen e-post i loggen (`Select-String "@"` ga ingen treff) |
 
 Forkastelser per årsak i `logs/ki.log` (kalltype `begrunnelse`):
 
@@ -59,10 +61,10 @@ Forkastelser per årsak i `logs/ki.log` (kalltype `begrunnelse`):
 | `tom` | | |
 | `ugyldig` | | |
 | `siffer` | | |
-| `tallord` | | |
+| `tallord` | 1 | «Turen er en markatur som passer et søk på fire timer. Den tar {tid} og er {lengde} lang, …» (KI skrev «fire» selv, K25) |
 | `nivaord` | | |
-| `turtype` | | |
-| `for_lang` | | |
+| `turtype` | 1 | «… en tur-retur-tur til toppen med utsikt som stemmer med turtypen du valgte …» (topptur, ordet «topptur» manglet, K21) |
+| `for_lang` | 1 | «Turen passer søket ditt godt, med en tid på {tid} og en lengde på {lengde} innenfor {varighet} du har satt av. Den er en rundtur på {nivå} nivå …» (innlogget bruker med to historikksetninger, K24) |
 | `tidsavbrudd` | | |
 | `feil` | | |
 
@@ -128,3 +130,62 @@ For hvert ønske, kontroller:
 | F11 | 3 timer, bare mellomrom | | | | |
 
 Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er det noe i prompten (`tjenester/ki/prompt_tolking.py` for kall A, `tjenester/ki/prompt.py` for kall B) som bør justeres? Prompten kan justeres uten å endre kriteriene i `domene/ki_validering.py`.
+
+## Funn underveis (kjørt av Hannah Eriksen 2026-12-12, lokalt mot ekte KI)
+
+| # | Søk | Funn | Type | Mulig årsak og forslag |
+|---|---|---|---|---|
+| K1 | 1 (1 time, ingen turtype, tur «Til Lutvann») | Teksten sier «grønn nivå». Riktig norsk er «grønt nivå» (nivå er intetkjønn). | Språk | `{nivå}` settes alltid inn i hankjønn (`nivaord(tur.turniva)` i `domene/ki_validering.py`, `"hankjonn"` som standard), men KI plasserer den foran ordet «nivå». Forslag: be KI skrive «{nivå} tur» (en grønn tur) i `tjenester/ki/prompt.py`, eller la validatoren avvise «{nivå} nivå». |
+| K2 | 1 | Teksten gjentar seg: «passer innenfor de 1 time du har satt av» og «Turen passer søket fordi den er kort nok til tidsrammen din» sier det samme to ganger. «de 1 time» er også stivt. | Gjentakelse og stil | Prompten kan be om kortere tekst uten gjentakelse, og et eksempel på en god begrunnelse kan hjelpe. Prompten kan justeres uten å endre kriteriene i `domene/ki_validering.py`. |
+| K3 | 2 (1,5 timer, Marka, tur «Langs Frognervassdraget») | «et rolig valg på grønn» mangler et ord («grønn tur» eller «grønt nivå»). Samme rotårsak som K1: `{nivå}` settes inn som «grønn» (hankjønn), og KI bruker den som om den kunne stå alene. | Språk | Se K1. Å be KI skrive «{nivå} tur» løser både K1 og K3. |
+| K4 | 2 | «et rolig valg» er en vurdering som ikke står i turdataene (bare nivå, lengde og tid er gitt). Den kan ikke kontrolleres. «søket ditt om marka» er også stivt. | Innhold og stil | Prompten kan si at begrunnelsen bare skal bruke det som er gitt (tid, lengde, nivå, turtype), uten egne vurderinger som «rolig». Vurderes mot hva som er et rimelig krav (FR-12). |
+| K5 | 3 (2 timer, Utsikt) | Søket ga «Jeg fant ingen tur som passer søket ditt». Det er riktig: den korteste utsiktsturen i databasen har estimert tid 130 min (Vettakollen fra Vettakollen stasjon), og ingen utsiktstur er kortere enn 2 timer. Raden kan derfor ikke gi en KI-begrunnelse. | Testplan | Ikke en feil i appen. Raden byttes med 2,5 timer Utsikt (rad 3b). Planen bør i en senere versjon bruke minst 2,5 timer for Utsikt. |
+| K6 | 3b (2,5 timer, Utsikt) | «tar ca. 2 t 10 min for 4,3 km og grønn» har igjen ingen substantiv etter «grønn». Tredje av tre KI-tekster med samme feil (K1, K3, K6). | Språk | Se K1. Mønsteret i alle tre tekstene styrker forslaget om å be KI skrive «{nivå} tur». |
+| K7 | 3b | «Turen passer søket fordi …» og «så turen passer tiden du har» bruker «passer» to ganger, og begge setningene sier at turen passer. Samme mønster som K2. | Gjentakelse | Se K2. |
+| K8 | 3b | Sammendraget ble først innlimt som «2,5 t · Sognsvann». Hannah avklarte at det skulle stått «2,5 t · Utsikt»: feil i innlimingen, ikke i appen. | Lukket (ingen feil) | Ingen handling. Turen var «Vettakollen fra Vettakollen stasjon», som stemmer med dataene. |
+| K9 | 4 (2,5 timer, ingen turtype, Vettakollen stasjon) | Teksten sier «grønn vanskelighetsgrad». Appen kaller det nivå (grønt, blått, rødt, svart) og bruker «vanskelighet» om det brukeren selv opplever på en registrert tur. Ordbruken er ikke konsekvent. Positivt: KI gjentok ikke «grønn» uten ord (K1, K3, K6) denne gangen, og teksten har ingen gjentakelse. | Språk og terminologi | Prompten kan si at nivået alltid heter «nivå» (for eksempel «{nivå} tur»), og ikke «vanskelighetsgrad». |
+| K10 | 5 (3 timer, Marka, tur «Vestmarksetra–Skaugumsåsen») | Teksten sier «varer ca. ca. 2 t 50 min». `{tid}` settes inn som «ca. 2 t 50 min» (`formater_tid` i `domene/tekst.py:85–92` har «ca.» med), og KI skrev «ca. {tid}». | **Feil** (synlig for bruker) | Prompten (`tjenester/ki/prompt.py`) bør si at `{tid}` allerede har «ca.» foran. Alternativt kan innsettingen i `ki_validering.py` fjerne et «ca.» rett foran plassholderen. Bør rettes. |
+| K11 | 5 | «grønn nivå» igjen (fjerde forekomst i fem tekster: K1, K3, K6, K11). Den har også «6,7 km lengde», som er stivt. | Språk | Se K1. |
+| K12 | 6 (3 timer, Utsikt, Gjettum) | Søket ga «Jeg fant ingen tur som passer søket ditt» med forslagene «Prøv 3,5 timer», «Prøv fra Vettakollen stasjon» og «Prøv marka (1 t 40 min)». Riktig: Gjettum har bare «Kolsåstoppen fra Gjettum» (utsikt, 195 min) og «Dælivann rundt fra Gjettum» (marka, 100 min). Alle tre forslagene stemmer med dataene (210 min, utsiktsturer fra Vettakollen stasjon, 100 min). | Testplan (bekreftelse) | Ikke en feil. Planen bør bruke Vettakollen stasjon for Utsikt med startpunkt. Rad 6b erstatter rad 6. |
+| K13 | 6b (3 timer, Utsikt, Vettakollen stasjon, tur «Vettakollen stasjon–Fuglemyrhytta») | Teksten sier «Turen heter Vettakollen stasjon–Fuglemyrhytta». Navnet inneholder startpunktet brukeren valgte, og prompten sier «Ikke nevn startpunkt» (`prompt.py:31`). KI får turnavnet som data (`prompt.py:51`), så regelen om startpunkt og dataene motsier hverandre. «Turen heter …» er også overflødig, siden navnet står som overskrift rett over. Sjekkpunktet «teksten nevner ikke startpunktet» i denne planen sier «KI får bare en ID», men det gjelder bare selve startpunktet, ikke turnavnet. | Regelbrudd (svakt) og stil | Prompten kan si at turnavnet ikke skal nevnes, eller at begrunnelsen ikke skal navngi noe sted. Eventuelt kan validatoren avvise svar som inneholder turnavnet. Planens sjekkpunkt bør presiseres. |
+| K14 | 6b | «med nivå grønn» (nivå foran ordet) er en ny variant av K1: «{nivå}» brukes uten substantiv, men med omvendt ordstilling. Femte tekst med problemet. | Språk | Se K1. |
+| K15 | 7 (4 timer, ingen turtype, tur «Østmarksetra–Mariholtet») | Teksten sier «Turen Østmarksetra–Mariholtet er en tur-retur i marka». Turnavnet nevnes igjen (se K13), og navnet står som overskrift rett over. Brukeren valgte ikke startpunkt, så regelen om startpunkt er ikke brutt, men navnet er overflødig. | Stil | Se K13. |
+| K16 | 1, 4 og 7 | «de 1 time», «de 2,5 timer» og «de 4 timer du har satt av»: KI skriver «de» foran `{varighet}`, som settes inn som «4 timer». «de» krever bestemt form: «de 4 timene». Tre av syv tekster. | Språk (grammatikk) | Prompten kan si at `{varighet}` ikke skal ha «de» foran, for eksempel «du har satt av {varighet}». Utvidelse av K2. |
+| K17 | 7 | «grønn nivå» igjen (K1) og «7,8 km lengde» er stivt (K11). | Språk | Se K1. |
+| K18 | 8 (5 timer, Marka, tur «Østmarksetra–Mariholtet») | «Nivået er grønn» skal være «grønt» (nivå er intetkjønn). Det er en ny variant av K1, nå som predikativ. «har en tur-retur-form med en tid på … og en lengde på 7,8 km» er stivt og omstendelig. Positivt: teksten nevner ikke turnavn eller startpunkt, og har ingen «de» + varighet. Utvalget er riktig: dette er den lengste grønne markaturen (210 min), og en gjest får bare grønne turer. | Språk | Se K1. Å be KI skrive «{nivå} tur» unngår også predikativet. |
+| K19 | 9 (6 timer, Utsikt, tur «Kolsåstoppen fra Gjettum») | Teksten sier «Turen er en tur-retur-rute med utsikt over Oslofjorden». «Oslofjorden» står ikke i turdataene (0 treff i `data/turer.geojson`, ingen treff i koden). Turen har bare turtypen `utsikt` og ingen beskrivelse av hva man ser. KI har lagt til en opplysning om stedet ut fra egen kunnskap, og valideringen fanget den ikke, så svaret fikk merket «✦ Skrevet med KI». | **Faktapåstand utenfor dataene** (høyere alvor) | Prompten kan si at KI bare skal bruke opplysningene den får (tid, lengde, nivå, turtype, form) og ikke nevne steder, landemerker eller hva man ser. Validatoren kan avvise svar med egennavn som ikke finnes i turdataene. Dette er i strid med prinsippet at regler og data eier det som må stemme (FR-12). Bør vurderes rettet. |
+| K20 | 9 | «tar cirka ca. 3 t 15 min»: KI skrev «cirka» foran `{tid}`, som allerede har «ca.». Variant av K10. | Feil (synlig) | Se K10. |
+| K21 | 10 (3 timer, Topptur, tur «Vettakollen fra Vettakollen stasjon», en ekte topptur, ikke erstattet) | KI-svaret ble forkastet med årsaken `turtype`, og siden viste «Begrunnelse fra mal». Valideringen krever at stammen «topptur» står i teksten når topptur er valgt (`ki_validering.py:79` og `:153–160`). KI skrev «en tur-retur-tur til toppen med utsikt som stemmer med turtypen du valgte» og brukte aldri ordet «topptur». Det forkastede svaret hadde også uklare formuleringer («en tid på {tid} og en varighet på {varighet}», «tur-retur-tur»). | Forkastet av validering (riktig, men verdt å merke) | Valideringen virker som den skal, og fallbacken er korrekt og forståelig. Prompten (`prompt.py`) kan si tydeligere at turtypen skal nevnes med sitt eget ord: «topptur», «utsiktstur» eller «markatur». Dette er også første forkastelse i loggen. |
+| K22 | 11 (4 timer, Topptur, tur «Kolsåstoppen fra Gjettum») | «ca. ca. 3 t 15 min» igjen (andre gang etter K10; med K20 «cirka ca.» tre ganger på 11 tekster). «nivå grønn» (K14) og «har lengde 6,3 km» er stivt. Teksten bruker «topptur» riktig (jf. K21). | Feil (synlig) og språk | Se K10. Rettelsen i prompten eller innsettingen bør dekke både «ca.» og «cirka» foran `{tid}`. |
+| K23 | 12 (2 timer, Topptur) | Søket ga «Jeg fant ingen tur som passer søket ditt» med «Prøv 2,5 timer» og «Prøv marka (1 t 40 min)». Riktig: ingen topptur eller utsiktstur er kortere enn 130 min, og begge forslagene stemmer med dataene. Planen (rad 10–12) antok at man kan få «topptur erstattet med utsikt», men det kan ikke oppstå med dagens data: så snart den utsiktsturen som ikke er topptur («Vettakollen stasjon–Fuglemyrhytta», 155 min) passer, passer også den ekte toppturen «Vettakollen fra Vettakollen stasjon» (130 min). Samme begrensning står i `docs/uu-og-mobil-resultat.md`. | Testplan (begrensning) | Ikke en feil i appen. Regelen om at begrunnelsen skal si «utsiktstur» når topptur er erstattet, er derfor bare dekket av de automatiske testene med falsk KI, ikke mot ekte KI. Bør stå som en kjent begrensning i testresultatet. |
+| K24 | 13 (3 timer, innlogget testbruker, tur «Rundtur Vettakollen og Fuglemyrhytta») | KI-svaret ble forkastet med årsaken `for_lang`, og siden viste «Begrunnelse fra mal». Grensen på 300 tegn gjelder hele begrunnelsen etter at systemet har satt inn tall og lagt til historikksetningene. Her kom to slike setninger («Du får en blå tur fordi de tre siste grønne turene var lette for deg.» og «Du får en utsiktstur fordi du har vært fornøyd med utsiktsturer før.», ca. 160 tegn). KI-teksten alene var ca. 190 tegn etter innsetting, og summen ble over 300. Prompten ber om maks ca. 180 tegn (`prompt.py:20`), men KI skrev lengre. Det forkastede svaret sa også «en rundtur på {nivå} nivå», altså «blå nivå» (K1). Kontroller: `Select-String "@" logs/ki.log` ga ingen treff, så loggen har ingen e-post. | Forkastet av validering (riktig) og testplan | Valideringen fungerer, og fallbacken er korrekt. For innloggede brukere med to historikksetninger er det lite plass: prompten kan be om kortere tekst (for eksempel maks 120 tegn), eller telle historikksetningene med når KI får lengdekravet. Vurderes samlet. |
+| K25 | Ekstra søk (4 timer, ingen turtype, tur «Østmarksetra–Mariholtet») og «last på nytt»-sjekken | Sjekken fra planen: teksten og merket var **uendret etter F5** og **uendret når Hannah kom tilbake til første forslag** (Tilbake), så ingen ny tekst ble laget. «Nytt forslag» i samme sjekk ga ett nytt kall, og svaret ble forkastet med årsaken `tallord` (KI skrev «fire timer» selv). Dermed fikk det forslaget «Begrunnelse fra mal». «Start fra første forslag igjen» ble ikke testet med ekte KI (knappen vises bare i panelet «alle vist», se K26). Den første teksten i sjekken har de kjente svakhetene: turnavnet nevnes (K15), «de 4 timer» (K16) og «i nivået grønn» (K1). | Positivt resultat og kjente funn | Valideringen fanget et tallord som den skal. Ingen handling utover prompten (K16). |
+| K26 | – | «Start fra første forslag igjen» vises bare i panelet «Du har sett alle turene som passer søket», og det krever flere kall («Nytt forslag» til alle turene er vist). Den delen er dekket av de automatiske testene og av axe-testen 2026-12-12 (panelet vises og knappen er et vanlig skjema), men ikke kjørt mot ekte KI. | Begrensning | Bør stå som kjent begrensning i testresultatet. |
+
+Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
+
+Funnene er ført underveis og vurderes samlet etter alle søkene.
+
+Hele begrunnelsen i søk 2 (✦ Skrevet med KI): «Turen passer søket ditt om marka med 1,5 timer avsatt. Den er 4,4 km lang og tar ca. 1 t 30 min å gå, og er et rolig valg på grønn.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
+
+Hele begrunnelsen i søk 3b (✦ Skrevet med KI): «Turen passer søket fordi den er en utsiktstur, og den tar ca. 2 t 10 min for 4,3 km og grønn. Du har satt av 2,5 timer, så turen passer tiden du har.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
+
+Hele begrunnelsen i søk 4 (✦ Skrevet med KI, sammendrag «2,5 t · Vettakollen stasjon»; turnavnet ble ikke notert, men tid og lengde stemmer med «Vettakollen fra Vettakollen stasjon»): «Turen passer søket fordi den tar ca. 2 t 10 min og holder seg innenfor de 2,5 timer du har satt av. Den er en 4,3 km-lang tur-retur med grønn vanskelighetsgrad.» Under 300 tegn, nevner varigheten, nevner ikke startpunktet.
+
+Hele begrunnelsen i søk 5 (✦ Skrevet med KI, sammendrag «3 t · Marka», tur «Vestmarksetra–Skaugumsåsen»): «Turen passer søket fordi den er en markatur, og den varer ca. ca. 2 t 50 min med 3 timer satt av. Den har 6,7 km lengde og grønn nivå.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
+
+Hele begrunnelsen i søk 6b (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 3 t · Utsikt · Vettakollen stasjon», tur «Vettakollen stasjon–Fuglemyrhytta»): «Turen er en utsiktstur som passer søket ditt, med 3 timer satt av. Turen heter Vettakollen stasjon–Fuglemyrhytta, og den har ca. 2 t 35 min og 5,5 km med nivå grønn.» Under 300 tegn, nevner varigheten og turtypen. Nevner turnavnet, som inneholder startpunktet (K13).
+
+Hele begrunnelsen i søk 7 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t», tur «Østmarksetra–Mariholtet»): «Turen Østmarksetra–Mariholtet er en tur-retur i marka som passer søket ditt. Den tar ca. 3 t 30 min og ligger innenfor de 4 timer du har satt av, med 7,8 km lengde og grønn nivå.» Under 300 tegn, nevner varigheten.
+
+Hele begrunnelsen i søk 8 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 5 t · Marka», tur «Østmarksetra–Mariholtet»): «Turen er en markatur som passer din tid på 5 timer, og den har en tur-retur-form med en tid på ca. 3 t 30 min og en lengde på 7,8 km. Nivået er grønn.» Under 300 tegn, nevner varigheten og turtypen.
+
+Hele begrunnelsen i søk 9 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 6 t · Utsikt», tur «Kolsåstoppen fra Gjettum»): «Turen passer søket fordi den er en utsiktstur som tar cirka ca. 3 t 15 min og er innenfor de 6 timer du har satt av. Turen er en tur-retur-rute med utsikt over Oslofjorden.» Under 300 tegn, nevner varigheten og turtypen. «Oslofjorden» står ikke i dataene (K19).
+
+Søk 10 (Begrunnelse fra mal, sammendrag «Lørdag 12. des. · 3 t · Topptur», tur «Vettakollen fra Vettakollen stasjon»): «Turen tar ca. 2 t 10 min og passer innenfor 3 timer. Den går til en topp, som du ba om.» Forkastet KI-svar (`logs/ki.log`, 2026-12-12T20:23:32, kalltype `begrunnelse`, årsak `turtype`): «Turen passer søket ditt med en tid på {tid} og en varighet på {varighet}, og den er en tur-retur-tur til toppen med utsikt som stemmer med turtypen du valgte. Lengden er {lengde} og nivået er {nivå}.»
+
+Hele begrunnelsen i søk 11 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t · Topptur», tur «Kolsåstoppen fra Gjettum»): «Turen er en topptur som passer søket ditt, og den er i tråd med tiden du har satt av (4 timer). Turen tar ca. ca. 3 t 15 min og har lengde 6,3 km og nivå grønn.» Under 300 tegn, nevner varigheten og turtypen.
+
+Søk 13 (Begrunnelse fra mal, innlogget testbruker, sammendrag «Lørdag 12. des. · 3 t», tur «Rundtur Vettakollen og Fuglemyrhytta»): «Turen tar ca. 2 t 40 min og passer innenfor 3 timer. Du får en blå tur fordi de tre siste grønne turene var lette for deg. Du får en utsiktstur fordi du har vært fornøyd med utsiktsturer før.» Forkastet KI-svar (`logs/ki.log`, 2026-12-12T20:29:10, kalltype `begrunnelse`, årsak `for_lang`): «Turen passer søket ditt godt, med en tid på {tid} og en lengde på {lengde} innenfor {varighet} du har satt av. Den er en rundtur på {nivå} nivå og har både utsikt og topp på ruten.»
+
+Ekstra søk til «last på nytt»-sjekken (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t», tur «Østmarksetra–Mariholtet»): «Turen Østmarksetra–Mariholtet passer søket ditt fordi den er en markatur som tar ca. 3 t 30 min på 7,8 km i nivået grønn, og det er innenfor de 4 timer du har satt av.» Forkastet KI-svar (`logs/ki.log`, 2026-12-12T20:37:04, kalltype `begrunnelse`, årsak `tallord`): «Turen er en markatur som passer et søk på fire timer. Den tar {tid} og er {lengde} lang, med nivå {nivå}, så den rekker fint innenfor {varighet} du har satt av.»
