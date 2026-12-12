@@ -26,7 +26,7 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 | WebKit 18.2 (Playwright 1.49.1, ikke Safari) | 18.2 | Windows 11, PC; emulert iPhone 13, 320 px og 1280 px | 04.12.2026 | Steg 1, 2, 3 (bare tittel), 5, 6, 8 og 9 OK; steg 4 bare at kartelementet finnes (fliser ikke kontrollert); steg 7 ikke kjørt | ingen fra appen (se under) | ingen |
 | Safari (Mac) | | | | **ikke testet** | | |
 | Chrome Android | | | | **ikke testet** | | |
-| Safari iOS | | | | **ikke testet** | | |
+| Safari iOS | versjon ikke notert | iPhone 17, iOS 27.2 | 12.12.2026 | De ni stegene er ikke kjørt etter listen. Vanlig bruk (søk, feilmelding, nytt forslag, innlogging, Historikk, Konto, 404) og berøring og kart: ingen funn. aA-forstørring opptil 200 % ser bra ut. VoiceOver på iPhone: ingen funn | ikke sjekket | ingen |
 
 **WebKit-raden (04.12.2026):** WebKit er motoren i Safari, men dette er ikke Safari, og raden erstatter ikke testen på ekte utstyr (se `iphone-test-howto.md`). Kjørt mot produksjon med Playwright 1.49.1 (installert utenfor repoet) i tre størrelser. I tillegg til stegene: søk uten varighet gir «Velg varighet», «Endre søk» gir forhåndsutfylt skjema, ingen sidelengs rulling på Turforslag, Historikk og Konto, og 404-siden vises. Konsollen hadde én feil, «Refused to apply a stylesheet» (CSP). Den kommer av at Playwright legger inn et stylesheet ved skjermbilde av hele siden, og den forsvinner uten skjermbilde (kontrollert). Den er ikke en feil i appen.
 
@@ -34,7 +34,7 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 
 ### Hva som ikke er gjort (gjenstår i 6.8 del 4)
 
-- **Safari (macOS og iOS) og Chrome på Android** er ikke testet. Safari og mobil krever ekte utstyr. Må gjøres av Hannah eller en annen, med de samme 9 stegene. Gjør steg 7 før andre innloggede søk (se «Bivirkning» under).
+- **Safari på macOS og Chrome på Android** er ikke testet (mangler utstyr). Safari på iOS er testet på en iPhone (se raden over), men ikke med de 9 stegene i rekkefølge. Ønskes de 9 stegene i Safari og Chrome på Android, må de gjøres av Hannah eller en annen. Gjør steg 7 før andre innloggede søk (se «Bivirkning» under).
 - **«De to nyeste versjonene»:** bare den nyeste versjonen av Chrome og Edge er testet. Forrige versjon er ikke testet.
 - **Fremgangsmåte:** Chrome, Edge og Firefox ble kjørt automatisk (headless, `puppeteer-core` mot Chrome og Edge, og mot en Firefox 161 hentet med `@puppeteer/browsers` til en mappe utenfor repoet; skript utenfor repoet), ikke for hånd. Det viser at flyten og kartet virker, men ikke utseende. Skjermbilder er ikke tatt.
 - **Siste runde før innlevering** (alle tester og axe på Søk, Turforslag og Historikk, og kjerneflyten på nytt i alle nettlesere i matrisen) tas på slutten av prosjektet, når alt annet er bygget og merget, og gjøres på den siste commit som leveres. Chrome, Edge og Firefox kjøres da på nytt med samme skript, og Safari og mobil testes samtidig. Resultatene i tabellen over gjelder bare bygget som står i første avsnitt.

@@ -90,3 +90,16 @@ Testet 30.11.2026 mot lokal `runserver` (SQLite, ingen kall mot produksjon) som 
 - Linjen er 16 px `body-lg` og ligger ikke i en live-region (ingen `aria-live`, `role` eller `tabindex`). 🎉 er `aria-hidden`.
 - axe: 0 brudd og ingen «incomplete» i alle fire kombinasjonene.
 - **Funn rettet:** ved 360 px ga Historikk sidelengs rulling (dokumentbredde 848 px mot 360 px). Årsaken fantes fra før: `.skjult-tekst` (absolutt posisjonert, `nowrap`) i handlingscellene ble ikke klippet av den rullbare tabellregionen, fordi regionen ikke var en containing block. Rettet med `position: relative` på `.historikktabell-region`. Etter rettingen er det ingen sidelengs rulling ved 360 eller 1280 px i noen av modusene.
+
+## 7. iPhone: Safari og VoiceOver (story 6.6 del 2 og 6.8 del 4)
+
+Fremgangsmåte og skjema: [iphone-test-howto.md](iphone-test-howto.md) og [iphone-test-resultat.md](iphone-test-resultat.md). Testet av Hannah Eriksen på iPhone 17 med iOS 27.2 (meldt 12.12.2026).
+
+| Del | Resultat |
+|---|---|
+| A: vanlig bruk i Safari | Ingen funn |
+| B: berøring og kart (to fingre, sidevelger) | Ingen funn |
+| C: tekststørrelse | iOS-innstillingen endrer ikke teksten på nettsiden (forventet for nettsider). Forstørring med aA og knip-zoom opptil 200 % ser bra ut. Liggende retning og mørkt utseende: ingen funn |
+| D: VoiceOver på iOS | Ingen funn. Ingen avvikende opplesing er notert |
+
+Safari og VoiceOver på macOS er ikke testet (mangler utstyr).
