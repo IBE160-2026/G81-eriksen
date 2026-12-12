@@ -5,7 +5,7 @@ Fremgangsmåte: [iphone-test-howto.md](iphone-test-howto.md). Testplan: [uu-og-m
 | Felt | Verdi |
 |---|---|
 | Testet av | Hannah Eriksen |
-| Dato | A–C meldt 12.12.2026, D gjenstår |
+| Dato | Meldt 12.12.2026 |
 | iPhone-modell | iPhone 17 |
 | iOS-versjon | 27.2 |
 | Side som testes | `https://your-next-adventure.vercel.app/` |
@@ -17,7 +17,7 @@ Fremgangsmåte: [iphone-test-howto.md](iphone-test-howto.md). Testplan: [uu-og-m
 | A: Vanlig bruk i Safari | Ingen funn | |
 | B: Berøring og kart | Ingen funn | |
 | C: Retning, tekststørrelse og mørk modus | Ingen funn i appen | iOS-innstillingen for tekststørrelse endrer ikke teksten på nettsiden. Det er normalt for nettsider i Safari (appen bruker px-størrelser og ikke «Dynamisk skrift»). Forstørring med **aA** i adressefeltet (opptil 200 %) og knip-zoom ser bra ut. Liggende retning og mørkt utseende: ingen funn |
-| D: VoiceOver | **Ikke gjennomført ennå** | Tas senere |
+| D: VoiceOver | Ingen funn | Meldt av Hannah 12.12.2026. Ingen avvikende opplesing er notert |
 
 ## Funn
 

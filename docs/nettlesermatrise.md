@@ -26,7 +26,7 @@ Registrering av tur og sletting av konto er ikke med: de endrer data på produks
 | WebKit 18.2 (Playwright 1.49.1, ikke Safari) | 18.2 | Windows 11, PC; emulert iPhone 13, 320 px og 1280 px | 04.12.2026 | Steg 1, 2, 3 (bare tittel), 5, 6, 8 og 9 OK; steg 4 bare at kartelementet finnes (fliser ikke kontrollert); steg 7 ikke kjørt | ingen fra appen (se under) | ingen |
 | Safari (Mac) | | | | **ikke testet** | | |
 | Chrome Android | | | | **ikke testet** | | |
-| Safari iOS | versjon ikke notert | iPhone 17, iOS 27.2 | 12.12.2026 | De ni stegene er ikke kjørt etter listen. Vanlig bruk (søk, feilmelding, nytt forslag, innlogging, Historikk, Konto, 404) og berøring og kart: ingen funn. aA-forstørring opptil 200 % ser bra ut. VoiceOver ikke gjennomført | ikke sjekket | ingen |
+| Safari iOS | versjon ikke notert | iPhone 17, iOS 27.2 | 12.12.2026 | De ni stegene er ikke kjørt etter listen. Vanlig bruk (søk, feilmelding, nytt forslag, innlogging, Historikk, Konto, 404) og berøring og kart: ingen funn. aA-forstørring opptil 200 % ser bra ut. VoiceOver på iPhone: ingen funn | ikke sjekket | ingen |
 
 **WebKit-raden (04.12.2026):** WebKit er motoren i Safari, men dette er ikke Safari, og raden erstatter ikke testen på ekte utstyr (se `iphone-test-howto.md`). Kjørt mot produksjon med Playwright 1.49.1 (installert utenfor repoet) i tre størrelser. I tillegg til stegene: søk uten varighet gir «Velg varighet», «Endre søk» gir forhåndsutfylt skjema, ingen sidelengs rulling på Turforslag, Historikk og Konto, og 404-siden vises. Konsollen hadde én feil, «Refused to apply a stylesheet» (CSP). Den kommer av at Playwright legger inn et stylesheet ved skjermbilde av hele siden, og den forsvinner uten skjermbilde (kontrollert). Den er ikke en feil i appen.
 
