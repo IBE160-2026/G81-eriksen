@@ -117,7 +117,18 @@ Kjørt mot den publiserte siden etter at all kode og alle tekster var merget (ma
 Totalt 30 kombinasjoner, 0 brudd. Fargekontrast står som «incomplete» på Søk ved 1280 px (11 elementer, kartet og tekst over kartflaten) og ved 360 px (1 element). axe kan ikke avgjøre kontrasten mot bakgrunnsbilder, og det er den samme merknaden som i seksjon 4.
 
 **Ikke dekket i denne runden:**
-- **Sidevelgeren i Historikk.** Testbrukeren har bare 5 registreringer, så det finnes ingen side 2. Sidevelgeren trenger mer enn 20 registreringer, og jeg la ikke inn data på produksjon.
-- **Mørk modus ved 360 px** og **tilstandspanelet «ingen treff»**. Søket med 1 t og topptur ga et vanlig forslag på de publiserte dataene, så panelet kom ikke opp.
+- **Mørk modus ved 360 px for Søk, Turforslag med flere** og **tilstandspanelet «ingen treff»**. Søket med 1 t og topptur ga et vanlig forslag på de publiserte dataene, så panelet kom ikke opp.
 - **Skjermleser, tastatur og kartets prikker:** Det dekker ikke axe (se seksjon 7 for VoiceOver på iPhone).
 
+### Sidevelgeren i Historikk (lokalt, 2026-12-12)
+
+Testbrukeren på produksjon har bare 5 registreringer, så sidevelgeren (20 per side) kunne ikke ses der, og jeg la ikke inn data på produksjon. I stedet kjørte jeg appen lokalt (`runserver`) mot en egen midlertidig SQLite-database utenfor repoet, med de 24 turene og en bruker med 45 registreringer (tre sider). Samme axe-oppsett som over.
+
+| Oppsett | Sider | Brudd |
+|---|---|---|
+| Lys, 1280 px | Historikk side 1, 2 og 3 | 0 |
+| Lys, 360 px | Side 1, 2 og 3 | 0 |
+| Mørk, 360 px | Side 1, 2 og 3 | 0 |
+| Mørk, 1280 px | Side 1, 2 og 3 | 0 |
+
+Totalt 12 kombinasjoner, 0 brudd. Side 1 viser lenken «Neste side», og det ble ingen sidelengs rulling ved 360 px. `?side=999` gir en vanlig Historikk-side uten feil. Den lokale databasen og serveren er slettet og stoppet, og den vanlige `db.sqlite3` ble ikke rørt.
