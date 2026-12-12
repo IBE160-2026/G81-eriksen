@@ -117,7 +117,7 @@ Kjørt mot den publiserte siden etter at all kode og alle tekster var merget (ma
 Totalt 30 kombinasjoner, 0 brudd. Fargekontrast står som «incomplete» på Søk ved 1280 px (11 elementer, kartet og tekst over kartflaten) og ved 360 px (1 element). axe kan ikke avgjøre kontrasten mot bakgrunnsbilder, og det er den samme merknaden som i seksjon 4.
 
 **Ikke dekket i denne runden:**
-- **Skjermleser, tastatur og kartets prikker:** Det dekker ikke axe (se seksjon 7 for VoiceOver på iPhone).
+- **Skjermleser:** Det dekker ikke axe. Se seksjon 7 for VoiceOver på iPhone. NVDA på PC og TalkBack er ikke testet.
 
 ### Sidevelgeren i Historikk (lokalt, 2026-12-12)
 
@@ -143,4 +143,21 @@ Samme axe-oppsett, mot den publiserte siden. Dette var det som stod som ikke dek
 
 Totalt 21 kombinasjoner, 0 brudd. Hvert panel ble bekreftet ved at overskriften på siden var den som er nevnt. Fargekontrast står som «incomplete» på Søk, som tidligere (kartet).
 
-Med dette er alle skjermer og tilstander som listen i seksjon 1 og 5 dekker kjørt i lys og mørk modus. Skjermleser, tastatur og kartets prikker dekkes ikke av axe.
+Med dette er alle skjermer og tilstander som listen i seksjon 1 og 5 dekker kjørt i lys og mørk modus.
+
+### Tastatur og kartets prikker (2026-12-12)
+
+Kjørt automatisk mot den publiserte siden i Chrome ved 1280 px, med ekte tastetrykk (Tab og Enter) i Playwright. Dette er ikke en test med en person og et fysisk tastatur.
+
+| Kontroll | Resultat |
+|---|---|
+| Søk: Tab gjennom hele siden | 19 elementer nås, alle med synlig fokusring |
+| Kartets prikker | Alle 9 nås med Tab og heter «Velg startpunkt <navn>». Enter på prikken «Ellingsrud» satte startpunktet til `ellingsrud` |
+| Turforslag: Tab gjennom hele siden | 15 elementer nås, alle med synlig fokusring |
+| «Nytt forslag» med Enter | Ny tur vises, og fokus flytter til den nye overskriften (h1) |
+
+Ingen funn. Fokusringen ble målt som `outline` eller `box-shadow` på det fokuserte elementet, ikke vurdert på et skjermbilde, så en kontrastvurdering av ringen kommer i tillegg til det som står i seksjon 2 (punkt 4).
+
+### Testsuite og kodestil på sluttcommit (2026-12-12)
+
+`python manage.py test`: 1207 tester, alle OK (141 s). `ruff check` og `ruff format --check`: rene (240 filer). Kjørt på `main` med kun dokumentasjonsendringer ovenpå.
