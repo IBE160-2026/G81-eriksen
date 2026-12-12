@@ -20,7 +20,7 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 | 2 | 1,5 timer | Marka | ingen | ✦ Skrevet med KI | ja | ja («om marka») | delvis: «valg på grønn» mangler et ord, «rolig» har ikke belegg, se K3 og K4 |
 | 3 | 2 timer | Utsikt | ingen | – (ingen tur, ingen KI-kall) | – | – | Panelet «Jeg fant ingen tur som passer søket ditt» vist. Riktig: korteste utsiktstur er 130 min (K5) |
 | 3b | 2,5 timer | Utsikt | ingen | ✦ Skrevet med KI | ja («2,5 timer») | ja («er en utsiktstur») | nei: «og grønn» uten ord, «passer» to ganger, se K6 og K7. K8 lukket (ingen feil) |
-| 4 | 2,5 timer | ingen | velg ett | | | | |
+| 4 | 2,5 timer | ingen | Vettakollen stasjon | ✦ Skrevet med KI | ja («de 2,5 timer») | ikke relevant | ja, men «vanskelighetsgrad» er ikke appens ord, se K9 |
 | 5 | 3 timer | Marka | ingen | | | | |
 | 6 | 3 timer | Utsikt | velg ett | | | | |
 | 7 | 4 timer | ingen | ingen | | | | |
@@ -142,6 +142,7 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K6 | 3b (2,5 timer, Utsikt) | «tar ca. 2 t 10 min for 4,3 km og grønn» har igjen ingen substantiv etter «grønn». Tredje av tre KI-tekster med samme feil (K1, K3, K6). | Språk | Se K1. Mønsteret i alle tre tekstene styrker forslaget om å be KI skrive «{nivå} tur». |
 | K7 | 3b | «Turen passer søket fordi …» og «så turen passer tiden du har» bruker «passer» to ganger, og begge setningene sier at turen passer. Samme mønster som K2. | Gjentakelse | Se K2. |
 | K8 | 3b | Sammendraget ble først innlimt som «2,5 t · Sognsvann». Hannah avklarte at det skulle stått «2,5 t · Utsikt»: feil i innlimingen, ikke i appen. | Lukket (ingen feil) | Ingen handling. Turen var «Vettakollen fra Vettakollen stasjon», som stemmer med dataene. |
+| K9 | 4 (2,5 timer, ingen turtype, Vettakollen stasjon) | Teksten sier «grønn vanskelighetsgrad». Appen kaller det nivå (grønt, blått, rødt, svart) og bruker «vanskelighet» om det brukeren selv opplever på en registrert tur. Ordbruken er ikke konsekvent. Positivt: KI gjentok ikke «grønn» uten ord (K1, K3, K6) denne gangen, og teksten har ingen gjentakelse. | Språk og terminologi | Prompten kan si at nivået alltid heter «nivå» (for eksempel «{nivå} tur»), og ikke «vanskelighetsgrad». |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
@@ -150,3 +151,5 @@ Funnene er ført underveis og vurderes samlet etter alle søkene.
 Hele begrunnelsen i søk 2 (✦ Skrevet med KI): «Turen passer søket ditt om marka med 1,5 timer avsatt. Den er 4,4 km lang og tar ca. 1 t 30 min å gå, og er et rolig valg på grønn.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
 
 Hele begrunnelsen i søk 3b (✦ Skrevet med KI): «Turen passer søket fordi den er en utsiktstur, og den tar ca. 2 t 10 min for 4,3 km og grønn. Du har satt av 2,5 timer, så turen passer tiden du har.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
+
+Hele begrunnelsen i søk 4 (✦ Skrevet med KI, sammendrag «2,5 t · Vettakollen stasjon»; turnavnet ble ikke notert, men tid og lengde stemmer med «Vettakollen fra Vettakollen stasjon»): «Turen passer søket fordi den tar ca. 2 t 10 min og holder seg innenfor de 2,5 timer du har satt av. Den er en 4,3 km-lang tur-retur med grønn vanskelighetsgrad.» Under 300 tegn, nevner varigheten, nevner ikke startpunktet.
