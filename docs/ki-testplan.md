@@ -48,11 +48,11 @@ Fyll ut etter alle søkene.
 
 | Mål | Antall |
 |-----|--------|
-| Søk gjort | |
-| Turer vist første gang (kall sendt) | |
-| «✦ Skrevet med KI» | |
-| «Begrunnelse fra mal» | |
-| Forkastede svar (linjer i `logs/ki.log`) | |
+| Søk gjort | 16 (13 av radene i planen, med 3b og 6b som erstatning for rad 3 og 6, og ett ekstra søk for sjekken «last på nytt»). 3 søk ga ingen tur (rad 3, 6 og 12). Del 2 (fritekstønsket) er ikke gjort ennå |
+| Turer vist første gang (kall sendt) | 13 |
+| «✦ Skrevet med KI» | 11 |
+| «Begrunnelse fra mal» | 2 (rad 10 og 13) |
+| Forkastede svar (linjer i `logs/ki.log`) | 3 (to fra radene 10 og 13, og ett fra «Nytt forslag» i sjekken «last på nytt»). Ingen `tidsavbrudd` eller `feil`, så ingen tekniske problemer med kallene. Ingen e-post i loggen (`Select-String "@"` ga ingen treff) |
 
 Forkastelser per årsak i `logs/ki.log` (kalltype `begrunnelse`):
 
@@ -61,10 +61,10 @@ Forkastelser per årsak i `logs/ki.log` (kalltype `begrunnelse`):
 | `tom` | | |
 | `ugyldig` | | |
 | `siffer` | | |
-| `tallord` | | |
+| `tallord` | 1 | «Turen er en markatur som passer et søk på fire timer. Den tar {tid} og er {lengde} lang, …» (KI skrev «fire» selv, K25) |
 | `nivaord` | | |
-| `turtype` | | |
-| `for_lang` | | |
+| `turtype` | 1 | «… en tur-retur-tur til toppen med utsikt som stemmer med turtypen du valgte …» (topptur, ordet «topptur» manglet, K21) |
+| `for_lang` | 1 | «Turen passer søket ditt godt, med en tid på {tid} og en lengde på {lengde} innenfor {varighet} du har satt av. Den er en rundtur på {nivå} nivå …» (innlogget bruker med to historikksetninger, K24) |
 | `tidsavbrudd` | | |
 | `feil` | | |
 
@@ -159,6 +159,8 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K22 | 11 (4 timer, Topptur, tur «Kolsåstoppen fra Gjettum») | «ca. ca. 3 t 15 min» igjen (andre gang etter K10; med K20 «cirka ca.» tre ganger på 11 tekster). «nivå grønn» (K14) og «har lengde 6,3 km» er stivt. Teksten bruker «topptur» riktig (jf. K21). | Feil (synlig) og språk | Se K10. Rettelsen i prompten eller innsettingen bør dekke både «ca.» og «cirka» foran `{tid}`. |
 | K23 | 12 (2 timer, Topptur) | Søket ga «Jeg fant ingen tur som passer søket ditt» med «Prøv 2,5 timer» og «Prøv marka (1 t 40 min)». Riktig: ingen topptur eller utsiktstur er kortere enn 130 min, og begge forslagene stemmer med dataene. Planen (rad 10–12) antok at man kan få «topptur erstattet med utsikt», men det kan ikke oppstå med dagens data: så snart den utsiktsturen som ikke er topptur («Vettakollen stasjon–Fuglemyrhytta», 155 min) passer, passer også den ekte toppturen «Vettakollen fra Vettakollen stasjon» (130 min). Samme begrensning står i `docs/uu-og-mobil-resultat.md`. | Testplan (begrensning) | Ikke en feil i appen. Regelen om at begrunnelsen skal si «utsiktstur» når topptur er erstattet, er derfor bare dekket av de automatiske testene med falsk KI, ikke mot ekte KI. Bør stå som en kjent begrensning i testresultatet. |
 | K24 | 13 (3 timer, innlogget testbruker, tur «Rundtur Vettakollen og Fuglemyrhytta») | KI-svaret ble forkastet med årsaken `for_lang`, og siden viste «Begrunnelse fra mal». Grensen på 300 tegn gjelder hele begrunnelsen etter at systemet har satt inn tall og lagt til historikksetningene. Her kom to slike setninger («Du får en blå tur fordi de tre siste grønne turene var lette for deg.» og «Du får en utsiktstur fordi du har vært fornøyd med utsiktsturer før.», ca. 160 tegn). KI-teksten alene var ca. 190 tegn etter innsetting, og summen ble over 300. Prompten ber om maks ca. 180 tegn (`prompt.py:20`), men KI skrev lengre. Det forkastede svaret sa også «en rundtur på {nivå} nivå», altså «blå nivå» (K1). Kontroller: `Select-String "@" logs/ki.log` ga ingen treff, så loggen har ingen e-post. | Forkastet av validering (riktig) og testplan | Valideringen fungerer, og fallbacken er korrekt. For innloggede brukere med to historikksetninger er det lite plass: prompten kan be om kortere tekst (for eksempel maks 120 tegn), eller telle historikksetningene med når KI får lengdekravet. Vurderes samlet. |
+| K25 | Ekstra søk (4 timer, ingen turtype, tur «Østmarksetra–Mariholtet») og «last på nytt»-sjekken | Sjekken fra planen: teksten og merket var **uendret etter F5** og **uendret når Hannah kom tilbake til første forslag** (Tilbake), så ingen ny tekst ble laget. «Nytt forslag» i samme sjekk ga ett nytt kall, og svaret ble forkastet med årsaken `tallord` (KI skrev «fire timer» selv). Dermed fikk det forslaget «Begrunnelse fra mal». «Start fra første forslag igjen» ble ikke testet med ekte KI (knappen vises bare i panelet «alle vist», se K26). Den første teksten i sjekken har de kjente svakhetene: turnavnet nevnes (K15), «de 4 timer» (K16) og «i nivået grønn» (K1). | Positivt resultat og kjente funn | Valideringen fanget et tallord som den skal. Ingen handling utover prompten (K16). |
+| K26 | – | «Start fra første forslag igjen» vises bare i panelet «Du har sett alle turene som passer søket», og det krever flere kall («Nytt forslag» til alle turene er vist). Den delen er dekket av de automatiske testene og av axe-testen 2026-12-12 (panelet vises og knappen er et vanlig skjema), men ikke kjørt mot ekte KI. | Begrensning | Bør stå som kjent begrensning i testresultatet. |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
@@ -185,3 +187,5 @@ Søk 10 (Begrunnelse fra mal, sammendrag «Lørdag 12. des. · 3 t · Topptur»,
 Hele begrunnelsen i søk 11 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t · Topptur», tur «Kolsåstoppen fra Gjettum»): «Turen er en topptur som passer søket ditt, og den er i tråd med tiden du har satt av (4 timer). Turen tar ca. ca. 3 t 15 min og har lengde 6,3 km og nivå grønn.» Under 300 tegn, nevner varigheten og turtypen.
 
 Søk 13 (Begrunnelse fra mal, innlogget testbruker, sammendrag «Lørdag 12. des. · 3 t», tur «Rundtur Vettakollen og Fuglemyrhytta»): «Turen tar ca. 2 t 40 min og passer innenfor 3 timer. Du får en blå tur fordi de tre siste grønne turene var lette for deg. Du får en utsiktstur fordi du har vært fornøyd med utsiktsturer før.» Forkastet KI-svar (`logs/ki.log`, 2026-12-12T20:29:10, kalltype `begrunnelse`, årsak `for_lang`): «Turen passer søket ditt godt, med en tid på {tid} og en lengde på {lengde} innenfor {varighet} du har satt av. Den er en rundtur på {nivå} nivå og har både utsikt og topp på ruten.»
+
+Ekstra søk til «last på nytt»-sjekken (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t», tur «Østmarksetra–Mariholtet»): «Turen Østmarksetra–Mariholtet passer søket ditt fordi den er en markatur som tar ca. 3 t 30 min på 7,8 km i nivået grønn, og det er innenfor de 4 timer du har satt av.» Forkastet KI-svar (`logs/ki.log`, 2026-12-12T20:37:04, kalltype `begrunnelse`, årsak `tallord`): «Turen er en markatur som passer et søk på fire timer. Den tar {tid} og er {lengde} lang, med nivå {nivå}, så den rekker fint innenfor {varighet} du har satt av.»
