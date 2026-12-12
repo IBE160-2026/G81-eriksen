@@ -18,7 +18,8 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 |---|----------|---------|------------|-----------------------------------------------|--------------------------------|----------------------|--------------------------|
 | 1 | 1 time | ingen | ingen | ✦ Skrevet med KI | ja | ikke relevant | delvis: gjentar seg og «grønn nivå», se funn K1 og K2 |
 | 2 | 1,5 timer | Marka | ingen | ✦ Skrevet med KI | ja | ja («om marka») | delvis: «valg på grønn» mangler et ord, «rolig» har ikke belegg, se K3 og K4 |
-| 3 | 2 timer | Utsikt | ingen | | | | |
+| 3 | 2 timer | Utsikt | ingen | – (ingen tur, ingen KI-kall) | – | – | Panelet «Jeg fant ingen tur som passer søket ditt» vist. Riktig: korteste utsiktstur er 130 min (K5) |
+| 3b | 2,5 timer | Utsikt | ingen | | | | (erstatter rad 3) |
 | 4 | 2,5 timer | ingen | velg ett | | | | |
 | 5 | 3 timer | Marka | ingen | | | | |
 | 6 | 3 timer | Utsikt | velg ett | | | | |
@@ -137,6 +138,7 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K2 | 1 | Teksten gjentar seg: «passer innenfor de 1 time du har satt av» og «Turen passer søket fordi den er kort nok til tidsrammen din» sier det samme to ganger. «de 1 time» er også stivt. | Gjentakelse og stil | Prompten kan be om kortere tekst uten gjentakelse, og et eksempel på en god begrunnelse kan hjelpe. Prompten kan justeres uten å endre kriteriene i `domene/ki_validering.py`. |
 | K3 | 2 (1,5 timer, Marka, tur «Langs Frognervassdraget») | «et rolig valg på grønn» mangler et ord («grønn tur» eller «grønt nivå»). Samme rotårsak som K1: `{nivå}` settes inn som «grønn» (hankjønn), og KI bruker den som om den kunne stå alene. | Språk | Se K1. Å be KI skrive «{nivå} tur» løser både K1 og K3. |
 | K4 | 2 | «et rolig valg» er en vurdering som ikke står i turdataene (bare nivå, lengde og tid er gitt). Den kan ikke kontrolleres. «søket ditt om marka» er også stivt. | Innhold og stil | Prompten kan si at begrunnelsen bare skal bruke det som er gitt (tid, lengde, nivå, turtype), uten egne vurderinger som «rolig». Vurderes mot hva som er et rimelig krav (FR-12). |
+| K5 | 3 (2 timer, Utsikt) | Søket ga «Jeg fant ingen tur som passer søket ditt». Det er riktig: den korteste utsiktsturen i databasen har estimert tid 130 min (Vettakollen fra Vettakollen stasjon), og ingen utsiktstur er kortere enn 2 timer. Raden kan derfor ikke gi en KI-begrunnelse. | Testplan | Ikke en feil i appen. Raden byttes med 2,5 timer Utsikt (rad 3b). Planen bør i en senere versjon bruke minst 2,5 timer for Utsikt. |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
