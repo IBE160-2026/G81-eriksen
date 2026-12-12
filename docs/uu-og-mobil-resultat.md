@@ -117,7 +117,6 @@ Kjørt mot den publiserte siden etter at all kode og alle tekster var merget (ma
 Totalt 30 kombinasjoner, 0 brudd. Fargekontrast står som «incomplete» på Søk ved 1280 px (11 elementer, kartet og tekst over kartflaten) og ved 360 px (1 element). axe kan ikke avgjøre kontrasten mot bakgrunnsbilder, og det er den samme merknaden som i seksjon 4.
 
 **Ikke dekket i denne runden:**
-- **Mørk modus ved 360 px for Søk, Turforslag med flere** og **tilstandspanelet «ingen treff»**. Søket med 1 t og topptur ga et vanlig forslag på de publiserte dataene, så panelet kom ikke opp.
 - **Skjermleser, tastatur og kartets prikker:** Det dekker ikke axe (se seksjon 7 for VoiceOver på iPhone).
 
 ### Sidevelgeren i Historikk (lokalt, 2026-12-12)
@@ -132,3 +131,16 @@ Testbrukeren på produksjon har bare 5 registreringer, så sidevelgeren (20 per 
 | Mørk, 1280 px | Side 1, 2 og 3 | 0 |
 
 Totalt 12 kombinasjoner, 0 brudd. Side 1 viser lenken «Neste side», og det ble ingen sidelengs rulling ved 360 px. `?side=999` gir en vanlig Historikk-side uten feil. Den lokale databasen og serveren er slettet og stoppet, og den vanlige `db.sqlite3` ble ikke rørt.
+
+### Mørk modus ved 360 px og tilstandspanelene (2026-12-12)
+
+Samme axe-oppsett, mot den publiserte siden. Dette var det som stod som ikke dekket i første runde (selve søket hadde da gitt et vanlig forslag).
+
+| Oppsett | Skjermer og tilstander | Brudd |
+|---|---|---|
+| Mørk, 360 px | Søk (første visning og med feil), Turforslag, Logg inn (vanlig og med feil), Lag konto, Historikk, Konto, 404 | 0 |
+| Alle fire oppsett (lys og mørk, 360 og 1280 px) | **Ingen treff** (topptur 2 t: «Jeg fant ingen tur som passer søket ditt»), **nivåtak** (utsikt, Grorud stasjon, 10 t, uinnlogget: «Ingen grønne turer passer søket») og **alle vist** (3 t fra Sognsvann etter tre ganger «Nytt forslag»: «Du har sett alle turene som passer søket») | 0 |
+
+Totalt 21 kombinasjoner, 0 brudd. Hvert panel ble bekreftet ved at overskriften på siden var den som er nevnt. Fargekontrast står som «incomplete» på Søk, som tidligere (kartet).
+
+Med dette er alle skjermer og tilstander som listen i seksjon 1 og 5 dekker kjørt i lys og mørk modus. Skjermleser, tastatur og kartets prikker dekkes ikke av axe.
