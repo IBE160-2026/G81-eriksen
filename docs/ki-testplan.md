@@ -24,7 +24,7 @@ Kjør minst 10 søk. Skriv i tabellen hva du så på første tur.
 | 5 | 3 timer | Marka | ingen | ✦ Skrevet med KI | ja («3 timer») | ja («er en markatur») | nei: «ca. ca.» og «grønn nivå», se K10 og K11 |
 | 6 | 3 timer | Utsikt | Gjettum | – (ingen tur, ingen KI-kall) | – | – | Panelet med tre endringsforslag vist. Riktig (K12) |
 | 6b | 3 timer | Utsikt | Vettakollen stasjon | ✦ Skrevet med KI | ja («3 timer») | ja («er en utsiktstur») | nei: nevner turnavnet (med startpunktet), «nivå grønn», se K13 og K14 |
-| 7 | 4 timer | ingen | ingen | | | | |
+| 7 | 4 timer | ingen | ingen | ✦ Skrevet med KI | ja («de 4 timer») | ikke relevant | nei: «de 4 timer», «grønn nivå», nevner turnavnet, se K15–K17 |
 | 8 | 5 timer | Marka | ingen | | | | |
 | 9 | 6 timer | Utsikt | ingen | | | | |
 | 10 | 3 timer | Topptur (gruppe: se under) | ingen | | | | |
@@ -149,6 +149,9 @@ Vurdering: Valgte KI turer som passer ønsket, og bare turer fra treffene? Er de
 | K12 | 6 (3 timer, Utsikt, Gjettum) | Søket ga «Jeg fant ingen tur som passer søket ditt» med forslagene «Prøv 3,5 timer», «Prøv fra Vettakollen stasjon» og «Prøv marka (1 t 40 min)». Riktig: Gjettum har bare «Kolsåstoppen fra Gjettum» (utsikt, 195 min) og «Dælivann rundt fra Gjettum» (marka, 100 min). Alle tre forslagene stemmer med dataene (210 min, utsiktsturer fra Vettakollen stasjon, 100 min). | Testplan (bekreftelse) | Ikke en feil. Planen bør bruke Vettakollen stasjon for Utsikt med startpunkt. Rad 6b erstatter rad 6. |
 | K13 | 6b (3 timer, Utsikt, Vettakollen stasjon, tur «Vettakollen stasjon–Fuglemyrhytta») | Teksten sier «Turen heter Vettakollen stasjon–Fuglemyrhytta». Navnet inneholder startpunktet brukeren valgte, og prompten sier «Ikke nevn startpunkt» (`prompt.py:31`). KI får turnavnet som data (`prompt.py:51`), så regelen om startpunkt og dataene motsier hverandre. «Turen heter …» er også overflødig, siden navnet står som overskrift rett over. Sjekkpunktet «teksten nevner ikke startpunktet» i denne planen sier «KI får bare en ID», men det gjelder bare selve startpunktet, ikke turnavnet. | Regelbrudd (svakt) og stil | Prompten kan si at turnavnet ikke skal nevnes, eller at begrunnelsen ikke skal navngi noe sted. Eventuelt kan validatoren avvise svar som inneholder turnavnet. Planens sjekkpunkt bør presiseres. |
 | K14 | 6b | «med nivå grønn» (nivå foran ordet) er en ny variant av K1: «{nivå}» brukes uten substantiv, men med omvendt ordstilling. Femte tekst med problemet. | Språk | Se K1. |
+| K15 | 7 (4 timer, ingen turtype, tur «Østmarksetra–Mariholtet») | Teksten sier «Turen Østmarksetra–Mariholtet er en tur-retur i marka». Turnavnet nevnes igjen (se K13), og navnet står som overskrift rett over. Brukeren valgte ikke startpunkt, så regelen om startpunkt er ikke brutt, men navnet er overflødig. | Stil | Se K13. |
+| K16 | 1, 4 og 7 | «de 1 time», «de 2,5 timer» og «de 4 timer du har satt av»: KI skriver «de» foran `{varighet}`, som settes inn som «4 timer». «de» krever bestemt form: «de 4 timene». Tre av syv tekster. | Språk (grammatikk) | Prompten kan si at `{varighet}` ikke skal ha «de» foran, for eksempel «du har satt av {varighet}». Utvidelse av K2. |
+| K17 | 7 | «grønn nivå» igjen (K1) og «7,8 km lengde» er stivt (K11). | Språk | Se K1. |
 
 Hele begrunnelsen i søk 1 (✦ Skrevet med KI): «Turen er en marka-tur på ca. 50 min med 2,2 km lengde og grønn nivå, og den passer innenfor de 1 time du har satt av. Turen passer søket fordi den er kort nok til tidsrammen din.» Tallene og nivået er satt inn av systemet. Teksten er under 300 tegn, nevner varigheten og nevner ikke startpunktet.
 
@@ -163,3 +166,5 @@ Hele begrunnelsen i søk 4 (✦ Skrevet med KI, sammendrag «2,5 t · Vettakolle
 Hele begrunnelsen i søk 5 (✦ Skrevet med KI, sammendrag «3 t · Marka», tur «Vestmarksetra–Skaugumsåsen»): «Turen passer søket fordi den er en markatur, og den varer ca. ca. 2 t 50 min med 3 timer satt av. Den har 6,7 km lengde og grønn nivå.» Under 300 tegn, nevner varigheten og turtypen, nevner ikke startpunktet.
 
 Hele begrunnelsen i søk 6b (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 3 t · Utsikt · Vettakollen stasjon», tur «Vettakollen stasjon–Fuglemyrhytta»): «Turen er en utsiktstur som passer søket ditt, med 3 timer satt av. Turen heter Vettakollen stasjon–Fuglemyrhytta, og den har ca. 2 t 35 min og 5,5 km med nivå grønn.» Under 300 tegn, nevner varigheten og turtypen. Nevner turnavnet, som inneholder startpunktet (K13).
+
+Hele begrunnelsen i søk 7 (✦ Skrevet med KI, sammendrag «Lørdag 12. des. · 4 t», tur «Østmarksetra–Mariholtet»): «Turen Østmarksetra–Mariholtet er en tur-retur i marka som passer søket ditt. Den tar ca. 3 t 30 min og ligger innenfor de 4 timer du har satt av, med 7,8 km lengde og grønn nivå.» Under 300 tegn, nevner varigheten.
