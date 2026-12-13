@@ -376,7 +376,8 @@ def _kall_ki(
     resultat = valider_begrunnelse(svar.tekst, sok, tur, tilstand.status, tillegg)
     if resultat.ok:
         return resultat.tekst, True
-    _logg(KALLTYPE_BEGRUNNELSE, str(resultat.forkastelse), svar.tekst)
+    # NFR-5: svaret kan sitere ønsket, så med et ønske i meldingen logges bare årsaken.
+    _logg(KALLTYPE_BEGRUNNELSE, str(resultat.forkastelse), None if bruk_onske else svar.tekst)
     return ferdig_reserve, False
 
 
