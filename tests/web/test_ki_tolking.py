@@ -257,16 +257,15 @@ class KallBForkastetTest(TolkBase):
         self.assertNotContains(svar, MELDING)
         self.assertNotContains(svar, "rundt 5 km")
         self.assertFalse(self.lagret(adresse).onske_ignorert)
-        self.logg.assert_called_once_with(
-            "begrunnelse", "siffer", "Du ba om rundt 5 km. {varighet}"
-        )
+        # NFR-5: svaret kan sitere ønsket, så bare årsaken logges når et ønske er sendt med
+        self.logg.assert_called_once_with("begrunnelse", "siffer", None)
 
     def test_ki_tekst_med_rundt_5_km_forkastes_paa_sifferet(self):  # FR-12
         falsk = FalskKi("Fin tur på rundt 5 km for {varighet}.", tolkning=["marka-lang"])
         adresse = self.sok_med(onske="rundt 5 km", falsk=falsk)
         self.hent(adresse, falsk)
         self.logg.assert_called_once()
-        self.assertEqual(self.logg.call_args.args[:2], ("begrunnelse", "siffer"))
+        self.assertEqual(self.logg.call_args.args, ("begrunnelse", "siffer", None))  # NFR-5
 
     def test_forkastet_kall_b_paa_en_tur_pavirker_ikke_neste(self):  # FR-13
         falsk = FalskKi("Fin tur 5 {varighet}", tolkning=["utsikt-kort"])
