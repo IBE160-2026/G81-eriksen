@@ -242,4 +242,18 @@ Hannah godkjente forslag 1–8 og K32. Endret i `tjenester/ki/prompt.py` (kall B
 
 K32: `turforslag/sokflyt.py` logger nå bare årsaken (uten KI-svaret) når en begrunnelse forkastes og et ønske ble sendt med. Uten ønske logges svaret som før. Testene i `tests/web/test_ki_tolking.py` er oppdatert. Kriteriene i `domene/ki_validering.py` er ikke endret. K29 og K31 (tolkingen får ikke lengde og høydemeter) står som kjent begrensning.
 
-Effekten mot ekte KI er ikke målt ennå.
+### Kontroll mot ekte KI etter endringene (Hannah, 2026-12-13, ny nettleser)
+
+| # | Søk | Tur | Begrunnelse (✦ KI) | Vurdering |
+|---|---|---|---|---|
+| R1 | 1 time, ingen turtype | Til Lutvann | «Turen tar ca. ca. 50 min og passer søket ditt, som har satt av 1 time. Det er en grønn tur på 2,2 km, og den er en marka-tur i tur-retur-form.» | Rettet: «en grønn tur», ingen «de 1 time», mindre gjentakelse. Ikke rettet: «ca. ca.» |
+| R2 | 6 timer, Utsikt | Kolsåstoppen fra Gjettum | «Turen er en utsiktstur i tur-retur-form, og den er ca. ca. 3 t 15 min lang. Den passer søket ditt, siden du har satt av 6 timer og ønsker utsikt.» | Rettet: ingen «Oslofjorden», ingen «de 6 timer». Ikke rettet: «ca. ca.». Ny småfeil: tid kalt «lang» |
+| R3 | 3 timer, «ikke noe bratt, jeg har med barn» | Vestmarksetra–Skaugumsåsen | «Turen er på ca. ca. 2 t 50 min med en lengde på 6,7 km km, og den passer de 3 timer du har satt av. Den er en grønn tur i marka, og du ønsket ikke noe bratt, så dette passer ønsket ditt.» | Rettet: ingen «passer for barn». Ikke rettet: bratthet påstås fordi tolkingen valgte turen («onsket» true, K29, K31), «ca. ca.», «de 3 timer». Ny: «6,7 km km» |
+| R4 | 3 timer, «noe på Mars» | Vestmarksetra–Skaugumsåsen | «Turen passer søket, da den tar ca. ca. 2 t 50 min og søkeren har satt av 3 timer. Turen er en marka-tur i tur-retur-form på 6,7 km og er en grønn tur.» | Rettet: ønsket nevnes ikke (K30). Ny: «søkeren» i tredje person (som «Ola», K28) |
+
+Konklusjon: prompten rettet nivåord, turnavn, steder, «Ola» og selvmotsigelsen, men ikke dobbelt enhet ved plassholderne («ca. ca.» i fire av fire, «km km» én gang). Hannah godkjente derfor to tillegg:
+
+- **A.** `domene/ki_validering.py` fjerner «ca.», «cirka» og «omtrent» rett foran `{tid}`, «km» og «kilometer» rett etter `{lengde}` og «de» rett foran `{varighet}`, før verdiene settes inn. Kriteriene for forkasting er ikke endret. Testene `test_dobbelt_ord_ved_plassholdere_fjernes` og `test_ord_ellers_i_teksten_beholdes` dekker dette.
+- **B.** Prompten sier nå «Skriv til søkeren med «du», aldri om søkeren i tredje person».
+
+Påstand om bratthet når tolkingen har valgt turen (R3) står som kjent begrensning sammen med K29 og K31. Effekten av A og B er ikke kontrollert mot ekte KI; A er dekket av enhetstester.

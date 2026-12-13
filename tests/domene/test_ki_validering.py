@@ -35,6 +35,28 @@ class KiValideringTest(unittest.TestCase):
             "Den har utsikt, som du ba om, og er grønn, som passer når du er ny.",
         )
 
+    def test_dobbelt_ord_ved_plassholdere_fjernes(self):  # FR-12
+        tilfeller = [
+            ("Turen tar ca. {tid} innenfor {varighet}.", "Turen tar ca. 1 t 35 min innenfor"),
+            ("Turen tar cirka {tid} innenfor {varighet}.", "Turen tar ca. 1 t 35 min innenfor"),
+            ("Turen tar omtrent {tid} på {varighet}.", "Turen tar ca. 1 t 35 min på"),
+            ("Den er {lengde} km lang, {varighet}.", "Den er 7,2 km lang,"),
+            ("Den er {lengde} kilometer, {varighet}.", "Den er 7,2 km,"),
+            ("Den passer de {varighet} du har.", "Den passer 2 timer du har."),
+        ]
+        for tekst, start in tilfeller:
+            with self.subTest(tekst=tekst):
+                r = valider(tekst, estimert_tid_min=95, lengde_m=3600, form=Form.TUR_RETUR)
+                self.assertTrue(r.ok)
+                self.assertTrue(r.tekst.startswith(start), r.tekst)
+                for dobbelt in ("ca. ca.", "km km", "de 2 timer"):
+                    self.assertNotIn(dobbelt, r.tekst)
+
+    def test_ord_ellers_i_teksten_beholdes(self):  # FR-12
+        r = valider("De tar ca. en pause på {lengde} og bruker {varighet}.", lengde_m=1000)
+        self.assertTrue(r.ok)
+        self.assertTrue(r.tekst.startswith("De tar ca. en pause"), r.tekst)
+
     def test_tom(self):  # FR-13
         for tekst in ("", "   ", "\n\t"):
             with self.subTest(tekst=tekst):

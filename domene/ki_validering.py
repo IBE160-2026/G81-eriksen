@@ -82,6 +82,13 @@ _PLASSHOLDER = re.compile(r"\{(" + "|".join(PLASSHOLDERE) + r")\}")
 _ORD = re.compile(r"[^\W\d_]+")
 # En plassholder må ikke henge sammen med bokstaver: «to{tid}» er ett ord i sluttteksten.
 _LIMT_I_BOKSTAV = re.compile(r"(?<=[^\W\d_])\{|\}(?=[^\W\d_])")
+# Ord KI skriver ved plassholdere som verdien selv har: «ca. {tid}» blir ellers «ca. ca. 2 t»,
+# «{lengde} km» blir «6,7 km km», og «de {varighet}» blir «de 3 timer».
+_DOBBELT_VED_PLASSHOLDER = (
+    re.compile(r"\b(?:ca\.|cirka|omtrent)\s*(?=\{tid\})"),
+    re.compile(r"(?<=\{lengde\})\s*(?:km|kilometer)\b"),
+    re.compile(r"\bde\s+(?=\{varighet\})"),
+)
 
 
 def _uten_usynlige(tekst: str) -> str:
@@ -165,6 +172,8 @@ def valider_begrunnelse(
         "lengde": formater_lengde(total_lengde_m(tur.form, tur.lengde_m)),
         "nivå": nivaord(tur.turniva),
     }
+    for monster in _DOBBELT_VED_PLASSHOLDER:
+        tekst = monster.sub("", tekst)
     ferdig = _PLASSHOLDER.sub(lambda m: verdier[m.group(1)], tekst)
     deler = [ferdig, *(unicodedata.normalize("NFC", t) for t in tillegg if t.strip())]
     ferdig = " ".join(" ".join(deler).split())
