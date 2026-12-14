@@ -120,24 +120,24 @@ I tillegg, utenfor det dokumentet:
 ### 4.1 Fordeler med KI-assistanse
 
 **Effektivitet og produktivitet:**
-- Belegg: 635 commits, 162 PR-er og en publisert app med 24 turer, konto, nivåregler, KI-begrunnelse, bekledningstips og 1209 tester på tre måneder, utviklet av én person. 94 commits og 14 stories ble merget 27.11.
+- På tre måneder ble det 635 commits, 162 PR-er og en publisert app med 24 turer, konto, nivåregler, KI-begrunnelse, bekledningstips og 1209 tester, utviklet av én person. 94 commits og 14 stories ble merget 27.11.
 - Jeg var veldig usikker på selve byggingen av stories i forkant. I starten var jeg litt bekymret for kapasiteten og for hvor lang tid det kom til å ta. Da jeg først kom i gang gikk det overraskende raskt, noe som var veldig positivt. Det ga også rom til å gjøre mindre endringer i design og uttrykk for å bedre helhetsinntrykket.
-- Belegg for det siste: egne designendringer sent i løpet, blant annet toppmeny i grønt og komprimert Søk (PR #120, L929) og ny høydeprofil-illustrasjon (PR #122, L928).
+- Eksempler på det siste er egne designendringer sent i løpet, blant annet toppmeny i grønt og komprimert Søk (PR #120, L929) og ny høydeprofil-illustrasjon (PR #122, L928).
 
 **Læring og forståelse:**
-- Belegg: BMAD-workflowene stilte spørsmål underveis (coaching), og de åpne spørsmålene i spec tvang fram valg.
+- BMAD-workflowene stilte spørsmål underveis (coaching), og de åpne spørsmålene i spec tvang fram valg.
 - Da jeg oppdaget at BMAD har en party mode, brukte jeg den når jeg trengte det. Den hjalp meg å forstå vurderingene bak et valg og hva ulike løsninger eller alternativer ville innebære. Den hjalp meg også å forstå hva jeg valgte bort. Før jeg fant party mode, brukte jeg KI til å svare på spørsmål om hva ulike beslutninger ville bety.
-- Belegg: party-runder ved Story 1.5–1.8 (L978–L981 og `_bmad-output/party-mode/2026-11-23-rundt-bordet-story-1-5.html`).
+- Jeg brukte party-runder ved Story 1.5–1.8 (L978–L981 og `_bmad-output/party-mode/2026-11-23-rundt-bordet-story-1-5.html`).
 - Et konkret eksempel er Story 1.8 (L978, PR #31). I party-runden om de åpne spørsmålene i spec-en oppdaget Mary at den svarte og den røde turen (580 og 575 minutter) aldri kunne foreslås med maks varighet på 8 timer. Jeg valgte da 12 timer (valg 4B), og det endret PRD-en fra «1–8 t» til «1–12 t», valglista for Varighet i EXPERIENCE.md og epics.md. Etter at saken var diskutert i party mode ble jeg i større grad klar over problematikken. Jeg tenkte at en grense med god margin ville hindre liknende problemer senere hvis det kom flere lengre turer. Tanken var å spare meg for ekstraarbeid, i stedet for å sette den nye grensen akkurat på den lengste turen.
 
 **Kvalitet på koden:**
-- Belegg: tre review-lag på hver story, 1209 tester, `ruff`, og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
+- Hver story hadde tre review-lag, og koden er kontrollert med 1209 tester, `ruff` og en axe-sjekk uten brudd i Chrome. Review fant reelle feil (eksempel 2, 3 og 4 i `docs/ki-styring.md`).
 - Jeg tror ikke jeg ville oppdaget feil hvis de ikke hadde blitt synliggjort av testing, KI eller review.
 
 ### 4.2 Begrensninger og ulemper
 
 **Kvalitet og pålitelighet:**
-- Belegg: KI skrev en prompt aldri prøvd mot ekte modell, en validator med hull, ukontrollert brukertekst i logg og ruter med feil (se 3.3). Flere feil ble funnet først av review, målinger eller brukertest, ikke av KI selv.
+- KI skrev en prompt aldri prøvd mot ekte modell, en validator med hull, ukontrollert brukertekst i logg og ruter med feil (se 3.3). Flere feil ble funnet først av review, målinger eller brukertest, ikke av KI selv.
 - Jeg oppdaget feil først og fremst ved at KI nevnte dem. Noen ganger så jeg dem selv i produktet, men før nettsiden kunne åpnes var det vanskelig for meg å verifisere og kontrollere noe. Det henger sammen med manglende forståelse og kompetanse innen koding.
 
 **Avhengighet og forståelse:**
@@ -145,12 +145,12 @@ I tillegg, utenfor det dokumentet:
 - Jeg kunne forklart brukerflyten, men svært lite om byggingen og koden som ligger til grunn. Jeg hadde ingen kompetanse på dette i forkant. Jeg har dessuten skrevet en bacheloroppgave parallelt, og har derfor dessverre hatt svært begrenset kapasitet til å fordype meg i teoriene og pensum som har vært tilgjengelig.
 
 **Kreativitet og problemløsning:**
-- Belegg: KI diktet opp en eksempeltur og et tidsestimat i mockene (rettet), og forslaget om KI-grense var 10 kall per økt (jeg valgte 20 per 60 minutter per nettleser) (`.memlog.md`, L991).
+- KI diktet opp en eksempeltur og et tidsestimat i mockene (rettet), og forslaget om KI-grense var 10 kall per økt (jeg valgte 20 per 60 minutter per nettleser) (`.memlog.md`, L991).
 - KI påvirket valgene mine ved at det hele tiden stod «recommended». Det kunne potensielt blitt skummelt, for med manglende kompetanse valgte jeg som hovedregel det KI anbefalte, men ikke uten unntak (se KI-grensen over). Den manglende kompetansen gjorde meg derfor svært avhengig av KI sine vurderinger og innspill for å ta valg og bygge applikasjonen.
 
 ### 4.3 Sammenligning: Med og uten KI
 
-Jeg hadde ikke klart å lage denne nettsiden uten KI. Hvis jeg skulle ha laget en applikasjon fra bunnen av, ville den vært mye mindre komplisert, og jeg måtte ha holdt meg til enkle oppsett. Jeg måtte absolutt ha brukt mye mer tid på både å lære faget og å forstå de ulike stegene. Belegg: 24 kontrollerte turer med ut.no-sjekk, 41 planlagte stories, en brukertest og en publisert løsning på tre måneder.
+Jeg hadde ikke klart å lage denne nettsiden uten KI. Hvis jeg skulle ha laget en applikasjon fra bunnen av, ville den vært mye mindre komplisert, og jeg måtte ha holdt meg til enkle oppsett. Jeg måtte absolutt ha brukt mye mer tid på både å lære faget og å forstå de ulike stegene. Med KI ble det 24 kontrollerte turer med ut.no-sjekk, 41 planlagte stories, en brukertest og en publisert løsning på tre måneder.
 
 ### 4.4 Samlet vurdering
 
@@ -158,7 +158,7 @@ Gjennom dette faget har jeg lært mye om hva KI kan bidra med og hva den er i st
 
 Den viktigste lærdommen om å styre KI er at jeg må kontrollere det KI sier, og at det jeg mener blir forstått. Derfor er det viktig å være presis i språket og unngå misforståelser gjennom klare og tydelige formuleringer og ord. Med korte meldinger er det også lettere å sikre at KI forstår oppgaven som skal løses.
 
-Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review i flere lag og at regler eier alt som må være riktig, mens KI formulerer og tolker.
+Det som fungerte best var spec før kode, godkjenning av tekster, review i flere lag og at regler eier alt som må være riktig, mens KI formulerer og tolker.
 
 ---
 
@@ -166,14 +166,14 @@ Belegg: det som fungerte best var spec før kode, godkjenning av tekster, review
 
 ### 5.1 Ansvar og eierskap
 
-Belegg: all kode i repoet er committet av meg, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og min godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
+All kode i repoet er committet av meg, og commits med KI-medvirkning har `Co-Authored-By: Claude`. Kvalitet ble sikret med spec, review, tester og min godkjenning før merge. Brief, PRD og arkitektur bygger på egne beslutninger dokumentert i `.memlog.md`.
 Jeg mener at det er jeg som står ansvarlig for arbeidet jeg leverer. Derfor er jeg også ansvarlig for de delene KI har laget for meg. Jeg burde sikkert vært flinkere til å lese gjennom koden og alle detaljene, men med min bakgrunn og kompetanse har jeg valgt å stole på review og tester.
 
 Når det gjelder opphavsrett og lisens (Kartverket CC BY 4.0, OSM ODbL, MET), har KI vært tydelig på at kreditering må være på plass. Jeg har derfor valgt å stole på at dette er tatt hensyn til, for å unngå feil med kreditering og med hvem som eier hva.
 
 ### 5.2 Transparens
 
-Belegg: hele prosessen er sporbar i repoet (sesjonslogger, spec, `docs/ki-styring.md`), og appen merker KI-tekst med «Skrevet med KI» og reservetekst med «Begrunnelse fra mal». Faglærers tilbakemelding på briefen sier selv at den er utarbeidet med KI-støtte. Kilder til rapporten ble samlet av Claude Code fra loggene, og utkastet ble strukturert med KI-hjelp.
+Hele prosessen er sporbar i repoet (sesjonslogger, spec, `docs/ki-styring.md`), og appen merker KI-tekst med «Skrevet med KI» og reservetekst med «Begrunnelse fra mal». Faglærers tilbakemelding på briefen sier selv at den er utarbeidet med KI-støtte. Kilder til rapporten ble samlet av Claude Code fra loggene, og utkastet ble strukturert med KI-hjelp.
 Jeg mener at KI-bruk absolutt må være tydelig kommunisert. Det har betydning for mottakeren, og det er viktig å være åpen om hva jeg har gjort selv og hva jeg har brukt KI til.
 
 ### 5.3 Påvirkning på læring og kompetanse
@@ -198,7 +198,6 @@ Derfor tror jeg også at det vi har lært i dette faget vil være svært nyttig 
 
 ### 5.5 Datasikkerhet og personvern
 
-Belegg:
 - **Delt med KI i utviklingen:** kode, spec, logger og offentlige turdata. Personopplysninger i repoet er bare navn og e-post i git og loggene.
 - **Hemmeligheter:** `.env`, `.env.*` og `.vercel/` er ignorert, og en kontroll av hele historikken 29.11 fant ingen nøkler (`docs/historikk-og-sporbarhet.md`). API-nøkkelen ligger bare i `.env` og i Vercel Production og skrives aldri i chat. KI svarte at `.env` ikke er lest eller logget, men det er KI sitt eget utsagn, og jeg kan ikke kontrollere det selv.
 - **Delt med KI i appen:** bare søket, turen og et renset fritekstønske, aldri e-post eller bruker-ID. Forkastede svar logges uten personopplysninger, og loggen slettes etter 30 dager.
@@ -216,12 +215,12 @@ Nå som jeg kjenner til flere av disse utfordringene, ville jeg vært mer forber
 
 ### 6.1 Kodekvalitet og vedlikehold
 
-Belegg: domenelogikken er gjort uavhengig av Django og dekket av tester, mappestrukturen følger arkitekturdokumentet, og `ruff` kjøres grønt. KI-kode var ofte tilstrekkelig, men hadde hull som tester og review måtte finne, for eksempel `lastinn` som bare fanget én feiltype og en nivåheving som ikke er atomisk (`deferred-work.md`).
+Domenelogikken er gjort uavhengig av Django og dekket av tester, mappestrukturen følger arkitekturdokumentet, og `ruff` kjøres grønt. KI-kode var ofte tilstrekkelig, men hadde hull som tester og review måtte finne, for eksempel `lastinn` som bare fanget én feiltype og en nivåheving som ikke er atomisk (`deferred-work.md`).
 Jeg kan dessverre ikke svare på om KI-skrevet kode eller min egen kode er enklest å forstå og feilsøke. Jeg kan ikke koding fra før, og jeg har ikke brukt mye tid på å lære meg å kode selv, så det er vanskelig for meg å vite om det ene eller det andre er bedre å feilsøke eller jobbe med.
 
 ### 6.2 Standarder og beste praksis
 
-Belegg: Eksempler på KI-forslag som ikke fulgte beste praksis, er en validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene.
+Eksempler på KI-forslag som ikke fulgte beste praksis, er en validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene.
 Jeg har hatt et ønske om å verifisere selv der det har vært større prosesser, der det har handlet om personopplysninger, eller der det har handlet om flyten i applikasjonen.
 
 ### 6.3 Fremtidig utvikling
