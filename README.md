@@ -1,6 +1,6 @@
 # G81 — Hannah Eriksen
 
-**Publisert side:** <https://your-next-adventure.vercel.app> (NFR-10). Se [Publisering på Vercel](#publisering-på-vercel).
+**Publisert side:** <https://your-next-adventure.vercel.app?_vercel_share=CuFprexi0oQtQjK7FAynnUOiKZwCjAw9> (NFR-10). Siden er beskyttet med Vercel-innlogging, og lenken over gir tilgang uten Vercel-bruker. Åpne lenken én gang, så kan du bruke siden som vanlig i samme nettleser. Får du en innloggingsside fra Vercel senere, åpner du lenken på nytt. Se [Publisering på Vercel](#publisering-på-vercel).
 
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
@@ -134,7 +134,7 @@ ruff format --check .
 
 ## Publisering på Vercel
 
-Appen ligger på <https://your-next-adventure.vercel.app>, med en Postgres-database hos Neon. Både appen (`fra1`) og databasen ligger i Frankfurt.
+Appen ligger på <https://your-next-adventure.vercel.app>, med en Postgres-database hos Neon. Både appen (`fra1`) og databasen ligger i Frankfurt. Siden er beskyttet med Vercel Authentication for alle utrullinger, og åpnes uten Vercel-bruker med delelenken øverst i README (Shareable Link, «Anyone with the link»).
 
 - **`main`** publiseres automatisk til adressen over etter hver merge.
 - **Hver pull request** får en egen forhåndsvisning med en egen kopi av databasen (en Neon-gren). Forhåndsvisningen krever innlogging hos Vercel.
