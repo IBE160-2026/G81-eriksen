@@ -7,7 +7,7 @@
 **Gruppemedlemmer:**
 - Hannah Eriksen - student-ID 231222, haeri5883@himolde.no
 
-(Bård Pettersen står med 6 commits i git, men er faglærer og ikke gruppemedlem: han la inn oppsettet av repoet, sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.)
+(Bård Pettersen står med 6 commits i git, men er faglærer og ikke gruppemedlem. Han la inn oppsettet av repoet, sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.)
 
 **Dato:** 08.12.2026
 
@@ -17,13 +17,13 @@
 
 ### 2.1 Oversikt over prosjektet
 
-*Your Next Adventure* er en nettside for nybegynnere som vil på fottur i Oslo-området, inkludert Oslomarka. Brukeren oppgir hvor lenge hen vil være ute og hvilken dag, og kan velge startpunkt, turtype og skrive et ønske i vanlig språk. Appen gir ett turforslag om gangen fra en kuratert database med 24 kontrollerte turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå (grønn, blå, rød eller svart), estimert tid, begrunnelse og bekledningstips fra værvarselet til MET. Brukeren kan lage konto, registrere gjennomførte turer med vurdering og se historikken. Forslagene tilpasses etter faste regler: en lett tur hever nivåtaket, en vanskelig tur senker det, og turtyper brukeren var fornøyd med kommer først.
+*Your Next Adventure* er en nettside for nybegynnere som vil på fottur i Oslo-området, inkludert Oslomarka. Brukeren oppgir hvor lenge hen vil være ute og hvilken dag, og kan velge startpunkt, turtype og skrive et ønske i vanlig språk. Appen gir ett turforslag om gangen fra en kuratert database med 24 kontrollerte turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå (grønn, blå, rød eller svart), estimert tid, begrunnelse og bekledningstips fra værvarselet til MET. Brukeren kan lage konto, registrere gjennomførte turer med vurdering og se historikken. Forslagene tilpasses etter faste regler. En lett tur hever nivåtaket, en vanskelig tur senker det, og turtyper brukeren var fornøyd med kommer først.
 
-Hovedmålet var å vise at KI kan brukes til å tolke et ønske og forklare et forslag, mens regler styrer alt som må være riktig: valg av tur, nivå, tid og sikkerhet. KI velger aldri en tur utenfor databasen. Appen er publisert på Vercel (<https://your-next-adventure.vercel.app>). Brief og PRD beskriver målet, og faglærers tilbakemelding på briefen (06.10.2026) ga de viktigste valgene: en fast turdatabase i stedet for KI-genererte ruter, testbare suksesskriterier og avgrenset geografi og brukergruppe (`docs/tilbakemelding-product-brief.md`).
+Hovedmålet var å vise at KI kan brukes til å tolke et ønske og forklare et forslag, mens regler styrer alt som må være riktig, som valg av tur, nivå, tid og sikkerhet. KI velger aldri en tur utenfor databasen. Appen er publisert på Vercel (<https://your-next-adventure.vercel.app>). Brief og PRD beskriver målet, og faglærers tilbakemelding på briefen (06.10.2026) ga de viktigste valgene. Det var en fast turdatabase i stedet for KI-genererte ruter, testbare suksesskriterier og avgrenset geografi og brukergruppe (`docs/tilbakemelding-product-brief.md`).
 
 ### 2.2 Arbeidsmetodikk
 
-Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 79 sesjonslogger pluss `issues.md`), og i git står jeg, Hannah Eriksen, for 569 av 575 commits (419 under ett navn og 150 under en annen git-identitet, som er GitHubs merge-commits av mine egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen: oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.
+Prosjektet er i praksis utviklet av én person. Det finnes bare én loggmappe (`.logs/hannah-eriksen/`, 79 sesjonslogger pluss `issues.md`), og i git står jeg, Hannah Eriksen, for 569 av 575 commits (419 under ett navn og 150 under en annen git-identitet, som er GitHubs merge-commits av mine egne PR-er). Seks commits er skrevet av faglærer Bård Pettersen. Det gjelder oppsettet av repoet (07.09), sesjonslogg-skillen og de skriftlige tilbakemeldingene på brief og PRD.
 
 Arbeidet fulgte BMAD-metoden og et fast mønster, slik det står i sesjonsloggene og i `CLAUDE.md`:
 - **Plan før kode.** Hver story fikk en spec (`_bmad-output/implementation-artifacts/spec-*.md`) med akseptkriterier, «Never»-regler og åpne spørsmål. Jeg godkjente spec og svarte på åpne spørsmål før noe ble implementert.
@@ -32,11 +32,11 @@ Arbeidet fulgte BMAD-metoden og et fast mønster, slik det står i sesjonsloggen
 - **Sesjonslogg etter hver økt** (skillen `sesjonslogg`): Oppgave, Plan, Resultat og åpne punkter, med åpne punkter også i `issues.md`.
 - **Jeg som produkteier:** jeg godkjente kravlister, brukertekster og alle kravendringer.
 
-Tall (git, 08.12.2026): 575 commits mellom 07.09 og 08.12.2026, 150 PR-er, 437 av commitsene etter at implementeringen startet 22.11, og flest på én dag 27.11 (94). Antall tester gikk fra 47 (story 1.1) til 1207 (siste kjøring).
+Tall fra git (08.12.2026) viser 575 commits mellom 07.09 og 08.12.2026, 150 PR-er, 437 av commitsene etter at implementeringen startet 22.11, og flest på én dag 27.11 (94). Antall tester gikk fra 47 (story 1.1) til 1207 (siste kjøring).
 
 ### 2.3 Teknologi og verktøy
 
-- **Frontend:** Djangos maler med HTML og CSS (design-tokens, mørk modus), liten JavaScript-fil for progressiv forbedring. Kart: Leaflet 1.9.4 (lagt i repoet) og Kartverkets topografiske fliser. Ingen JS-rammeverk, og alt virker uten JavaScript.
+- **Frontend:** Djangos maler med HTML og CSS (design-tokens, mørk modus), liten JavaScript-fil for progressiv forbedring. Kartet bruker Leaflet 1.9.4 (lagt i repoet) og Kartverkets topografiske fliser. Ingen JS-rammeverk, og alt virker uten JavaScript.
 - **Backend:** Python 3.12–3.15 med Django 6.1.3 som monolitt. Domenelogikk (nivå, tid, utvalg, validering av KI-tekst) ligger i `domene/` uten Django-avhengighet.
 - **Database:** SQLite lokalt og Neon Postgres på Vercel, med en egen Neon-gren per forhåndsvisning (PR).
 - **KI-verktøy i utviklingen:** Claude Code (i VS Code) med BMAD-skills (bmad-prd, bmad-ux, bmad-architecture, bmad-create-epics-and-stories, bmad-build, bmad-correct-course m.fl.) og subagenter. Claude in Chrome ble brukt til å sjekke ferdig bygget UI.
@@ -49,22 +49,22 @@ Tall (git, 08.12.2026): 575 commits mellom 07.09 og 08.12.2026, 150 PR-er, 437 a
 **Fase 1: Planlegging (07.09 – 22.11.2026)**
 
 Kronologi (L### og commit fra git/loggene):
-1. **Product brief** (engelsk, 17.09) og faglærers tilbakemelding 06.10. Jeg fulgte den opp 19.10 (norsk versjon, avgrenset til nybegynnere i Oslo-området, kuratert turdatabase, lærende personalisering flyttet til visjon) etter en egen endringsplan (`docs/endringsplan-product-brief.md`; commit f2966a6, 4d6b90c, 58ed9ef). Faglærer foreslo Molde-regionen, men jeg valgte Oslo-området: jeg bor rett utenfor Oslo og er kjent i området, så det ville vært unaturlig å velge Molde. Jeg brukte Claude i VS Code til å skrive, men ga tydelige rammer og styrte prosessen. Endringene var et resultat av tilbakemeldingen og anbefalingene i den, og Claude tolket og sammenlignet anbefalingene med briefen. Ordrette prompter fra denne perioden er ikke bevart (se vedlegg 8).
+1. **Product brief** (engelsk, 17.09) og faglærers tilbakemelding 06.10. Jeg fulgte den opp 19.10 (norsk versjon, avgrenset til nybegynnere i Oslo-området, kuratert turdatabase, lærende personalisering flyttet til visjon) etter en egen endringsplan (`docs/endringsplan-product-brief.md`; commit f2966a6, 4d6b90c, 58ed9ef). Faglærer foreslo Molde-regionen, men jeg valgte Oslo-området. Jeg bor rett utenfor Oslo og er kjent i området, så det ville vært unaturlig å velge Molde. Jeg brukte Claude i VS Code til å skrive, men ga tydelige rammer og styrte prosessen. Endringene var et resultat av tilbakemeldingen og anbefalingene i den, og Claude tolket og sammenlignet anbefalingene med briefen. Ordrette prompter fra denne perioden er ikke bevart (se vedlegg 8).
 2. **BMAD installert** 27.10 (L999, v6.12.4, 29 skills).
-3. **Teknisk research** 29.10 med `bmad-deep-recon` (L997): kan en kuratert database med 20–30 nybegynnerturer bygges fra åpne data? Valg: Turrutebasen fremfor OSM, og Kartverkets høyde-API. Ingen kilde hadde brukbar gradering, så turnivå settes av egne regler.
-4. **PRD** 29.10 – 07.11 med `bmad-prd` (L996): uttrekk av kilder med tre subagenter, coaching gjennom brukerreisene, verifisering av graderingen mot Merkehåndboka, tre review-runder og mine triage-beslutninger. Resultat: 21 krav og 8 ikke-funksjonelle krav (v1.0).
+3. **Teknisk research** 29.10 med `bmad-deep-recon` (L997). Spørsmålet var om en kuratert database med 20–30 nybegynnerturer kunne bygges fra åpne data. Valget ble Turrutebasen fremfor OSM, og Kartverkets høyde-API. Ingen kilde hadde brukbar gradering, så turnivå settes av egne regler.
+4. **PRD** 29.10 – 07.11 med `bmad-prd` (L996), med uttrekk av kilder med tre subagenter, coaching gjennom brukerreisene, verifisering av graderingen mot Merkehåndboka, tre review-runder og mine triage-beslutninger. Resultatet ble 21 krav og 8 ikke-funksjonelle krav (v1.0).
 5. **UX** 06.11 med `bmad-ux` (L995): fargetemaer i to runder (Granskog, så Mosegrønn), tre designretninger, wireframes og mockups, 78 beslutninger i `.memlog.md`.
-6. **Arkitektur** 08.11 med `bmad-architecture` (L993) og fire gjennomganger: Django-monolitt med SQLite, Leaflet og Kartverkets fliser, Claude Haiku. Forkastet: FastAPI med React, Next.js, Flask, OSM-fliser og Gemini gratis.
-7. **Faglærers tilbakemelding på PRD** 12.11 og oppfølging samme dag, ett punkt per commit (L991, PRD v1.4–v1.9): sperre og heving i nivåreglene, KI-grense og logging, 15 turer i P1 og 16–30 i P2, kuttrekkefølge.
-8. **Publisering på Vercel** 15.11 (L988), etter at faglærer krevde at appen må være publisert for å vurderes: Neon via Vercel, testbruker på nett, en Neon-gren per PR (PRD v1.10, AD-15). Samme dag ble `technology.md` verifisert (L989).
+6. **Arkitektur** 08.11 med `bmad-architecture` (L993) og fire gjennomganger. Valget ble en Django-monolitt med SQLite, Leaflet og Kartverkets fliser, og Claude Haiku. Forkastet ble FastAPI med React, Next.js, Flask, OSM-fliser og Gemini gratis.
+7. **Faglærers tilbakemelding på PRD** 12.11 og oppfølging samme dag, ett punkt per commit (L991, PRD v1.4–v1.9). Det gjaldt sperre og heving i nivåreglene, KI-grense og logging, 15 turer i P1 og 16–30 i P2, og kuttrekkefølge.
+8. **Publisering på Vercel** 15.11 (L988), etter at faglærer krevde at appen må være publisert for å vurderes. Det ga Neon via Vercel, testbruker på nett og en Neon-gren per PR (PRD v1.10, AD-15). Samme dag ble `technology.md` verifisert (L989).
 9. **Epics og stories** 15.11 (L987): seks epics og 41 stories, skrevet delvis av subagenter og validert i to runder.
-10. **Readiness-sjekk** 22.11 (L986) med `bmad-sprint-planning` og `bmad-correct-course`: 82 rettinger i åtte filer (`sprint-change-proposal-2026-11-22.md`), og jeg valgte å rette planen før implementeringen startet.
+10. **Readiness-sjekk** 22.11 (L986) med `bmad-sprint-planning` og `bmad-correct-course`. Den ga 82 rettinger i åtte filer (`sprint-change-proposal-2026-11-22.md`), og jeg valgte å rette planen før implementeringen startet.
 
 Hvordan KI ble brukt: Claude Code kjørte BMAD-workflowene i dialog med meg, og subagenter leste kilder, gjorde research og skrev utkast. Jeg svarte på åpne spørsmål og avgjorde. Loggene har bare sammendrag av oppgaven. Ordrette prompter fra 5. november er hentet ut i vedlegg 8, og tidligere prompter er ikke bevart.
 
 **Fase 2: Utvikling (22.11 – 01.12.2026)**
 
-Hver story gikk gjennom samme steg: (1) ny gren fra `main`, (2) `bmad-build` med epic-kontekst og spec, (3) jeg godkjenner spec og tekster, (4) implementering i subagent, (5) tre review-lag og triage, (6) tester, `ruff` og sjekk i Chrome, (7) commit og sesjonslogg, (8) push og PR når jeg ber om det, (9) merge og en egen status-PR. Tidslinjen (PR-nummer):
+Hver story gikk gjennom de samme stegene. Det var (1) ny gren fra `main`, (2) `bmad-build` med epic-kontekst og spec, (3) jeg godkjenner spec og tekster, (4) implementering i subagent, (5) tre review-lag og triage, (6) tester, `ruff` og sjekk i Chrome, (7) commit og sesjonslogg, (8) push og PR når jeg ber om det, og (9) merge og en egen status-PR. Tidslinjen (PR-nummer):
 - **Epic 1** (22.–26.11): appen starter lokalt og publiseres (#24, #25), og nivå og tid, turdatabase, utvalg, kart og nytt forslag (#27–#39). `bmad-correct-course` 26.11 ga varighet 1–12 timer (#32, L977).
 - **Epic 2 og 3** (27.11): konto, registrering, historikk, sletting, nivåregler, begrunnelse og testbruker (#42–#62).
 - **Epic 4** (27.–30.11): KI-tjenesten med validering, logging og grense, KI-begrunnelse og fritekstønske (#66–#76, #98, #100).
@@ -86,12 +86,12 @@ Hvordan KI ble brukt: all kode, alle tester og de fleste dokumenter ble skrevet 
 - KI sin rolle: KI undersøkte hvordan Vercel og Neon virker, diagnostiserte feilen og foreslo opprydding, men Chrome-automatiseringen hang på Marketplace-siden, så jeg opprettet og koblet Neon selv (L984).
 
 **Utfordring 2: Turdatabasen fra Turrutebasen, og ut.no-kravet**
-- Problem: Byggeskriptet ga feil ruter: Vettakollen-rundturen gikk hele runden to ganger, et via-punkt lå oppe på åsen i stedet for ved vannet, og en tur hadde feil navn og var feilmerket som topptur (L979, `docs/kontroll-turdatabasen.md`). Senere (story 6.2) hadde mange kandidater hull i Turrutebasen eller stemte ikke med ut.no.
+- Problem: Byggeskriptet ga feil ruter. Vettakollen-rundturen gikk hele runden to ganger, et via-punkt lå oppe på åsen i stedet for ved vannet, og en tur hadde feil navn og var feilmerket som topptur (L979, `docs/kontroll-turdatabasen.md`). Senere (story 6.2) hadde mange kandidater hull i Turrutebasen eller stemte ikke med ut.no.
 - Løsning: En ny sjekk i skriptet (andel gått to ganger) stoppet feilen, rutene ble rettet (PR #30), og jeg satte kravet at hver ny tur må stemme med et ut.no-turforslag. Av 38 målte kandidater kunne 5 bygges (del 1), og av 226 ca. 20 (del 2). Databasen endte på 24 turer, ikke 30.
 - KI sin rolle: KI bygde skriptet og kandidatlistene og målte ut.no-linjene i Chrome. Feilene ble funnet av skriptets sjekk, review og målingene, og jeg avgjorde kravet.
 
 **Utfordring 3: KI-svar som ble tomme eller avkuttet**
-- Problem: Første kjøring av KI-testplanen mot ekte modell ga 3 forkastede svar av 10 (tomt, avkuttet og engelsk resonnement). Modellens tenkeblokk spiste `max_tokens` (L952, L953: prompten var aldri prøvd mot ekte modell).
+- Problem: Første kjøring av KI-testplanen mot ekte modell ga 3 forkastede svar av 10 (tomt, avkuttet og engelsk resonnement). Modellens tenkeblokk spiste `max_tokens` (L952, L953). Prompten var aldri prøvd mot ekte modell.
 - Løsning: `thinking` ble slått av, `MAKS_TOKENS` satt til 400 og prompten strammet (PR #76), og 12 av 12 ekte kall ga gyldig tekst etterpå. En ny test sjekker at innstillingen står i forespørselen.
 - KI sin rolle: KI skrev prompten og koden uten å teste mot ekte modell. Validatoren, som også var KI-skrevet, hindret at feil tekst ble vist til brukeren.
 
@@ -117,7 +117,7 @@ I tillegg, utenfor det dokumentet:
 - En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. Jeg synes dette er noe skremmende, siden jeg ikke selv husker det og det ikke er sporet. Neste gang vil jeg være mer oppmerksom og gi tydeligere begrensninger.
 - Auto-modus nektet push uten at jeg ba om det. Jeg valgte at push og PR bare skjer på min forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
 - KI skrev tre påstander i README som var feil, og rettet dem før commit (L992). README-statusen var også utdatert flere ganger, sist rettet i PR #115.
-- **KI-testen mot ekte modell 12.–13.12** (27 søk, funn K1–K35 i `docs/ki-testplan.md`, PR #156–#158). Valideringen virket: sifre, tallord og et forsøk på å gi KI instruksjoner ble stoppet. Begrunnelsene hadde språkfeil som «grønn nivå» og «ca. ca.», og påstander som ikke sto i dataene, for eksempel at en tur passet for barn og ikke var bratt, selv om den var blant de brattere grønne turene. To feil kom fra prompten selv. Den kalte brukeren «Ola», og en regel fikk KI til å skrive at turen «ikke passer ønsket». «ca. ca.» forsvant ikke med en regel i prompten, bare da koden ryddet teksten selv. Det som overrasket meg mest, var at appen stort sett foreslo samme tur selv med ulike ønsker. Jeg trodde også jeg hadde luket ut «Ola», så det var godt å finne det før levering. Feilene er en påminnelse om å verifisere det KI gjør og påstår. Neste gang vil jeg sjekke KI-funksjonen underveis og gi klare retningslinjer fra start. Det var også fint å erfare at testen hadde en funksjon, siden den fant feil som kunne gitt en dårligere brukeropplevelse.
+- **KI-testen mot ekte modell 12.–13.12** (27 søk, funn K1–K35 i `docs/ki-testplan.md`, PR #156–#158). Valideringen virket, og sifre, tallord og et forsøk på å gi KI instruksjoner ble stoppet. Begrunnelsene hadde språkfeil som «grønn nivå» og «ca. ca.», og påstander som ikke sto i dataene, for eksempel at en tur passet for barn og ikke var bratt, selv om den var blant de brattere grønne turene. To feil kom fra prompten selv. Den kalte brukeren «Ola», og en regel fikk KI til å skrive at turen «ikke passer ønsket». «ca. ca.» forsvant ikke med en regel i prompten, bare da koden ryddet teksten selv. Det som overrasket meg mest, var at appen stort sett foreslo samme tur selv med ulike ønsker. Jeg trodde også jeg hadde luket ut «Ola», så det var godt å finne det før levering. Feilene er en påminnelse om å verifisere det KI gjør og påstår. Neste gang vil jeg sjekke KI-funksjonen underveis og gi klare retningslinjer fra start. Det var også fint å erfare at testen hadde en funksjon, siden den fant feil som kunne gitt en dårligere brukeropplevelse.
 
 ---
 
@@ -147,7 +147,7 @@ I tillegg, utenfor det dokumentet:
 - Jeg oppdaget feil først og fremst ved at KI nevnte dem. Noen ganger så jeg dem selv i produktet, men før nettsiden kunne åpnes var det vanskelig for meg å verifisere og kontrollere noe. Det henger sammen med manglende forståelse og kompetanse innen koding.
 
 **Avhengighet og forståelse:**
-- Jeg har vært veldig avhengig av KI i alle deler av prosessen: både for å vurdere hvor lang tid ting ville ta, og for å finne den beste løsningen på kode og bygging.
+- Jeg har vært veldig avhengig av KI i alle deler av prosessen, både for å vurdere hvor lang tid ting ville ta, og for å finne den beste løsningen på kode og bygging.
 - Jeg kunne forklart brukerflyten, men svært lite om byggingen og koden som ligger til grunn. Jeg hadde ingen kompetanse på dette i forkant. Jeg har dessuten skrevet en bacheloroppgave parallelt, og har derfor dessverre hatt svært begrenset kapasitet til å fordype meg i teoriene og pensum som har vært tilgjengelig.
 
 **Kreativitet og problemløsning:**
@@ -227,7 +227,7 @@ Jeg kan dessverre ikke svare på om KI-skrevet kode eller min egen kode er enkle
 
 ### 6.2 Standarder og beste praksis
 
-Belegg: KI-forslag som ikke fulgte beste praksis: validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst, og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene.
+Belegg: Eksempler på KI-forslag som ikke fulgte beste praksis, er en validator med `isdigit()` i stedet for `isnumeric()` og uten håndtering av usynlige Unicode-tegn, logging av ukontrollert brukertekst og kontrast som ikke var målt (se `docs/ki-styring.md`). Jeg fant ikke tilfeller av utdaterte API-er i loggene.
 Jeg har hatt et ønske om å verifisere selv der det har vært større prosesser, der det har handlet om personopplysninger, eller der det har handlet om flyten i applikasjonen.
 
 ### 6.3 Fremtidig utvikling
