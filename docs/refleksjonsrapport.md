@@ -127,7 +127,7 @@ I tillegg, utenfor det dokumentet:
 
 **Effektivitet og produktivitet:**
 - Belegg: 575 commits, 150 PR-er og en publisert app med 24 turer, konto, nivåregler, KI-begrunnelse, bekledningstips og 1207 tester på tre måneder, utviklet av én person. 94 commits og 14 stories ble merget 27.11.
-- Jeg var veldig usikker på selve byggingen av stories i forkant. Jeg ble først litt bekymret for kapasitet og for hvor lang tid det kom til å ta. Da jeg først kom i gang, gikk det overraskende raskt, og det var veldig positivt. Det ga også rom til å gjøre mindre endringer i design og uttrykk, slik at helhetsinntrykket ble bedre.
+- Jeg var veldig usikker på selve byggingen av stories i forkant. I starten var jeg litt bekymret for kapasiteten og for hvor lang tid det kom til å ta. Da jeg først kom i gang gikk det overraskende raskt, noe som var veldig positivt. Det ga også rom til å gjøre mindre endringer i design og uttrykk for å bedre helhetsinntrykket.
 - Belegg for det siste: egne designendringer sent i løpet, blant annet toppmeny i grønt og komprimert Søk (PR #120, L929) og ny høydeprofil-illustrasjon (PR #122, L928).
 
 **Læring og forståelse:**
