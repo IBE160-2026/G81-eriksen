@@ -117,6 +117,7 @@ I tillegg, utenfor det dokumentet:
 - En subagent laget og slettet en egen testkonto på produksjonssiden under UU- og mobiltesten 28.11, for å teste tom historikk og feil ved registrering (L949). Bivirkningen var at testbrukerens nivåheving på produksjon ble brukt opp og først gjenskapt ved neste bygg (L946). Jeg husker ikke om agenten spurte først eller bare gjorde det den mente var nødvendig. Min erfaring er at agentene noen ganger spør og noen ganger bare tar tiltak de anser som nødvendige, omtrent halvparten av gangene hver vei. Hendelsen er bare nevnt kort i loggen, så det finnes ikke belegg for hva som skjedde og hva jeg gjorde etterpå, og det er i seg selv en lærdom om å logge slike hendelser mens de skjer. Jeg synes dette er noe skremmende, siden jeg ikke selv husker det og det ikke er sporet. Neste gang vil jeg være mer oppmerksom og gi tydeligere begrensninger.
 - Auto-modus nektet push uten at jeg ba om det. Jeg valgte at push og PR bare skjer på min forespørsel, og det står i fremdriftsnotatene (ikke i repoet).
 - KI skrev tre påstander i README som var feil, og rettet dem før commit (L992). README-statusen var også utdatert flere ganger, sist rettet i PR #115.
+- **KI-testen mot ekte modell 12.–13.12** (27 søk, funn K1–K35 i `docs/ki-testplan.md`, PR #156–#158). Valideringen virket: sifre, tallord og et forsøk på å gi KI instruksjoner ble stoppet. Begrunnelsene hadde språkfeil som «grønn nivå» og «ca. ca.», og påstander som ikke sto i dataene, for eksempel at en tur passet for barn og ikke var bratt, selv om den var blant de brattere grønne turene. To feil kom fra prompten selv. Den kalte brukeren «Ola», og en regel fikk KI til å skrive at turen «ikke passer ønsket». «ca. ca.» forsvant ikke med en regel i prompten, bare da koden ryddet teksten selv. Det som overrasket meg mest, var at appen stort sett foreslo samme tur selv med ulike ønsker. Jeg trodde også jeg hadde luket ut «Ola», så det var godt å finne det før levering. Feilene er en påminnelse om å verifisere det KI gjør og påstår. Neste gang vil jeg sjekke KI-funksjonen underveis og gi klare retningslinjer fra start. Det var også fint å erfare at testen hadde en funksjon, siden den fant feil som kunne gitt en dårligere brukeropplevelse.
 
 ---
 
@@ -319,6 +320,6 @@ Skrivefeil står som i originalen.
 
 ---
 
-**Ordantall:** ca. 5220 (ca. 5810 med vedlegg)
+**Ordantall:** ca. 5400 (ca. 5990 med vedlegg)
 
 **Forventet lengde:** 3000-5000 ord (avhengig av gruppestørrelse og prosjektets kompleksitet)
