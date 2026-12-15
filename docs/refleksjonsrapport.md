@@ -99,7 +99,7 @@ Samarbeid som er belagt: faglærers tilbakemelding på brief og PRD, som ble ful
 
 ### 3.3 KI-spesifikke utfordringer
 
-Ni dokumenterte tilfeller står i `docs/ki-styring.md`, med commit, PR og logg for hvert. De viktigste:
+Ti dokumenterte tilfeller står i `docs/ki-styring.md`, med commit, PR og logg for hvert. De viktigste:
 - **Tenkeblokken** som ga tomme og engelske tekster (PR #76).
 - **Validatoren som slapp gjennom sammensatte tallord** som «tjueto» og «tretimers». Reviewen avviste det først som lavt, men jeg svarte ja på å stramme det inn da KI skulle slås på (spec 4.5).
 - **Forkastede KI-svar ble logget med mulige personopplysninger.** Review-verdikt: høyt. Rettet i story 4.7 (PR #100).

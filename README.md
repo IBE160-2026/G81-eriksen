@@ -2,9 +2,9 @@
 
 **Publisert side:** <https://your-next-adventure.vercel.app?_vercel_share=CuFprexi0oQtQjK7FAynnUOiKZwCjAw9> (NFR-10). Siden er beskyttet med Vercel-innlogging, og lenken over gir tilgang uten Vercel-bruker. Åpne lenken én gang, så kan du bruke siden som vanlig i samme nettleser. Får du en innloggingsside fra Vercel senere, åpner du lenken på nytt. Se [Publisering på Vercel](#publisering-på-vercel).
 
-Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
+Prosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
-Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
+Prosjektet er gjennomført av én person. Repoet inneholder applikasjonen og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
 ## Om appen: Your Next Adventure
 
@@ -12,11 +12,11 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 En bruker med konto kan registrere og vurdere turene sine. Tjenesten bruker vurderingene til å foreslå riktig nivå og variasjon neste gang. Tilpasningen følger enkle, faste regler som alltid kan forklares. KI tolker bare ønsker og formulerer begrunnelser, og velger aldri en tur utenfor den kuraterte turdatabasen.
 
-![Turforslag med kart, nivå og begrunnelse (bred skjerm)](docs/skjermbilder/6-1-forslag-1280x800.jpg)
+![Turforslag med kart, nivå, høydeprofil og begrunnelse (bred skjerm)](docs/skjermbilder/forslag-1280x800-2026-12-15.jpg)
 
-*Skjermbilde fra story 6.1: turforslag med kart, nivå, tid og begrunnelse.*
+*Turforslag fra den publiserte siden 15.12.2026 (gjest, Østmarksetra, 4 timer): kart, nivå, tid, høydeprofil og begrunnelse skrevet med KI.*
 
-**Hva appen kan nå:** Brukeren velger tid, dato, startpunkt og turtype og får ett turforslag fra en kontrollert database med 24 turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå og estimert tid. Hen kan velge startpunkt i en liste eller ved å klikke på kartet over Oslomarka (på bred skjerm), be om nytt forslag, og får konkrete forslag til hva som kan endres («Prøv fra Vettakollen stasjon») når ingen tur passer. Hen kan lage konto, registrere og vurdere turer og se historikken. Nivåtaket og turtypene hen har vært fornøyd med styrer forslagene, og begrunnelsen skrives av KI med en fast mal som reserve. Hen ser bekledningstips for startpunktet ut fra værvarselet fra MET, eller en melding når varselet mangler. Fritekstønske (story 4.6 og 4.7): feltet og valideringen (4.6) er på (`FRITEKST_AKTIV`), og KI tolker ønsket og setter turene som passer foran i forslaget (4.7). Svikter tolkingen, ignoreres ønsket med en melding.
+**Hva appen kan:** Brukeren velger tid, dato, startpunkt og turtype og får ett turforslag fra en kontrollert database med 24 turer, med rute på kart (Kartverket) og i tekst, beregnet turnivå og estimert tid. Hen kan velge startpunkt i en liste eller ved å klikke på kartet over Oslomarka (på bred skjerm), be om nytt forslag, og får konkrete forslag til hva som kan endres («Prøv fra Vettakollen stasjon») når ingen tur passer. Hen kan lage konto, registrere og vurdere turer og se historikken. Nivåtaket og turtypene hen har vært fornøyd med styrer forslagene, og begrunnelsen skrives av KI med en fast mal som reserve. Hen ser bekledningstips for startpunktet ut fra værvarselet fra MET, eller en melding når varselet mangler. Hen kan også skrive et ønske i fritekst, og KI tolker ønsket og setter turene som passer foran i forslaget. Svikter tolkingen, ignoreres ønsket med en melding.
 
 **Prøv dette (testbrukeren, FR-21):** logg inn med `testbruker@example.com` og `Testbruker2026` (se avsnittet «Testbrukeren» under [Installasjon og kjøring](#installasjon-og-kjøring)), velg startpunkt Østmarksetra og varighet 4 timer, og søk. Den blå turen «Nøklevann rundt» kommer først, med begrunnelsen «Du får en blå tur fordi de tre siste grønne turene var lette for deg.» Det viser personaliseringen uten at du må gå turer selv. Flere søk å prøve står under Installasjon og kjøring.
 
@@ -36,7 +36,7 @@ Teknologi: Python og Django, SQLite lokalt og Postgres hos Neon på den publiser
 
 **Prosess og KI-styring:** [KI-styring](docs/ki-styring.md) viser hvordan KI ble brukt og ti eksempler der KI-output ble kritisert, avvist eller rettet, med referanser til commits, PR-er, sesjonslogger og spec-filer. Sesjonsloggene ligger i `.logs/hannah-eriksen/`.
 
-**Dokumentasjon av testing og kvalitet:** [kartfarger](docs/kartfarger.md) (story 6.5: kartfargene målt mot kartfliser, med [skjermbilder](docs/skjermbilder/)), [brukertest: testplan](docs/brukertest-testplan.md), [invitasjon](docs/brukertest-invitasjon.md) og [resultat](docs/brukertest-resultat.md) (story 6.7), [UU og mobil, del 1: testplan](docs/uu-og-mobil-testplan.md) og [resultat](docs/uu-og-mobil-resultat.md) (story 6.6, del 2 med ekte utstyr gjenstår), [README i rent miljø](docs/rent-miljo-test.md) (story 6.8 del 2), [testplan for KI-kvalitet](docs/ki-testplan.md) og [kontroll av turdatabasen](docs/kontroll-turdatabasen.md).
+**Dokumentasjon av testing og kvalitet:** [kartfarger](docs/kartfarger.md) (story 6.5: kartfargene målt mot kartfliser, med [skjermbilder](docs/skjermbilder/)), [brukertest: testplan](docs/brukertest-testplan.md), [invitasjon](docs/brukertest-invitasjon.md) og [resultat](docs/brukertest-resultat.md) (story 6.7), [UU og mobil: testplan](docs/uu-og-mobil-testplan.md) og [resultat](docs/uu-og-mobil-resultat.md) (story 6.6), [iPhone-test](docs/iphone-test-resultat.md), [nettlesermatrise](docs/nettlesermatrise.md), [README i rent miljø](docs/rent-miljo-test.md) (story 6.8 del 2), [testplan for KI-kvalitet](docs/ki-testplan.md) og [kontroll av turdatabasen](docs/kontroll-turdatabasen.md).
 
 ### P2: levert og planlagt
 
@@ -44,9 +44,9 @@ Kravene som kan kuttes hvis tiden ikke strekker til (P2), står i [PRD §7.1](_b
 
 | Kutt-nr. | P2-krav | Story | Status |
 |---|---|---|---|
-| 1 | FR-17.1 Fremgang mot neste nivå | 6.4 | Levert: ren funksjon `fremgang` i `domene/niva.py` og én vanlig linje under h1 i Historikk (underveis eller målet nådd), uten `aria-live` og fokus. «Etter to til» ved teller 1 er [ASSUMPTION] til produkteier har godkjent den. Venter på review |
-| 2 | NFR-9 Mørk modus | 6.3 | Levert: `-dark`-tokenene kobles i én `prefers-color-scheme: dark`-blokk i `tokens.css`, ingen bryter eller JavaScript. Kartfliser og `map-*` uendret. Skjermbilder i `docs/skjermbilder/6-3-*`, axe i [UU-resultatet](docs/uu-og-mobil-resultat.md). Venter på review |
-| 3 | Turillustrasjon (FR-6) | 6.1 | Levert: ren funksjon i `domene/illustrasjon.py`, figur på turforslaget (plass 5), kart over Oslomarka med startpunktene på Søk (fra `data/sokkart.json`) og liten variant i Turoppsummering. Venter på review |
+| 1 | FR-17.1 Fremgang mot neste nivå | 6.4 | Levert: ren funksjon `fremgang` i `domene/niva.py` og én vanlig linje under h1 i Historikk (underveis eller målet nådd), uten `aria-live` og fokus. «Etter to til» ved teller 1 er godkjent av produkteier |
+| 2 | NFR-9 Mørk modus | 6.3 | Levert: `-dark`-tokenene kobles i én `prefers-color-scheme: dark`-blokk i `tokens.css`, ingen bryter eller JavaScript. Kartfliser og `map-*` uendret. Skjermbilder i `docs/skjermbilder/6-3-*`, axe i [UU-resultatet](docs/uu-og-mobil-resultat.md) |
+| 3 | Turillustrasjon (FR-6) | 6.1 | Levert: ren funksjon i `domene/illustrasjon.py`, figur på turforslaget (plass 5), kart over Oslomarka med startpunktene på Søk (fra `data/sokkart.json`) og liten variant i Turoppsummering |
 | 4 | FR-11 KI tolker fritekstønske | 4.6 og 4.7 | Levert: 4.6 (feltet og valideringen) og 4.7 (KI tolker ønsket, `FRITEKST_AKTIV = True`). Manuell test med nøkkel er kjørt 12.–13.12.2026, med funn og rettinger i `docs/ki-testplan.md` |
 | 5 | FR-9 og FR-10 Bekledningstips og værvarsel | 5.1, 5.2 og 5.3 | Levert: 5.1 (reglene i `domene/tips.py`), 5.2 (MET-tjenesten i `tjenester/met.py`) og 5.3 (Bekledningstips på turforslaget) |
 | 6 | FR-20 Turtypepreferanse | 3.5 | Levert |
@@ -68,7 +68,7 @@ Dette er avgjort å ikke gjøre i første versjon, og er ikke glemt (detaljer i 
 - JavaScript-tester utover tegntelleren: `forbedring.js` (fokus, fragmentbytte, dobbeltklikk-sperre) og `kart.js` trenger en ekte nettleser, og repoet har ingen JS-avhengigheter. De er sjekket manuelt i Chrome, Edge og Firefox ([nettlesermatrise](docs/nettlesermatrise.md)) og har en fast sjekkliste ([js-sjekkliste](docs/js-sjekkliste.md)); tegntelleren har en automatisk test (`tests/js/`).
 - Planlagte turer (registrere frem i tid): bare gjennomførte turer kan registreres, fordi nivåreglene leser alle registreringer (brukertest F2, se PR #113).
 - Flere startpunkter og turer enn 24, andre regioner og andre brukergrupper enn nybegynnere (se product brief).
-- Delt KI-grense (20 KI-kall per time for både tolking og begrunnelse): venter på produkteier. Advarselen mot personopplysninger i fritekstfeltet er på plass.
+- Delt KI-grense (20 KI-kall per time for både tolking og begrunnelse): ikke gjort. Advarselen mot personopplysninger i fritekstfeltet er på plass.
 - Sjeldne grensetilfeller i innlogging, sletting og registrering (2.2 til 2.6) og atomisitet i nivåheving.
 
 ## Installasjon og kjøring
@@ -125,7 +125,7 @@ ruff format --check .
 - **Historikken** viser nivåheving og sperre uten at du må gå turer: tre lette grønne turer (én av dem to ganger) gir grunnnivå blått, én vanskelig blå tur gir sperre, og én moderat tur opphever den. Én tur er vurdert med fornøydhet 2, og de to lette utsiktsturene har fornøydhet 4 og 5, så utsikt er turtypen testbrukeren er fornøyd med. Historikk-siden viser alle fem registreringene, og over tabellen står fremgangslinjen «Tre grønne turer som føltes lette – godt gått! 🎉 Neste gang kan du få blå turer.» (FR-17.1). Den forsvinner etter søket i README-en, fordi søket bruker hevingen.
 - **Testbrukeren lages på nytt** ved hver kjøring av `lastinn`, også i byggesteget på Vercel. Alle endringer, også sletting av kontoen, forsvinner ved neste kjøring eller publisering.
 - **Se hevingen:** velg startpunkt Østmarksetra og varighet 4 timer, og søk. Den blå turen «Nøklevann rundt» kommer først, med setningen «Du får en blå tur fordi de tre siste grønne turene var lette for deg.» Søk du på nytt, er hevingen brukt: «Østmarksetra–Mariholtet» (grønn) kommer først, og hevingssetningen er borte.
-- **Se turtypen du er fornøyd med:** søk når hevingen er brukt (søket over er gjort), uten startpunkt og med varighet 3,5 timer. Utsiktsturen «Kolsåstoppen fra Gjettum» kommer først, med setningen «Du får en utsiktstur fordi du har vært fornøyd med utsiktsturer før.» Uten denne preferansen hadde «Østmarksetra–Mariholtet» kommet først. Teksten er foreløpig ([ASSUMPTION], Mikrotekst).
+- **Se turtypen du er fornøyd med:** søk når hevingen er brukt (søket over er gjort), uten startpunkt og med varighet 3,5 timer. Utsiktsturen «Kolsåstoppen fra Gjettum» kommer først, med setningen «Du får en utsiktstur fordi du har vært fornøyd med utsiktsturer før.» Uten denne preferansen hadde «Østmarksetra–Mariholtet» kommet først.
 - **Se sperren:** registrer en blå tur som *vanskelig* (for eksempel «Nøklevann rundt») og søk på nytt. Nivåtaket er nå grønt, og forslaget får setningen «Du får en grønn tur igjen fordi den siste blå turen føltes vanskelig.»
 
 **KI-nøkkel:** Appen virker uten nøkkel, og da bruker den reservemalen («Begrunnelse fra mal»). Vil du at KI skal skrive begrunnelsen («✦ Skrevet med KI»), lager du en API-nøkkel på <https://console.anthropic.com/> (krever en konto med kreditt) og legger den inn i `.env` som `ANTHROPIC_API_KEY=...` (se `.env.example`). Start serveren på nytt etterpå (Ctrl+C og `python manage.py runserver`), for `.env` leses bare ved oppstart. Appen bruker modellen `claude-haiku-5-5` (`tjenester/ki/ekte.py`). `.env` ligger i `.gitignore` og skal aldri i git, i chat eller i en logg. Svaret fra KI sjekkes av systemet, og forkastede svar loggføres i `logs/ki.log`. Hvordan du sjekker kvaliteten for hånd, står i [docs/ki-testplan.md](docs/ki-testplan.md). Kravene til denne delen står i [AD-12 i arkitekturen](_bmad-output/planning-artifacts/architecture/architecture-G81-eriksen-2026-11-07/ARCHITECTURE-SPINE.md).
@@ -147,7 +147,7 @@ Lokal kjøring krever ingenting av dette: uten `DATABASE_URL` bruker appen SQLit
 
 ## Planlegging og prosess
 
-Appen planlegges med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) og bygges med Claude Code.
+Appen er planlagt med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) og bygget med Claude Code.
 
 **Planleggingsdokumenter**
 
@@ -182,7 +182,6 @@ G81-eriksen/
   .gitattributes         linjeskift- og binærregler for git
   .python-version        Python-versjonen
   docs/                  product brief, tilbakemelding, arkitekturforklaring, testplaner og testresultater (brukertest, KI, kartfarger), skjermbilder
-  notater/               egne arbeidsnotater
   _bmad-output/          BMAD-dokumenter: research, PRD, UX, arkitektur og epics, med gjennomganger og implementeringsartefakter (specs, sprint-status)
   _bmad/                 BMAD-rammeverket og konfigurasjonen
   .claude/skills/        BMAD-skills og egen sesjonslogg-skill for Claude Code
@@ -198,7 +197,7 @@ G81-eriksen/
   config/                Django-oppsett (settings, miljø, urls)
   domene/                rene Python-regler uten Django: søk, utvalg, nivå, tid, tekst, økt, tips
   turforslag/            Django-appen: skjemaer, visninger, maler, statiske filer, turmodeller
-  tjenester/             tjenester mot eksterne systemer: værvarsel fra MET (`met.py`, med buffer i `Vaerbuffer`) og KI (`ki/`: grensesnitt, ekte og falsk tjeneste, reservemal, sjekk, grense og logg). Har også `models.py`, `apps.py` og `migrations/` for tilstand som deles av KI-grensene. Værtjenesten (epic 5) er ikke laget
+  tjenester/             tjenester mot eksterne systemer: værvarsel fra MET (`met.py`, med buffer i `Vaerbuffer`) og KI (`ki/`: grensesnitt, ekte og falsk tjeneste, reservemal, sjekk, grense og logg). Har også `models.py`, `apps.py` og `migrations/` for tilstand som deles av KI-grensene.
   data/                  turdatabasen (`turer.geojson`) og kurateringsliste
   skript/                byggeskript for turdatabasen og kartfarger
   tests/                 tester for domene, web, skript og tjenester
